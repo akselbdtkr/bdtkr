@@ -263,7 +263,7 @@ body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;t
    then a thin line, then the list */
 @media (max-width:760px){
   .hero{padding-top:calc(env(safe-area-inset-top,0px) + 40px);gap:0}
-  .hero-col{height:calc(100svh - env(safe-area-inset-top,0px) - 40px);padding-bottom:64px;gap:18px;justify-content:flex-start}
+  .hero-col{height:calc(100svh - env(safe-area-inset-top,0px) - 40px);padding-bottom:calc(var(--lift,48px) + 60px);gap:18px;justify-content:flex-start}
   .hero .bleed{flex:1 1 0;min-height:120px;width:auto;display:flex;justify-content:center}
   /* the portrait keeps its proportions: as tall as there is room for, but never wider than the screen allows */
   .hero .bleed .pic{height:100%;max-height:calc((100vw - 2 * max(28px,8vw)) / var(--ar,.8));width:auto;max-width:none;object-fit:fill}
