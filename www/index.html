@@ -414,8 +414,6 @@ body.viewing .finder{opacity:0;pointer-events:none}
 figure[style*="--tilt"]{cursor:pointer}
 figure[style*="--tilt"] .pic{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 figure[style*="--tilt"]:hover .pic{transform:scale(1.03)}
-@keyframes found{0%{outline-color:transparent;outline-offset:18px}30%{outline-color:var(--c,#000);outline-offset:8px}100%{outline-color:transparent;outline-offset:8px}}
-.found{outline:2px solid transparent;animation:found 1.6s ease-out}
 /* the page links in the opening: outlined buttons with round ends, as the navigation buttons, one at each side */
 .hero-contact .btns{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 0;width:100%}
 .btn-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-weight:500;white-space:nowrap;background:rgba(255,255,255,.85);transition:background-color .2s,color .2s}
@@ -434,8 +432,11 @@ figure[style*="--tilt"]:hover .pic{transform:scale(1.03)}
     padding:calc(env(safe-area-inset-top,0px) + 76px) var(--gr) var(--pb,140px) var(--gl)}
 }
 /* e-mail, phone and company number: one line across the column, the ends in line with the buttons below */
-.hero-contact .links.row{justify-content:space-between!important;flex-wrap:nowrap!important;gap:10px!important}
-@media (max-width:760px){.hero-contact .links.row{font-size:min(16px,4.1vw)}}
+.hero-contact .links.row{justify-content:space-between!important;flex-wrap:wrap!important;gap:4px 10px!important}
+/* the line shrinks with the column, so the three always fit on it */
+.hero-contact{container-type:inline-size}
+.hero-contact .links.row{font-size:max(11px,min(1em,4.5cqi))}
+@media (max-width:760px){.hero-contact .links.row{font-size:min(16px,4.5cqi)}}
 /* a page that opens on pictures instead of text: all of them on the first screen, scattered a little */
 .hero .hero-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3vw;
   align-self:stretch;height:calc(100svh - 2 * var(--vm) - env(safe-area-inset-top,0px));padding:24px 0}
@@ -446,6 +447,28 @@ figure[style*="--tilt"]:hover .pic{transform:scale(1.03)}
   .hero .hero-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6vw 7vw;padding:12px 0 calc(var(--lift,48px) + 60px)}
   .hero .hero-gallery .bleed{flex:none}
 }
+/* the picture flying from the gallery to its place in the article */
+.ghost{position:fixed;z-index:60;margin:0;object-fit:cover;pointer-events:none;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);will-change:transform}
+/* water round the diving bell: a V pointing down, round at the tip and open at the top, that bends what lies
+   under it (where the browser can), with the lines of the wake drawn faintly over it */
+.finder .ripple,.finder .wake{position:absolute;left:50%;bottom:-14%;z-index:-1;width:230%;height:150%;translate:-50% 0;pointer-events:none;overflow:visible}
+.finder .ripple{-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px);backdrop-filter:url(#ripple);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M4 2 L44 88 Q50 99 56 88 L96 2' fill='none' stroke='%23000' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,linear-gradient(to top,#000 35%,transparent);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M4 2 L44 88 Q50 99 56 88 L96 2' fill='none' stroke='%23000' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat,linear-gradient(to top,#000 35%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.finder .wake{-webkit-mask:linear-gradient(to top,#000 30%,transparent 95%);mask:linear-gradient(to top,#000 30%,transparent 95%)}
+.finder .wake path{stroke:color-mix(in srgb,var(--c,#2f6f63) 55%,#fff);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:10 14;animation:wake 2.4s linear infinite;opacity:.8}
+.finder .wake .w2{stroke-width:1;opacity:.5;animation-duration:3.1s}
+@keyframes wake{to{stroke-dashoffset:-48}}
+@media (prefers-reduced-motion:reduce){.finder .wake path{animation:none}}
+/* a preview of the buttons in "liquid glass" (?glass in the address): clear, a little frosted, a bright edge,
+   and in browsers that can, bending what is behind them */
+html.glass :is(.nav-btn,.list-btn,.btn-link,.v-x,.v-nav .nav-btn){
+  background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.7)!important;color:var(--ink,#141414);
+  -webkit-backdrop-filter:blur(8px) saturate(180%) brightness(1.06);backdrop-filter:blur(8px) saturate(180%) brightness(1.06);
+  backdrop-filter:url(#glass) blur(5px) saturate(180%) brightness(1.06);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.08),inset 0 0 12px rgba(255,255,255,.35),0 8px 24px -8px rgba(0,0,0,.25)!important}
+html.glass .nav-btn.down:not(.wide){border-color:rgba(255,255,255,.7)!important}
+html.glass :is(.btn-link):hover{background:rgba(255,255,255,.32)!important;color:var(--ink,#141414)}
 </style>
 
 <div id="app" data-content="content.json">

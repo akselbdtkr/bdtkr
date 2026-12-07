@@ -67,8 +67,33 @@ function sectionList(sections, cls, home) {
 }
 
 // ---------- render ----------
+// the wake the diving bell leaves as it sinks: a V pointing down, round at the tip, open at the top
+function svgWake() {
+  const t = document.createElement("template");
+  t.innerHTML = `<svg class="wake" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M50 96 Q45 96 43 87 L4 2 M50 96 Q55 96 57 87 L96 2" fill="none" vector-effect="non-scaling-stroke"/>
+    <path class="w2" d="M50 77 Q46 77 45 70 L18 2 M50 77 Q54 77 55 70 L82 2" fill="none" vector-effect="non-scaling-stroke"/></svg>`;
+  return t.content.firstChild;
+}
 function render(data) {
   const { site, sections } = data;
+  // SVG filters: the water around the diving bell and the glass of the buttons bend what lies under them
+  // (browsers that can filter what is behind an element with an SVG filter; others show the rings and a blur only)
+  if (!document.getElementById("fx")) document.body.insertAdjacentHTML("afterbegin", `<svg id="fx" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="ripple" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="2" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="7s" values="0.018 0.022;0.024 0.016;0.018 0.022" repeatCount="indefinite"/></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="1" seed="2" result="n"/>
+      <feGaussianBlur in="n" stdDeviation="2" result="s"/>
+      <feDisplacementMap in="SourceGraphic" in2="s" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+  // a look at the buttons in "liquid glass": add ?glass to the address (?glass=0 turns it off again)
+  try {
+    const q = new URLSearchParams(location.search).get("glass");
+    if (q !== null) localStorage.setItem("glass", q === "0" ? "" : "1");
+    document.documentElement.classList.toggle("glass", !!localStorage.getItem("glass"));
+  } catch (e) {}
 
   const index = sectionList(sections, "index", site.home && { ...site.home, name: site.name });             // fixed on the left on a laptop
   const hero = h("header", { class: "hero", id: "top" },
@@ -140,6 +165,8 @@ function render(data) {
           h("p", { class: "meta-col", "aria-hidden": "true" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
           items,
           s.finder && h("button", { class: "finder", type: "button", "data-sec": i, "data-img": pics.length, "aria-label": s.finder.caption || s.finder.alt },
+            h("span", { class: "ripple", "aria-hidden": "true" }),
+            svgWake(),
             h("img", { class: "pic", src: s.finder.src, width: s.finder.width, height: s.finder.height, alt: "", draggable: "false", decoding: "async" }))),
         h("span", { class: "bar", "aria-hidden": "true" })));
   });
@@ -340,9 +367,20 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       // the finder hangs at a random place in the room (new each visit to the page) and is in the middle of the
       // screen, both ways, when the room stands at that place
       if (s.finder) {
-        s.fe ??= 0.3 + Math.random() * 0.45;
+        // it falls straight down the screen, so it keeps to a strip of the room where no picture stands
+        s.fr ??= Math.random();
         s.fw = s.finder.offsetWidth; s.fh = s.finder.offsetHeight;
-        s.finder.style.left = `${(s.fe * s.travel + vw / 2 - s.fw / 2).toFixed(1)}px`;
+        const pad = 24, lo = 0.12 * s.travel + vw / 2 - s.fw / 2, hi = 0.9 * s.travel + vw / 2 - s.fw / 2;
+        const busy = [...s.track.children].filter(c => (c.matches("figure") || c.matches(".head")) && c.offsetWidth)
+          .map(c => [c.offsetLeft - pad - s.fw, c.offsetLeft + c.offsetWidth + pad]).sort((a, b) => a[0] - b[0]);
+        const free = []; let x = lo;
+        for (const [a, b] of busy) { if (a > x) free.push([x, Math.min(a, hi)]); x = Math.max(x, b); if (x >= hi) break; }
+        if (x < hi) free.push([x, hi]);
+        const room = free.filter(([a, b]) => b > a), total = room.reduce((t, [a, b]) => t + b - a, 0);
+        let left = lo + s.fr * (hi - lo);
+        if (total > 0) { let k = s.fr * total; for (const [a, b] of room) { if (k <= b - a) { left = a + k; break; } k -= b - a; } }
+        s.fe = s.travel ? clamp((left + s.fw / 2 - vw / 2) / s.travel, 0, 1) : 0;
+        s.finder.style.left = `${left.toFixed(1)}px`;
         s.fu = s.L ? s.shape.uAtProgress(s.fe) * s.L : 0;
       }
     }
@@ -1004,20 +1042,42 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const d = downFig; downFig = null;
     if (!d || viewer.open || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8 || ev.timeStamp - d.t > 600) return;
     const it = picsOf(+d.f.dataset.sec)[+d.f.dataset.img];
-    if (it?.goto) goToPic(it.goto.sec, it.goto.img); else vOpen(+d.f.dataset.sec, +d.f.dataset.img, d.f);
+    if (it?.goto) goToPic(it.goto.sec, it.goto.img, d.f); else vOpen(+d.f.dataset.sec, +d.f.dataset.img, d.f);
   }, true);
   // from the gallery to the picture in its article: the room stands with that picture in the middle of the
   // screen, and the picture lights up once you are there
-  hero.addEventListener("click", ev => { const f = ev.target.closest("figure[data-goto-sec]"); if (f) goToPic(f.dataset.gotoSec, +f.dataset.gotoImg); });
-  function goToPic(id, n) {
+  hero.addEventListener("click", ev => { const f = ev.target.closest("figure[data-goto-sec]"); if (f) goToPic(f.dataset.gotoSec, +f.dataset.gotoImg, f); });
+  function goToPic(id, n, from) {
     const i = secs.findIndex(s => s.el.id === id); if (i < 0) return;
     const s = secs[i], fig = s.track.querySelector(`:scope > figure[data-img="${n}"]`);
     const w = fig?.offsetWidth || 0;
     s.e = w && s.travel ? clamp((fig.offsetLeft + w / 2 - vw / 2) / s.travel, 0, 1) : 0;
     s.prevTarget = null;
-    go(id);
-    const lit = w ? fig : s.head;
-    setTimeout(() => { lit.classList.add("found"); setTimeout(() => lit.classList.remove("found"), 1700); }, PROFILE.jumpMs);
+    // the picture you pressed lifts off the gallery, waits while the page goes to the article, and then flies
+    // down into its own place there
+    const to = (w ? fig : s.head.querySelector(".head-pic"))?.querySelector(".pic");
+    const src = from?.querySelector(".pic"), r0 = src?.getBoundingClientRect();
+    let ghost = null;
+    if (to && r0?.width && !reduceMotion) {
+      ghost = h("img", { class: "ghost", src: src.currentSrc || src.src, alt: "", "aria-hidden": "true" });
+      // the picture's own size, centred where it stands (its box on the screen is bigger when it is tilted)
+      r0.w = src.offsetWidth; r0.h = src.offsetHeight; r0.x = r0.left + r0.width / 2 - r0.w / 2; r0.y = r0.top + r0.height / 2 - r0.h / 2;
+      Object.assign(ghost.style, { left: `${r0.x}px`, top: `${r0.y}px`, width: `${r0.w}px`, height: `${r0.h}px`, rotate: getComputedStyle(from).rotate });
+      document.body.append(ghost);
+      ghost.animate([{ transform: "none" }, { transform: "scale(1.06) translateY(-6px)" }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
+      to.style.opacity = "0";
+    }
+    animateTo(posOf(id), PROFILE.jumpMs, ease, () => {
+      if (!ghost) return;
+      const r1 = to.getBoundingClientRect();
+      const sx = r1.width / r0.w, sy = r1.height / r0.h;
+      const fly = ghost.animate([
+        { transform: "scale(1.06) translateY(-6px)", rotate: getComputedStyle(from).rotate },
+        { transform: `translate(${r1.left + r1.width / 2 - (r0.x + r0.w / 2)}px,${r1.top + r1.height / 2 - (r0.y + r0.h / 2)}px) scale(${sx},${sy})`, rotate: "0deg" }],
+        { duration: 700, easing: "cubic-bezier(.3,.9,.25,1)", fill: "forwards" });
+      fly.onfinish = () => { to.style.opacity = ""; ghost.remove(); };
+    });
+    history.replaceState(null, "", `#${id}`);
   }
 
   // ---------- drag inside the rooms, with the mouse or a finger ----------
