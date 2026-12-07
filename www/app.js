@@ -883,15 +883,18 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     coastRaf = requestAnimationFrame(step);
   }
   const ax = Math.cos(DRAG_AXIS), ay = Math.sin(DRAG_AXIS);
-  // a sideways finger: how far to scroll so the room's pictures move exactly as far as the finger did. At the
-  // start and end of a room the frame moves slowly, so the scroll goes further there. Past the ends, it scrolls on.
-  function sideways(i, dx) {
-    const s = secs[i];
-    if (!s || !s.travel || !s.L) return -dx * TOUCH_GAIN;
-    const u = clamp((scrollY - s.top) / s.L, 0, 1), e = s.shape.progressAt(u);
-    const e2 = clamp(e - dx / s.travel, 0, 1);
-    if ((e2 >= 1 && e >= 0.999 && dx < 0) || (e2 <= 0 && e <= 0.001 && dx > 0)) return -dx * TOUCH_GAIN;
-    return s.top + s.shape.uAtProgress(e2) * s.L - scrollY;
+  // A drag is worked out from where it began, never step by step from where the page is now: on an iPhone the
+  // page's scroll position is read back late, and adding each step to it made the page overshoot, swing back
+  // and run away (to positions in the millions). Each move sets one place to scroll to.
+  // A sideways finger: the room's pictures move exactly as far as the finger did. At the start and end of a room
+  // the frame moves slowly, so the scroll goes further there. Past the ends, it scrolls on.
+  function sidewaysTo(d, tx) {
+    const s = secs[d.sec];
+    if (!s || !s.travel || !s.L || d.y0 < s.top - vh || d.y0 > s.top + s.L + vh) return d.y0 - tx * TOUCH_GAIN;
+    const e0 = s.shape.progressAt(clamp((d.y0 - s.top) / s.L, 0, 1)), e = e0 - tx / s.travel;
+    if (e < 0) return s.top + e * s.travel * TOUCH_GAIN;
+    if (e > 1) return s.top + s.L + (e - 1) * s.travel * TOUCH_GAIN;
+    return s.top + s.shape.uAtProgress(e) * s.L;
   }
   let drag = null, dragMoved = false;
   main.addEventListener("pointerdown", ev => {
@@ -901,7 +904,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const st = ev.target.closest(".stage"); if (!st) return;
     stopCoast();
     if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); }
-    drag = { id: ev.pointerId, touch: ev.pointerType !== "mouse", x: ev.clientX, y: ev.clientY, sx: ev.clientX, sy: ev.clientY, t0: ev.timeStamp, lt: ev.timeStamp, y0: scrollY, v: 0, fv: 0, peak: 0, dist: 0, axis: null, sec: secs.findIndex(s => s.el.contains(st)) };
+    drag = { id: ev.pointerId, touch: ev.pointerType !== "mouse", x: ev.clientX, y: ev.clientY, sx: ev.clientX, sy: ev.clientY,
+      t0: ev.timeStamp, lt: ev.timeStamp, y0: scrollY, want: scrollY, v: 0, fv: 0, peak: 0, dist: 0, axis: null,
+      sec: secs.findIndex(s => s.el.contains(st)) };
     dragMoved = false;
     st.setPointerCapture(ev.pointerId);
   });
@@ -909,21 +914,22 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (!drag || ev.pointerId !== drag.id) return;
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
     drag.x = ev.clientX; drag.y = ev.clientY;
-    // a finger keeps to the direction it set out in: sideways, the pictures follow it exactly; up and down, the
-    // page scrolls (left or up is forwards)
-    if (drag.touch && !drag.axis && Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) > 6)
-      drag.axis = Math.abs(ev.clientX - drag.sx) > Math.abs(ev.clientY - drag.sy) ? "x" : "y";
-    let along;
-    if (!drag.touch) along = -(dx * ax + dy * ay) * DRAG_GAIN;  // mouse: forwards is positive
-    else if (drag.axis === "x") along = sideways(drag.sec, dx);
-    else along = -(drag.axis === "y" ? dy : (Math.abs(dx) > Math.abs(dy) ? dx : dy)) * TOUCH_GAIN;
-    drag.dist += along;
-    if (!dragMoved && Math.abs(drag.dist) > 4) { dragMoved = true; document.body.classList.add("dragging"); hideListSoon(); }
+    const tx = ev.clientX - drag.sx, ty = ev.clientY - drag.sy;
+    // a finger keeps to the direction it set out in: sideways, the pictures follow it; up and down, the page
+    // scrolls (left or up is forwards)
+    if (drag.touch && !drag.axis && Math.hypot(tx, ty) > 6) drag.axis = Math.abs(tx) > Math.abs(ty) ? "x" : "y";
+    if (!dragMoved && Math.hypot(tx, ty) > 4 && (!drag.touch || drag.axis)) { dragMoved = true; document.body.classList.add("dragging"); hideListSoon(); }
     if (!dragMoved) return;
-    scrollBy(0, along);
+    let want = !drag.touch ? drag.y0 - (tx * ax + ty * ay) * DRAG_GAIN   // mouse
+      : drag.axis === "x" ? sidewaysTo(drag, tx)
+      : drag.y0 - ty * TOUCH_GAIN;
+    want = clamp(want, 0, Math.max(0, document.documentElement.scrollHeight - innerHeight));
+    const along = want - drag.want;
+    drag.want = want; drag.dist = want - drag.y0;
+    scrollTo(0, want);
     const dt = Math.max(1, ev.timeStamp - drag.lt); drag.lt = ev.timeStamp;
-    drag.v = drag.v * 0.6 + (along / dt) * 0.4;
-    if (drag.touch) drag.fv = drag.fv * 0.5 + (-(drag.axis === "x" ? dx : dy) / dt) * 0.5;   // the finger's own speed, forwards positive
+    drag.v = clamp(drag.v * 0.6 + (along / dt) * 0.4, -8, 8);
+    if (drag.touch) drag.fv = clamp(drag.fv * 0.5 + (-(drag.axis === "x" ? dx : dy) / dt) * 0.5, -8, 8);   // the finger's own speed, forwards positive
     drag.peak = Math.max(drag.peak, Math.abs(drag.v));
     const dir = Math.sign(drag.v);
     const lim = drag.touch ? TOUCH_JUMP : limitFor(dir), hold = drag.touch ? TOUCH_HOLD : PROFILE.holdMs;
