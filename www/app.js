@@ -703,6 +703,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     h("div", { class: "v-veil" }), vList, vBox, vCap, h("div", { class: "v-nav" }, vPrev, vCount, vNext), vX);
   document.body.append(vEl);
   const picsOf = k => sections[k].items.filter(x => x.type === "image");
+  // the browser's address bar: the room's colour while the viewer is open (as the see-through layer looks,
+  // 42 % of it over white), otherwise white
+  const themeMeta = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color", content: "#ffffff" }));
+  const veilColour = hex => {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return "#ffffff";
+    const n = parseInt(m[1], 16), mix = c => Math.round(c * 0.42 + 255 * 0.58).toString(16).padStart(2, "0");
+    return `#${mix(n >> 16)}${mix((n >> 8) & 255)}${mix(n & 255)}`;
+  };
   // the space the picture may fill: the whole screen within the margins, beside the list on a wide screen
   function vArea() {
     if (phone()) {
@@ -743,6 +751,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     viewer.open = true; viewer.sec = k;
     const s = sections[k];
     vEl.style.setProperty("--vc", s.color);
+    themeMeta.content = veilColour(s.color);
     vList.replaceChildren(...picsOf(k).map((it, n) => h("button", { type: "button", class: "v-th", "aria-label": `Bilde ${n + 1}${it.alt ? `: ${it.alt}` : ""}` },
       h("img", { src: it.src, alt: "", loading: "lazy", decoding: "async", draggable: "false" }))));
     vSize();
@@ -761,6 +770,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   function vClose() {
     if (!viewer.open) return;
     viewer.open = false;
+    themeMeta.content = "#ffffff";
     zReset();
     vEl.classList.remove("on");
     document.body.classList.remove("viewing");

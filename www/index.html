@@ -1,4 +1,4 @@
-<!doctype html><html lang="nb"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="nb"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Aksel Gøytil Bødtker</title>
 <meta name="description" content="Portefølje – Aksel Gøytil Bødtker. Eventyrer, oppfinner og journalist.">
 <meta property="og:title" content="Aksel Gøytil Bødtker">
@@ -297,7 +297,7 @@ body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;t
 .viewer{position:fixed;inset:0;z-index:40;touch-action:none;overscroll-behavior:contain;color:var(--ink)}
 .viewer[hidden]{display:none}
 /* the room's colour, half see-through, between the page and the pictures */
-.v-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--vc,#888) 42%,transparent);opacity:0;transition:opacity .35s;cursor:zoom-out}
+.v-veil{position:absolute;inset:-160px 0;background:color-mix(in srgb,var(--vc,#888) 42%,transparent);opacity:0;transition:opacity .35s;cursor:zoom-out}
 .viewer.on .v-veil{opacity:1}
 /* the page's text fades out under it */
 main,.hero,.loop,.index,.arrows,.list-btn,.index-bg{transition:opacity .35s}
@@ -353,6 +353,8 @@ main .txt,main .head,main .meta-col,main figcaption{transition:opacity .35s}
   :root{--lift:calc(env(safe-area-inset-bottom,0px) + 48px)}
   .list-btn,.foot{bottom:var(--lift)}
   .v-nav{bottom:var(--lift)}
+  /* the arrows out at the sides, like the other buttons of the navigation; the count between them */
+  .v-nav{left:var(--gl);right:var(--gr);transform:none;justify-content:space-between}
   .v-list{bottom:calc(var(--lift) + 68px)}
   .v-cap{bottom:calc(var(--lift) + 140px)}
 }
