@@ -178,13 +178,27 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   let loopTop = 1e9;
   // ---------- ?debug in the address: a small window that shows what moves the page (for testing on a phone) ----------
   const DEBUG = /[?&]debug\b/.test(location.search);
-  const dbgLines = [];
+  // the log survives a reload (Safari reloads a page that uses too much memory), so the window shows that it happened
+  let dbgLines = [], dbgLoads = 0, dbgNav = "";
+  if (DEBUG) {
+    try {
+      dbgLoads = +(sessionStorage.getItem("dbgLoads") || 0) + 1; sessionStorage.setItem("dbgLoads", dbgLoads);
+      const old = JSON.parse(sessionStorage.getItem("dbgLines") || "[]");
+      if (old.length) dbgLines = [...old.slice(-6), "— ny innlasting —"];
+    } catch (e) {}
+    dbgNav = performance.getEntriesByType?.("navigation")?.[0]?.type || "";
+    addEventListener("pagehide", () => dbg("pagehide"));
+    document.addEventListener("visibilitychange", () => dbg(`synlig: ${document.visibilityState}`));
+  }
   const dbgBox = DEBUG ? h("pre", { style: "position:fixed;z-index:99;left:4px;top:calc(env(safe-area-inset-top,0px) + 4px);margin:0;padding:6px 8px;max-width:calc(100vw - 8px);font:10px/1.35 ui-monospace,monospace;background:rgba(255,255,255,.92);color:#000;border:1px solid #000;pointer-events:none;white-space:pre-wrap" }) : null;
   if (dbgBox) document.body.append(dbgBox);
   function dbg(msg) {
     if (!DEBUG) return;
-    if (msg) { dbgLines.push(`${(performance.now() / 1000).toFixed(1)} ${msg}`); if (dbgLines.length > 12) dbgLines.shift(); }
-    dbgBox.textContent = `y ${Math.round(scrollY)}  vinduet ${innerHeight}  vh ${vh}  sløyfe ${Math.round(loopTop)}  rom ${active}\n` + dbgLines.join("\n");
+    if (msg) {
+      dbgLines.push(`${(performance.now() / 1000).toFixed(1)} ${msg}`); if (dbgLines.length > 14) dbgLines.shift();
+      try { sessionStorage.setItem("dbgLines", JSON.stringify(dbgLines)); } catch (e) {}
+    }
+    dbgBox.textContent = `innlasting ${dbgLoads} (${dbgNav})  y ${Math.round(scrollY)}  vinduet ${innerHeight}  vh ${vh}  sløyfe ${Math.round(loopTop)}  rom ${active}\n` + dbgLines.join("\n");
   }                   // where the copy of the opening page starts
   let lastResult = "Ingen rask bevegelse ennå";
   let g = null;                         // the scroll gesture in progress
@@ -850,7 +864,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const EDGE = 32;                                         // px along the right edge left to the browser
   // A finger: the rooms take the whole gesture themselves (touch-action: none), so the browser cannot cancel it.
   // The drag follows the finger's main direction and glides on when you let go, slowing to a stop.
-  const TOUCH_GAIN = 1.5, TOUCH_JUMP = 1.1, TOUCH_HOLD = 600;   // px/ms at release, ms
+  // a flick jumps only when the finger is clearly fast as it lets go: 2.4 px/ms (about 2.4 m/s… on screen, a
+  // decisive throw), within 350 ms of touching; an ordinary swipe glides
+  const TOUCH_GAIN = 1.5, TOUCH_JUMP = 2.4, TOUCH_HOLD = 350;   // finger px/ms at release, ms
   let coastRaf = 0;
   const stopCoast = () => { cancelAnimationFrame(coastRaf); coastRaf = 0; };
   function coast(v) {
@@ -865,6 +881,16 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     coastRaf = requestAnimationFrame(step);
   }
   const ax = Math.cos(DRAG_AXIS), ay = Math.sin(DRAG_AXIS);
+  // a sideways finger: how far to scroll so the room's pictures move exactly as far as the finger did. At the
+  // start and end of a room the frame moves slowly, so the scroll goes further there. Past the ends, it scrolls on.
+  function sideways(i, dx) {
+    const s = secs[i];
+    if (!s || !s.travel || !s.L) return -dx * TOUCH_GAIN;
+    const u = clamp((scrollY - s.top) / s.L, 0, 1), e = s.shape.progressAt(u);
+    const e2 = clamp(e - dx / s.travel, 0, 1);
+    if ((e2 >= 1 && e >= 0.999 && dx < 0) || (e2 <= 0 && e <= 0.001 && dx > 0)) return -dx * TOUCH_GAIN;
+    return s.top + s.shape.uAtProgress(e2) * s.L - scrollY;
+  }
   let drag = null, dragMoved = false;
   main.addEventListener("pointerdown", ev => {
     if (ev.button > 0 || ev.target.closest("a, button")) return;
@@ -873,7 +899,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const st = ev.target.closest(".stage"); if (!st) return;
     stopCoast();
     if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); }
-    drag = { id: ev.pointerId, touch: ev.pointerType !== "mouse", x: ev.clientX, y: ev.clientY, t0: ev.timeStamp, lt: ev.timeStamp, y0: scrollY, v: 0, peak: 0, dist: 0 };
+    drag = { id: ev.pointerId, touch: ev.pointerType !== "mouse", x: ev.clientX, y: ev.clientY, sx: ev.clientX, sy: ev.clientY, t0: ev.timeStamp, lt: ev.timeStamp, y0: scrollY, v: 0, fv: 0, peak: 0, dist: 0, axis: null, sec: secs.findIndex(s => s.el.contains(st)) };
     dragMoved = false;
     st.setPointerCapture(ev.pointerId);
   });
@@ -881,15 +907,21 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (!drag || ev.pointerId !== drag.id) return;
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
     drag.x = ev.clientX; drag.y = ev.clientY;
-    const along = drag.touch
-      ? -(Math.abs(dx) > Math.abs(dy) ? dx : dy) * TOUCH_GAIN   // finger: left or up is forwards
-      : -(dx * ax + dy * ay) * DRAG_GAIN;                       // mouse: forwards is positive
+    // a finger keeps to the direction it set out in: sideways, the pictures follow it exactly; up and down, the
+    // page scrolls (left or up is forwards)
+    if (drag.touch && !drag.axis && Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) > 6)
+      drag.axis = Math.abs(ev.clientX - drag.sx) > Math.abs(ev.clientY - drag.sy) ? "x" : "y";
+    let along;
+    if (!drag.touch) along = -(dx * ax + dy * ay) * DRAG_GAIN;  // mouse: forwards is positive
+    else if (drag.axis === "x") along = sideways(drag.sec, dx);
+    else along = -(drag.axis === "y" ? dy : (Math.abs(dx) > Math.abs(dy) ? dx : dy)) * TOUCH_GAIN;
     drag.dist += along;
     if (!dragMoved && Math.abs(drag.dist) > 4) { dragMoved = true; document.body.classList.add("dragging"); hideListSoon(); }
     if (!dragMoved) return;
     scrollBy(0, along);
     const dt = Math.max(1, ev.timeStamp - drag.lt); drag.lt = ev.timeStamp;
     drag.v = drag.v * 0.6 + (along / dt) * 0.4;
+    if (drag.touch) drag.fv = drag.fv * 0.5 + (-(drag.axis === "x" ? dx : dy) / dt) * 0.5;   // the finger's own speed, forwards positive
     drag.peak = Math.max(drag.peak, Math.abs(drag.v));
     const dir = Math.sign(drag.v);
     const lim = drag.touch ? TOUCH_JUMP : limitFor(dir), hold = drag.touch ? TOUCH_HOLD : PROFILE.holdMs;
@@ -904,11 +936,12 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const dur = ev.timeStamp - me.t0, dir = Math.sign(me.dist);
     // a finger jumps on how fast it is moving when it lets go (a flick); the mouse on its top speed
     const still = ev.timeStamp - me.lt > 80;                // the finger stopped before lifting: no flick
-    // a finger never jumps: an ordinary swipe was easily taken for a flick and threw you a whole room (from the
-    // first room up to the opening page). It glides on and stops; the arrows and the list jump.
-    const fast = !me.touch && me.peak >= limitFor(dir) && dur <= PROFILE.holdMs;
+    const fast = me.touch
+      ? !still && Math.abs(me.fv) >= TOUCH_JUMP && Math.sign(me.fv) === dir && dur <= TOUCH_HOLD
+      : me.peak >= limitFor(dir) && dur <= PROFILE.holdMs;
     const target = fast ? jumpFrom(me.y0, dir) : null;
-    report(me.touch ? Math.abs(me.v) : me.peak, dur, "slapp draget", target != null);
+    if (me.touch) dbg(`slipp: finger ${me.fv.toFixed(2)} px/ms, ${Math.round(dur)} ms${fast ? ", hopper" : ""}`);
+    report(me.touch ? Math.abs(me.fv) : me.peak, dur, "slapp draget", target != null);
     if (target != null) animateTo(target, PROFILE.jumpMs, easeOut, null, dir);
     else if (me.touch && !still) coast(me.v);
   }
@@ -928,6 +961,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const id = location.hash.slice(1);
   if (id && document.getElementById(id)) scrollTo(0, posOf(id));
   showList();
+  dbg(`startet, y ${Math.round(scrollY)}`);
 }
 
 // ---------- boot ----------
