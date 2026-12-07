@@ -401,8 +401,8 @@ html.mdrag,html.mdrag *{user-select:none;-webkit-user-select:none}
 .finder:hover img,.finder:focus-visible img{transform:scale(1.07) rotate(-4deg)}
 @media (max-width:760px){.finder{height:clamp(90px,17svh,150px)}}
 body.viewing .finder{opacity:0;pointer-events:none}
-/* a long caption wraps to the width of its picture */
-.bleed figcaption.long{right:0;white-space:normal;line-height:1.35}
+/* a caption wraps to the width of its picture, never further */
+.bleed figcaption{right:0;white-space:normal;line-height:1.35}
 .v-box.cut .v-img{box-shadow:none;filter:drop-shadow(0 18px 22px rgba(0,0,0,.25))}
 .v-box.cut .v-glow{display:none}
 /* the mark above the list: a link home */
@@ -433,10 +433,8 @@ figure[style*="--tilt"]:hover .pic{transform:scale(1.03)}
 }
 /* e-mail, phone and company number: one line across the column, the ends in line with the buttons below */
 .hero-contact .links.row{justify-content:space-between!important;flex-wrap:wrap!important;gap:4px 10px!important}
-/* the line shrinks with the column, so the three always fit on it */
-.hero-contact{container-type:inline-size}
-.hero-contact .links.row{font-size:max(11px,min(1em,4.5cqi))}
-@media (max-width:760px){.hero-contact .links.row{font-size:min(16px,4.5cqi)}}
+/* the line breaks where the column is too narrow for all three */
+@media (max-width:760px){.hero-contact .links.row{font-size:min(16px,4.1vw)}}
 /* a page that opens on pictures instead of text: all of them on the first screen, scattered a little */
 .hero .hero-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3vw;
   align-self:stretch;height:calc(100svh - 2 * var(--vm) - env(safe-area-inset-top,0px));padding:24px 0}
