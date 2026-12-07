@@ -1,0 +1,345 @@
+<!doctype html><html lang="nb"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aksel Gøytil Bødtker</title>
+<meta name="description" content="Portefølje – Aksel Gøytil Bødtker. Eventyrer, oppfinner og journalist.">
+<meta property="og:title" content="Aksel Gøytil Bødtker">
+<meta property="og:description" content="Portefølje – eventyrer, oppfinner og journalist.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.bdtkr.no/media/side-meg-dress.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE occasion: a personal portfolio, calm and confident
+   IDEA an exhibition corridor: white walls; each project's colour only where its room begins and ends
+   PICTURE the rooms themselves: wide tracks of images with deep layered shadows and colour bleeding into the wall
+   COLOUR white ground, near-black ink; each section brings its own colour as gradients at its start and end
+   TYPE Schibsted Grotesk, heavy for names and titles, regular for text
+   LAYOUT laptop: portrait left, name, intro and the room list right; phone: portrait, name, intro, list stacked.
+   Content comes from content.json (or a CMS returning the same shape); layout lives here, motion in app.js + scroll-model.js */
+:root{--u:8px;--vm:max(14svh,calc(var(--u) * 14));color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:var(--ink);--accent:#141414;--g:max(5vw,16px);--gl:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px));--font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---------- opening section ---------- */
+/* laptop: the list on the left; the right half holds the portrait at the top and the short text under it */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh;padding-block:calc(env(safe-area-inset-top,0px) + var(--vm)) var(--vm);padding-left:var(--gl);padding-right:var(--gr)}
+.hero-col{grid-column:2;align-self:center;display:flex;flex-direction:column;gap:calc(var(--u) * 3)}
+.hero .bleed{width:fit-content;max-width:100%}
+.hero .bleed .pic{width:auto;max-width:100%;height:clamp(240px,calc(100svh - 2 * var(--vm) - 340px),420px);object-fit:cover}
+.hero-text{display:flex;flex-direction:column;gap:14px}
+.hero-text{container-type:inline-size}
+.hero-text h1.name{font-size:calc(var(--nk,.16) * 99.5cqi)}
+.hero-text h1.name span{display:block;width:max-content;max-width:none}
+.hero .contact{margin:6px 0 0}
+.hero-contact .note{font-size:inherit;color:inherit}
+.hero-contact{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%}
+.hero-contact .links.row{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:12px;margin:0;width:100%;white-space:nowrap}
+.hero .contact a{color:inherit}
+h1{font-size:clamp(36px,4vw,60px);line-height:1;letter-spacing:-.03em;margin:0;font-weight:700}
+.role{font-size:clamp(26px,3vw,44px);line-height:1.12;letter-spacing:-.02em;font-weight:400;margin:0;color:var(--ink);text-wrap:balance}
+.intro:empty{display:none}
+.intro p{margin:0 0 .7em;max-width:52ch}
+.note{color:var(--mute);font-size:13px;margin:0}
+
+/* ---------- images: layered shadow and colour bleeding into the wall ---------- */
+.bleed{position:relative;isolation:isolate;margin:0;flex:none}
+.bleed{--sh:color-mix(in srgb,var(--tint,#555) 22%,rgba(0,0,0,.05))}
+.bleed .pic{position:relative;z-index:1;display:block;height:100%;width:auto;max-width:none;border-radius:0;box-shadow:0 2px 6px var(--sh),0 8px 22px var(--sh),0 22px 54px var(--sh),0 44px 110px var(--sh)}
+.bleed .glow{position:absolute;z-index:0;left:6%;top:12%;width:88%;height:84%;object-fit:cover;filter:blur(34px) saturate(1.3);opacity:calc(var(--vis,0) * .32);transition:opacity .5s;pointer-events:none}
+.bleed.flat .pic{box-shadow:none}
+.bleed.cutout .pic{filter:drop-shadow(0 2px 3px var(--sh)) drop-shadow(0 8px 12px var(--sh)) drop-shadow(0 20px 28px var(--sh)) drop-shadow(0 40px 48px var(--sh))}
+/* the copy of the opening page after the contact part: a little taller than the screen, so you can scroll past its top */
+.hero.loop{min-height:calc(100svh + 60px)}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0}
+.links a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.lead{font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.01em;margin:6px 0 -6px;font-weight:600}
+.contact a{color:inherit}
+/* captions above the pictures, where the wall is lighter */
+.bleed figcaption{position:absolute;bottom:calc(100% + 10px);left:0;font-size:14px;color:var(--mute);white-space:nowrap}
+
+/* ---------- sections: a sticky room whose track moves sideways ---------- */
+.sec{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg);color:var(--ink)}
+/* thin straight line between sections */
+.sec::before{content:"";position:absolute;z-index:4;left:0;right:0;top:0;height:1px;background:var(--ink);opacity:var(--line,0);pointer-events:none}
+/* a section out of focus fades towards white */
+.stage::after{content:"";position:absolute;inset:0;z-index:3;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .5s}
+.sec.dim .stage::after{opacity:.45}
+/* drawing cost: what fades gets its own layer, so the long track of pictures is not drawn again on every frame;
+   the glow is only drawn for pictures near the screen, and rooms far away are not drawn at all */
+.stage::after,.track::before,.track::after{will-change:opacity}
+.bleed .glow{display:none}
+.bleed.lit .glow{display:block}
+.sec.far .stage{visibility:hidden}
+.track{position:absolute;top:0;left:0;height:100%;width:max-content;display:flex;gap:calc(var(--u) * 12);padding:calc(env(safe-area-inset-top,0px) + var(--vm)) var(--gr) var(--vm) calc(var(--gl) + var(--list-w,18vw) + clamp(40px,4vw,72px));will-change:transform}
+.track>*{flex:none}
+.track{isolation:isolate;padding-right:calc(var(--gr) + 30vw)}
+.track::before,.track::after{right:-2px;width:calc(100vw + 2px);opacity:var(--enter,0);background:linear-gradient(to left,color-mix(in srgb,var(--c) 18%,var(--bg)) 0,color-mix(in srgb,var(--c) 14%,var(--bg)) 2px,color-mix(in srgb,var(--c) 9%,var(--bg)) 25vw,color-mix(in srgb,var(--c) 4%,var(--bg)) 50vw,color-mix(in srgb,var(--c) 1.5%,var(--bg)) 75vw,var(--bg) 100vw)}
+/* the section colour: full only at the outermost edge, fading in many steps over a whole screen width */
+.track::before{left:-2px;width:calc(100vw + 2px);opacity:var(--enter,0);background:linear-gradient(to right,color-mix(in srgb,var(--c) 28%,var(--bg)) 0,color-mix(in srgb,var(--c) 22%,var(--bg)) 2px,color-mix(in srgb,var(--c) 14%,var(--bg)) 25vw,color-mix(in srgb,var(--c) 6%,var(--bg)) 50vw,color-mix(in srgb,var(--c) 2%,var(--bg)) 75vw,var(--bg) 100vw)}
+.track::after{right:0;width:100vw;background:linear-gradient(to left,var(--c) 0,var(--c) 1px,color-mix(in srgb,var(--c) 26%,var(--bg)) 1px,color-mix(in srgb,var(--c) 14%,var(--bg)) 25vw,color-mix(in srgb,var(--c) 6%,var(--bg)) 50vw,color-mix(in srgb,var(--c) 2%,var(--bg)) 75vw,var(--bg) 100vw)}
+.y-top{align-self:flex-start}
+.y-middle{align-self:center}
+.y-bottom{align-self:flex-end}
+.head{width:clamp(17rem,26vw,24rem);align-self:flex-end;display:flex;flex-direction:column;gap:calc(var(--u) * 2)}
+.head .k{font-weight:400}
+.head h2{font-size:clamp(36px,4.4vw,64px);line-height:1.02;letter-spacing:-.025em;margin:0;font-weight:700;text-wrap:balance}
+.head .meta{font-weight:400;margin:0}
+/* De ensidiges forlag: the title in the same font and style as on ensidige.org */
+.title-def{font-family:Manrope,var(--font)!important;font-weight:700;text-transform:uppercase;letter-spacing:-.05em}
+.head h2.title-def{line-height:.9}
+.head .head-mark{display:block;align-self:flex-start;width:clamp(160px,15vw,260px);height:auto;object-fit:contain}
+.head .logo-title img{display:block;height:clamp(48px,5.6vw,84px);width:auto;max-width:100%}
+.head .sum{margin:0;font-size:18px;line-height:1.45}
+.txt{width:clamp(13rem,16vw,16.5rem)}
+.txt h3{font-size:16px;margin:0 0 6px;font-weight:600}
+.txt p{margin:0;font-size:15px;line-height:1.55}
+.size-l{height:62svh}
+.size-m{height:52svh}
+.size-s{height:30svh}
+/* laptop: keep the room's content clear of the small index in the top-left corner */
+@media (min-width:761px){
+  /* what one screen of a room holds, inside the margins: one and a half text columns and an upright picture,
+     or one text column and a lying picture. --aw is the visible width right of the list. */
+  .track{--gp:calc(var(--u) * 4);gap:var(--gp);--tw:clamp(12.5rem,15vw,16rem);--aw:calc(100vw - var(--gl) - var(--list-w,18vw) - clamp(40px,4vw,72px) - var(--gr))}
+  .txt{width:var(--tw)}
+  .bleed.wide{--fitw:calc(var(--aw) - var(--tw) - var(--gp))}
+  .bleed.tall{--fitw:calc(var(--aw) - 1.5 * var(--tw) - 2 * var(--gp))}
+  /* pictures in three sizes inside the same top and bottom margin, never wider than the room allows */
+  .size-l{height:min(calc(100svh - 2 * var(--vm)),calc(var(--fitw) / var(--ar,1)))}
+  .size-m{height:min(calc((100svh - 2 * var(--vm)) * .9),calc(var(--fitw) / var(--ar,1)))}
+  .size-s{height:min(calc((100svh - 2 * var(--vm)) * .5),calc(var(--fitw) / var(--ar,1)))}
+  /* the opening page: the portrait stands beside the text */
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  /* portrait and text side by side: the name level with the picture's top, the text ending level with its bottom;
+     links, contact and the company line on their own line under both */
+  .hero-col{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:calc(var(--u) * 6);row-gap:calc(var(--u) * 4);align-items:stretch}
+  .hero .bleed{grid-row:1;grid-column:1}
+  .hero .bleed .pic{height:clamp(260px,min(calc(100svh - 2 * var(--vm) - 120px),34vw),520px)}
+  .hero-text{grid-row:1;grid-column:2;gap:14px}
+  .hero-text h1{margin-top:-.1em}
+  .hero-text .lead{margin-top:auto}
+  .hero-text .role{margin-top:auto}
+  .hero-text .intro p:last-child{margin-bottom:0}
+  .hero-contact{grid-row:2;grid-column:1 / -1}
+  .hero-contact .links{margin:0}
+}
+.foot{position:absolute;left:var(--gl);right:var(--gr);bottom:calc(env(safe-area-inset-bottom,0px) + var(--g));display:flex;justify-content:space-between;align-items:center;gap:16px;z-index:2;min-height:44px}
+.foot .count{font-size:14px;font-weight:400}
+.bar{display:none}
+.edge{display:none}
+
+/* ---------- the list of sections, as in bk2lå: fixed on the left, large on the opening page, small in the rooms ---------- */
+.index{position:fixed;z-index:5;left:var(--gl);top:calc(env(safe-area-inset-top,0px) + var(--g) + 64px);color:var(--ink);transition:opacity .35s,color .3s}
+/* laptop: the list sits in the vertical middle of the screen */
+@media (min-width:761px){.index{top:50%;transform:translateY(-50%)}}
+.index.faded{opacity:0;pointer-events:none}
+.index.faded *{pointer-events:none!important}
+.index-bg{position:fixed;z-index:4;left:0;top:0;bottom:0;width:calc(var(--gl) + var(--list-w,18vw) + 72px);pointer-events:none;opacity:0;transform:translateX(-40px);transition:opacity .45s ease,transform .45s ease;
+  background:linear-gradient(to right,color-mix(in srgb,var(--c,#888) 22%,var(--bg)) 0,color-mix(in srgb,var(--c,#888) 18%,var(--bg)) 20%,color-mix(in srgb,var(--c,#888) 12%,var(--bg)) 40%,color-mix(in srgb,var(--c,#888) 6%,rgba(255,255,255,.6)) 62%,color-mix(in srgb,var(--c,#888) 2%,rgba(255,255,255,.25)) 82%,rgba(255,255,255,0) 100%)}
+body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.index ol,.index-flow ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.index a,.index-flow a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;color:inherit}
+.thumb{position:relative;display:block;padding-bottom:5px}
+.thumb b{display:block;font-size:17px;font-weight:600;line-height:1.15;white-space:nowrap}
+.thumb.logo img{display:block;height:22px;width:auto}
+.info{font-size:13px;line-height:1.3;font-weight:400;color:var(--ink);white-space:nowrap}
+.pm{position:absolute;top:-3px;bottom:2px;left:0;width:var(--pw,2px);background:var(--mark,#141414);transform:translateX(var(--px,0px));will-change:transform,width}
+.hm{position:absolute;bottom:0;height:2px;width:2px;margin-left:-1px;background:#141414;opacity:0;pointer-events:none}
+.index .thumb:hover .hm{opacity:.45;top:0;height:auto}
+.index .thumb{cursor:pointer}
+.index a[aria-current="true"] .info{font-weight:600}
+/* inside the rooms the list sits on a soft white veil, so pictures passing under it do not hide the text */
+.index.in-room::before{display:none;content:"";position:absolute;z-index:-1;left:calc(-1 * var(--gl));top:-120px;bottom:-60px;width:calc(var(--gl) + 100% + 120px);background:linear-gradient(to right,rgba(255,255,255,.92) 0,rgba(255,255,255,.88) calc(var(--gl) + 100%),rgba(255,255,255,0) 100%);pointer-events:none}
+.index-flow{display:none}
+/* buttons: up in the room's top-left corner, next at the bottom */
+.nav-btn{border:1px solid transparent;background:transparent;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:500;white-space:nowrap;min-height:44px;transition:border-color .2s,box-shadow .2s}
+
+.arrows{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .35s,color .3s}
+.arrows.on{opacity:1}
+.arrows.on .nav-btn{pointer-events:auto}
+.nav-btn.up{position:absolute;top:calc(env(safe-area-inset-top,0px) + var(--g));left:var(--gl);width:44px;padding:0;display:grid;place-items:center;font-size:18px}
+.nav-btn.up{border:0;font-size:22px;overflow:visible}
+.nav-btn.up::after{content:"";position:absolute;inset:0;border:1.5px solid currentColor;border-radius:50%;opacity:calc(var(--hot,0) * .8);transform:scale(calc(.7 + var(--hot,0) * .3));pointer-events:none}
+.nav-btn.up:hover::after,.nav-btn.up.ready::after{opacity:.8;transform:none}
+.nav-btn.up.pulse::after,.nav-btn.down.pulse::after{animation:pulse .9s ease-out infinite}
+.nav-btn.down::after{content:"";position:absolute;inset:-1px;border:1.5px solid currentColor;border-radius:999px;opacity:calc(var(--hot,0) * .8);transform:scale(calc(.7 + var(--hot,0) * .3));pointer-events:none}
+.nav-btn.down.ready::after{opacity:.8;transform:none}
+@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.5)}}
+.nav-btn.down{position:absolute;right:0;bottom:0;border-color:transparent;box-shadow:none;transition:border-color .2s,box-shadow .2s,opacity .35s}
+.nav-btn.down:hover{border-color:currentColor}
+.nav-btn.down.early{opacity:0;pointer-events:none}
+/* the list button bottom left: «2 av 6» with an outline */
+.list-btn{position:fixed;z-index:6;left:var(--gl);bottom:calc(env(safe-area-inset-bottom,0px) + var(--g));min-height:44px;padding:10px 18px;border:1px solid currentColor;border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.list-btn.on{opacity:1;pointer-events:auto}
+@media (min-width:761px){.list-btn{border-color:transparent;background:none;padding-inline:0;cursor:default;pointer-events:none!important;font-weight:400;opacity:0}.list-btn.on{opacity:1}}
+.head-pic{display:none}
+.meta-col{display:none}
+.end .nav-btn{border-color:currentColor}
+
+/* ---------- closing ---------- */
+.end{padding-block:14vh calc(env(safe-area-inset-bottom,0px) + 10vh);padding-left:var(--gl);padding-right:var(--gr);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.end h2{font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+.end p{margin:0;color:var(--mute)}
+.status{padding:30vh var(--gr) 30vh var(--gl);color:var(--mute)}
+
+.arrows.end .down{visibility:hidden}
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:calc(env(safe-area-inset-top,0px) + 24px) 48px;min-height:0}
+  /* the opening page on a phone: portrait and text in the middle, with a margin all round */
+  .hero{padding:calc(env(safe-area-inset-top,0px) + 48px) max(28px,8vw) 56px}
+  .hero-col{align-items:center;text-align:center}
+  .hero-text{align-self:stretch}
+  .hero-text h1.name span{margin-inline:auto}
+  .hero .bleed{margin-inline:auto}
+  .hero .bleed .pic{height:min(50svh,420px)}
+
+  .hero-contact{align-self:stretch}
+  .hero-contact .links.row{font-size:min(16px,4.3vw)}
+  .hero-contact .links{margin:0}
+  .arrows.hero .up{visibility:hidden}
+  /* a smaller blur is much cheaper for a phone to draw */
+  .bleed .glow{filter:blur(22px)}
+  /* in the rooms a finger's whole gesture is ours (the browser cannot take it over and cancel it),
+     except along the right edge, which stays the phone's own scroll bar */
+  .stage{touch-action:none}
+  .edge{position:fixed;z-index:9;top:0;right:0;bottom:0;width:32px;touch-action:pan-y}
+  /* keep the buttons clear of the right edge, where the phone's own scroll bar is */
+  .foot{right:calc(var(--gr) + 18px)}
+  .arrows.hero .down{border-color:currentColor;background:rgba(255,255,255,.85)}
+  .hero-col{grid-column:1}
+  .hero .bleed .pic{max-height:56svh}
+  /* the list opens from the left side, over the page */
+  .index{top:0;left:0;bottom:0;width:min(100vw,460px);padding:calc(env(safe-area-inset-top,0px) + 32px) 24px 96px var(--gl);transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
+  /* the list drawer: the room colour fading out towards the right, no hard white edge */
+  .index{background:linear-gradient(to right,color-mix(in srgb,var(--mark,#888) 16%,#fff) 0,color-mix(in srgb,var(--mark,#888) 12%,#fff) 55%,color-mix(in srgb,var(--mark,#888) 7%,rgba(255,255,255,.9)) 78%,rgba(255,255,255,0) 100%)}
+  .index.faded{opacity:1}
+  body.nav-open .index{transform:none}
+  .index{z-index:7}
+  .list-btn{z-index:8}
+  body.nav-open .arrows{opacity:0;pointer-events:none}
+  body.nav-open .index *{pointer-events:auto!important}
+  .index-bg{display:none}
+  /* the list stays above the first room until it has become the button */
+  .index-flow{display:block;position:relative;z-index:6;transform-origin:0 100%;will-change:transform,opacity}
+  .list-btn{border-color:transparent;background:transparent;transition:opacity .3s,border-color .25s,background-color .25s}
+  .list-btn.framed{border-color:currentColor;background:rgba(255,255,255,.85)}
+  .hero-col{order:-1}
+  .track>.is-head{display:none}
+  /* the room header always fits between the margins: the picture gives way when the text is long */
+  .head{max-height:calc(100svh - 18svh - env(safe-area-inset-top,0px))}
+  /* the picture above the title keeps its own proportions: as wide as the room allows at its height */
+  /* the picture above the title fills the whole column, centred, and keeps its own proportions */
+  .head-pic{display:block;flex:none;width:100%;align-self:center;aspect-ratio:var(--ar,1.5);height:auto;margin-bottom:4px}
+  /* the small line of year and role: one short line in a smaller size, so the header still fits */
+  .head .meta{display:none}
+  .meta-col{display:block;flex:none;align-self:flex-end;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;line-height:1.3;font-weight:400;max-height:calc(100svh - 26svh - env(safe-area-inset-top,0px));margin-left:calc(var(--u) * -3)}
+  /* the picture fills its box exactly and can never spill over the title (Safari does not always resolve height:100% here) */
+  .head-pic{position:relative}
+  .head-pic .pic{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+  .nav-btn.down{width:44px;padding:0;display:grid;place-items:center;font-size:20px}
+  .index-flow ol{gap:14px}
+  .index-flow a{flex-direction:column;align-items:flex-start;gap:6px}
+  .track{padding-left:var(--gl)}
+  .track{gap:calc(var(--u) * 6);padding-top:calc(env(safe-area-inset-top,0px) + 13svh);padding-bottom:13svh}
+  .head{width:78vw}
+  /* the mark above the title: small enough that the whole header fits inside the margins */
+  .head .head-mark{width:auto;height:min(12svh,110px);max-width:40vw}
+  .txt{width:66vw}
+  .size-l{height:42svh}
+  .size-m{height:40svh}
+  .size-s{height:24svh}
+  .end{grid-template-columns:minmax(0,1fr)}
+}
+/* phone: the opening part fills exactly one screen (the portrait takes what the text leaves),
+   then a thin line, then the list */
+@media (max-width:760px){
+  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 40px);gap:0}
+  .hero-col{height:calc(100svh - env(safe-area-inset-top,0px) - 40px);padding-bottom:64px;gap:18px;justify-content:flex-start}
+  .hero .bleed{flex:1 1 0;min-height:120px;width:auto;display:flex;justify-content:center}
+  /* the portrait keeps its proportions: as tall as there is room for, but never wider than the screen allows */
+  .hero .bleed .pic{height:100%;max-height:calc((100vw - 2 * max(28px,8vw)) / var(--ar,.8));width:auto;max-width:none;object-fit:fill}
+  .hero-text{flex:none;gap:8px}
+  .hero-contact{flex:none}
+  .index-flow{padding-top:32px}
+  /* the soft white ground reaches past the margins: clip it at the screen edge so the page never scrolls sideways */
+  .hero{overflow-x:clip}
+  /* a white ground with soft edges behind the moving list, so the line above never shows through it */
+  .index-flow::before{content:"";position:absolute;inset:-24px -40px -48px -40px;z-index:-1;pointer-events:none;background:#fff;opacity:var(--paper,0);
+    --fv:linear-gradient(to bottom,transparent,#000 40px,#000 calc(100% - 40px),transparent);--fh:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent);
+    -webkit-mask-image:var(--fv),var(--fh);mask-image:var(--fv),var(--fh);-webkit-mask-composite:source-in;mask-composite:intersect;will-change:opacity}
+  /* the line between the opening part and the list, across the whole screen */
+  .hero-col{position:relative}
+  .hero-col::after{content:"";position:absolute;bottom:0;left:calc((100% - 100vw) / 2);width:100vw;height:1px;background:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.index,.index .label{transition:none}}
+
+/* hierarchy by weight, not by grey: headings are heavy, all other text is regular, all in the same ink */
+.txt h3,.index b,.index-flow b{font-weight:700}
+.bleed figcaption,.note,.end p,.status{font-weight:400}
+
+/* ---------- picture viewer ---------- */
+.track figure[data-img]{cursor:zoom-in}
+.viewer{position:fixed;inset:0;z-index:40;touch-action:none;overscroll-behavior:contain;color:var(--ink)}
+.viewer[hidden]{display:none}
+/* the room's colour, half see-through, between the page and the pictures */
+.v-veil{position:absolute;inset:0;background:color-mix(in srgb,var(--vc,#888) 42%,transparent);opacity:0;transition:opacity .35s;cursor:zoom-out}
+.viewer.on .v-veil{opacity:1}
+/* the page's text fades out under it */
+main,.hero,.loop,.index,.arrows,.list-btn,.index-bg{transition:opacity .35s}
+body.viewing main .txt,body.viewing main .head,body.viewing main figcaption,body.viewing main .meta-col,body.viewing .index,body.viewing .arrows,body.viewing .list-btn,body.viewing .foot{opacity:0!important;pointer-events:none}
+main .txt,main .head,main .meta-col,main figcaption{transition:opacity .35s}
+.v-box{position:fixed;margin:0}
+.v-img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;box-shadow:0 28px 60px -24px color-mix(in srgb,var(--tint,#888) 70%,transparent),0 6px 18px -8px rgba(0,0,0,.25);user-select:none}
+.v-glow{position:absolute;inset:6%;width:88%;height:88%;object-fit:cover;filter:blur(40px) saturate(1.3);opacity:.6;pointer-events:none}
+.v-cap{position:fixed;left:0;right:0;bottom:84px;margin:0;text-align:center;font-size:14px;font-weight:400;pointer-events:none;opacity:0;transition:opacity .35s}
+/* the pictures of the room stand under each other where the list of sections stands, one per row like the sections */
+.v-list{position:fixed;left:calc(var(--gl) - 5px);top:50%;transform:translateY(-50%);width:var(--list-w,18vw);max-height:calc(100svh - 160px);overflow-y:auto;display:flex;flex-direction:column;align-items:flex-start;gap:var(--tg,14px);padding:5px 5px 10px;opacity:0;transition:opacity .35s;scrollbar-width:none}
+.v-th{position:relative;flex:none;display:block;height:var(--th,56px);padding:0;border:0;background:none;cursor:pointer}
+.v-th img{display:block;height:100%;width:auto;max-width:var(--list-w,18vw)}
+.v-th[aria-current="true"]::after{content:"";position:absolute;inset:-4px;border:1px solid currentColor;pointer-events:none}
+.v-nav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);display:flex;align-items:center;gap:18px;opacity:0;transition:opacity .35s}
+.v-nav .nav-btn{width:48px;height:48px;padding:0;display:grid;place-items:center;font-size:20px;border:1px solid currentColor;border-radius:999px;background:rgba(255,255,255,.85);cursor:pointer}
+.v-count{font-size:14px;font-weight:400;min-width:5.5em;text-align:center}
+.v-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:calc(var(--gr) - 8px);width:48px;height:48px;border:0;background:none;font-size:34px;line-height:1;font-weight:300;cursor:pointer;opacity:0;transition:opacity .35s;color:inherit}
+.viewer.on .v-list,.viewer.on .v-nav,.viewer.on .v-x,.viewer.on .v-cap{opacity:1}
+/* zoomed in: the arrows and the other pictures give way; the chosen one stays in the list with a dot for where you are */
+.v-box{z-index:1}
+.v-list,.v-x{z-index:2}
+.v-img{transform-origin:50% 50%;cursor:zoom-in}
+.viewer.zoomed .v-img{cursor:grab}
+.viewer.zoomed .v-img:active{cursor:grabbing}
+.v-glow,.v-th,.v-th::after{transition:opacity .3s}
+.viewer.zoomed .v-nav,.viewer.zoomed .v-cap,.viewer.zoomed .v-glow{opacity:0;pointer-events:none}
+.viewer.zoomed .v-th:not([aria-current="true"]){opacity:0;pointer-events:none}
+.viewer.zoomed .v-th[aria-current="true"]::after{opacity:0}
+.v-dot{position:absolute;z-index:1;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#000;box-shadow:0 0 0 1.5px #fff;opacity:0;pointer-events:none;transition:opacity .3s}
+.viewer.zoomed .v-dot{opacity:1}
+@media (max-width:760px){
+  .v-list{left:0;right:0;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:none;width:auto;max-height:none;flex-direction:row;align-items:flex-end;overflow-x:auto;overflow-y:hidden;padding:5px 16px 10px;gap:12px;touch-action:pan-x}
+  .v-th{height:58px}
+  .v-th img{max-width:none}
+  .v-cap{bottom:calc(env(safe-area-inset-bottom,0px) + 164px)}
+  .v-x{right:8px}
+  .v-glow{filter:blur(22px)}
+}
+
+/* phone: the list button's outline comes alive while scrolling: a thicker stretch, narrowing to the line at both ends, runs round it */
+.list-btn .ring{display:none}
+@media (max-width:760px){
+  .list-btn .ring{display:block;position:absolute;left:-1px;top:-1px;width:100%;height:100%;overflow:visible;pointer-events:none;fill:currentColor;opacity:0;transition:opacity .2s}
+  .list-btn.framed .ring{opacity:1}
+}
+</style>
+
+<div id="app" data-content="content.json">
+  <p class="status" id="status">Laster innhold …</p>
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body></html>

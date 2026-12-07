@@ -1,0 +1,890 @@
+// Portfolio: renders content.json and drives the sideways rooms.
+//
+// Content shape (a CMS can return the same JSON from any URL; set data-content on #app):
+//   site:     { name, role, lead?, intro: [text], links?: [{label, href}], portrait: {src,width,height,alt,flat?},
+//               contact: {email, phone, org?}, note? }
+//   sections: [{ id, kind, title, year, role, summary, links?, color, ink?,
+//                items: [ {type:"text", heading?, body?, links?, y}, {type:"image", src, width, height, alt,
+//                         size:"s"|"m"|"l", y, caption?, glow?, flat?} ] }]
+//   flat = an image with a transparent background (logo, icon, drawing): no frame shadow, no colour glow.
+//   y = "top" | "middle" | "bottom": where the item sits in the room's height.
+//
+// The motion itself (speed curve, section length, jump thresholds) lives in scroll-model.js.
+
+import { PROFILE, section } from "./scroll-model.js";
+
+const app = document.getElementById("app");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+// ---------- tiny DOM helper: text always goes in as text, never as markup ----------
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("--")) el.style.setProperty(k, v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : String(kid));
+  return el;
+}
+const inkFor = hex => {
+  const n = parseInt(String(hex).replace("#", ""), 16);
+  const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return l > 0.6 ? "#16140f" : "#f6f3ec";
+};
+
+// periods: en dash between years, and «dd.» (to this day) after an open end
+const period = y => !y ? "" : String(y).replace(/\s*[-–]\s*/g, "–").replace(/–$/, "–dd.");
+const linkList = links => links?.length ? h("p", { class: "links" }, links.map(l => h("a", /^(mailto|tel):/.test(l.href) ? { href: l.href } : { href: l.href, target: "_blank", rel: "noopener" }, l.label))) : null;
+function picture(item, cls = "") {
+  const deep = !item.flat && item.glow !== false && item.size !== "s";
+  return h("figure", { class: `bleed ${item.width && item.height && item.width <= item.height ? "tall" : "wide"} ${deep ? "deep" : ""} ${item.flat ? "flat" : ""} ${item.cutout ? "cutout" : ""} ${cls}`.trim(), "--tint": item.tint, "--ar": item.width && item.height ? (item.width / item.height).toFixed(4) : null },
+    deep && h("img", { class: "glow", src: item.src, alt: "", "aria-hidden": "true", loading: item.eager ? "eager" : "lazy", decoding: "async" }),
+    h("img", { class: "pic", src: item.src, width: item.width, height: item.height, alt: item.alt || "", loading: item.eager ? "eager" : "lazy", decoding: "async" }),
+    item.caption && h("figcaption", {}, item.caption));
+}
+
+// ---------- the list of sections (the same on the opening page and in the rooms) ----------
+function sectionList(sections, cls) {
+  // text only: the title (or the logo, where there is one) with one line of info under it, always visible.
+  // The title is the track for the marker and the place you click to go into the room.
+  return h("nav", { class: cls, "aria-label": "Seksjoner" },
+    h("ol", {}, sections.map(s => h("li", {}, h("a", { href: `#${s.id}`, "aria-label": s.title },
+      h("span", { class: `thumb ${s.logo ? "logo" : ""}` },
+        s.logo ? h("img", { src: s.logo.src, alt: "", draggable: "false" }) : h("b", { class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
+        h("span", { class: "hm", "aria-hidden": "true" }),
+        h("span", { class: "pm", "aria-hidden": "true" })),
+      h("span", { class: "info" }, period(s.year) || s.role))))));
+}
+
+// ---------- render ----------
+function render(data) {
+  const { site, sections } = data;
+
+  const index = sectionList(sections, "index");             // fixed on the left on a laptop
+  const hero = h("header", { class: "hero", id: "top" },
+    sectionList(sections, "index-flow"),                    // the same list in the page flow on a phone
+    h("div", { class: "hero-col" },
+    picture({ ...site.portrait, size: "l", glow: true }),
+    h("div", { class: "hero-text" },
+      // the name on two lines, sized so the wider of them spans the column (see fitName)
+      h("h1", { class: "name" }, ...(n => [n.slice(0, n.lastIndexOf(" ")), n.slice(n.lastIndexOf(" ") + 1)])(site.name).map(t => h("span", {}, t))),
+      h("p", { class: "role" }, site.role),
+      site.lead && h("h2", { class: "lead" }, site.lead),
+      h("div", { class: "intro" }, site.intro.map(t => h("p", {}, t)))),
+    // two lines spread across the whole width: the links and e-mail, then phone and company number
+    h("div", { class: "hero-contact" },
+      h("p", { class: "links row" }, [...(site.links || []), { label: site.contact.email, href: `mailto:${site.contact.email}` }]
+        .map(l => h("a", /^(mailto|tel):/.test(l.href) ? { href: l.href } : { href: l.href, target: "_blank", rel: "noopener" }, l.label))),
+      h("p", { class: "links row" },
+        h("a", { href: `tel:${site.contact.phone.replace(/\s/g, "")}` }, site.contact.phone),
+        site.contact.org && h("span", { class: "org" }, site.contact.org)),
+      site.note && h("p", { class: "note" }, site.note))));
+  // the name's size is a share of the column's width: measured once in the real font, so the widest line fits exactly
+  const fitName = () => {
+    const h1 = hero.querySelector("h1.name"); if (!h1) return;
+    h1.style.fontSize = "100px";
+    const w = Math.max(...[...h1.children].map(s => s.getBoundingClientRect().width));
+    h1.style.fontSize = "";
+    if (w) h1.style.setProperty("--nk", (100 / w).toFixed(5));
+  };
+  requestAnimationFrame(fitName);
+  document.fonts?.ready.then(fitName);
+
+  const rooms = sections.map((s, i) => {
+    const ink = s.ink || inkFor(s.color);
+    // on a phone the room's first picture stands above the title instead of in the track (not where the room has its own mark)
+    // only a lying or square picture goes above the text, never an upright one
+    const flatOrSquare = x => x.type === "image" && x.width >= x.height;
+    const headIm = !s.mark && (s.items.find(x => flatOrSquare(x) && !x.flat) || s.items.find(flatOrSquare));
+    const pics = s.items.filter(x => x.type === "image");
+    const tag = (fig, it) => { fig.dataset.sec = i; fig.dataset.img = pics.indexOf(it); return fig; };   // which picture the viewer opens
+    const items = s.items.map(it => it.type === "image"
+      ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}`), it)
+      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), it.body && h("p", {}, it.body), linkList(it.links)));
+    return h("section", { class: "sec", id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
+      h("div", { class: "stage" },
+        h("div", { class: "track" },
+          h("header", { class: "head" },
+            headIm && tag(picture({ ...headIm, alt: "", caption: null, eager: true }, "head-pic"), headIm),   // with the same shadow and glow as in the track
+            s.mark && h("img", { class: "head-mark", src: s.mark.src, alt: "", width: s.mark.width, height: s.mark.height, draggable: "false" }),
+            s.logo
+              ? h("h2", { id: `${s.id}-t`, class: "logo-title" }, h("img", { src: s.logo.src, alt: s.title, width: s.logo.width, height: s.logo.height, draggable: "false" }))
+              : h("h2", { id: `${s.id}-t`, class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
+            h("p", { class: "meta" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
+            h("p", { class: "sum" }, s.summary),
+            linkList(s.links)),
+          // on a phone the line of year and role stands in its own narrow column beside the header
+          h("p", { class: "meta-col", "aria-hidden": "true" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
+          items),
+        h("span", { class: "bar", "aria-hidden": "true" })));
+  });
+
+  // after the last room: a copy of the opening page; reaching it takes you back to the top, as in bk2lå
+  const loop = hero.cloneNode(true);
+  loop.removeAttribute("id"); loop.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  loop.setAttribute("aria-hidden", "true"); loop.inert = true; loop.classList.add("loop");
+
+  // the arrows sit in the same fixed layer as the list; their targets follow the room you are in
+  const arrows = h("div", { class: "arrows" },
+    h("button", { class: "nav-btn up", type: "button", "data-go": "top", "aria-label": "Til forsiden" }, "↑"),
+    h("div", { class: "foot" },
+
+      h("button", { class: "nav-btn down", type: "button", "data-go": sections[0]?.id || "loop" }, "")));
+
+  // behind the list: a stronger copy of the room's colour, fading in when the list's labels show
+  const indexBg = h("div", { class: "index-bg", "aria-hidden": "true" });
+  const listBtn = h("button", { class: "list-btn", type: "button", "aria-controls": "liste", "aria-expanded": "false", "aria-label": "Innhold" }, h("span", { class: "lb-t" }, `1 av ${sections.length}`));
+  index.id = "liste";
+  app.replaceChildren(indexBg, index, arrows, listBtn, hero, h("main", {}, rooms), loop, h("div", { class: "edge", "aria-hidden": "true" }));
+  return { index, indexBg, arrows, listBtn, hero, rooms, loop, sections };
+}
+
+// ---------- motion ----------
+function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections }) {
+  const main = rooms[0].parentElement;
+  const upBtn = arrows.querySelector(".up"), downBtn = arrows.querySelector(".down"), count = listBtn.querySelector(".lb-t"), listLabel = count;
+  const phone = () => vw <= 760;
+  const flow = hero.querySelector(".index-flow");
+  let flowTop = 0, flowH = 0, flowLeft = 0;
+  function setArrows(i) {
+    const prev = sections[i - 1], next = sections[i + 1];
+    upBtn.dataset.go = prev ? prev.id : "top";
+    upBtn.setAttribute("aria-label", prev ? `Forrige: ${prev.title}` : "Til forsiden");
+    downBtn.dataset.go = next ? next.id : "loop";
+    downBtn.textContent = phone() ? "↓" : next ? `${next.title} ↓` : "Til starten ↓";
+    downBtn.setAttribute("aria-label", next ? `Neste: ${next.title}` : "Til starten");
+    count.textContent = `${i + 1} av ${sections.length}`;
+  }
+  const secs = rooms.map((el, i) => ({
+    el, track: el.querySelector(".track"), bar: el.querySelector(".bar"),
+    ink: el.style.getPropertyValue("--sink"),
+    head: el.querySelector(".head"),
+    solidL: 0, endStart: 0,   // where the section colour fades out at the start, and fades in at the end (px in the track)
+    prevTarget: null,
+    aspect: (() => { const its = sections[i].items, im = sections[i].logo || its.find(x => x.type === "image" && !x.flat) || its.find(x => x.type === "image"); return im ? im.width / im.height : 1.6; })(),
+    top: 0, L: 0, travel: 0, shape: null,
+    e: 0,            // where the frame stands: share of its travel. Kept when you leave the room.
+  }));
+  const lists = [index, hero.querySelector(".index-flow")].map(nav => ({
+    nav, thumbs: [...nav.querySelectorAll(".thumb")], marks: [...nav.querySelectorAll(".pm")], links: [...nav.querySelectorAll("a")],
+  }));
+  let vw = 0, vh = 0, G = 24, raf = 0, active = -2, frozen = false, last = 0, lastY = scrollY, hotDown = 0, hotUp = 0, spin = 0, load = 0;
+  let anim = null, idle = 0;           // the running jump animation; the list's fade timer
+  let markFor = -1, markTail = null;
+  let loopTop = 1e9;                   // where the copy of the opening page starts
+  let lastResult = "Ingen rask bevegelse ennå";
+  let g = null;                         // the scroll gesture in progress
+  let tail = null;                      // after a jump: swallow the rest of the same stream
+
+  const logUpdate = () => {};
+  const nf = (n, d = 0) => n.toLocaleString("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+
+  // ---------- list sizes, as in bk2lå: widths spread by the images' shape, large on the opening page ----------
+  const LA = secs.map(s => Math.log(s.aspect)), LMIN = Math.min(...LA), LMAX = Math.max(...LA);
+  let big = [], listK = -1;
+  function listWidths(minW, maxW, availH) {
+    let ws = LA.map(la => (LMAX > LMIN ? minW + (maxW - minW) * (la - LMIN) / (LMAX - LMIN) : (minW + maxW) / 2));
+    const gaps = 16 * secs.length, sumH = ws.reduce((a, w, i) => a + w / secs[i].aspect, 0);
+    if (sumH + gaps > availH) ws = ws.map(w => w * Math.max(0.3, (availH - gaps) / sumH));
+    return ws;
+  }
+  function sizeList(L, ws) {
+    L.thumbs.forEach((t, i) => { t.style.width = `${ws[i]}px`; t.style.height = `${ws[i] / secs[i].aspect}px`; });
+  }
+  // hover marker in the laptop list: a line where you point; a click goes to that place in the room
+  const pick = { i: -1, fx: null };
+  lists[0].thumbs.forEach((th, i) => {
+    const hm = th.querySelector(".hm");
+    th.addEventListener("mousemove", ev => {
+      const r = th.getBoundingClientRect();
+      pick.i = i; pick.fx = clamp((ev.clientX - r.left) / r.width, 0, 1);
+      hm.style.left = `${pick.fx * 100}%`;
+    });
+    th.addEventListener("mouseleave", () => { pick.i = -1; pick.fx = null; });
+  });
+
+  function measure() {
+    vw = document.documentElement.clientWidth;
+    vh = window.innerHeight;
+    G = Math.max(16, vw * 0.05);
+    for (const s of secs) {
+      s.travel = Math.max(0, s.track.scrollWidth - vw);
+      s.shape = section(s.travel, vh);                    // ramps are measured in screen heights
+      s.L = s.shape.length;
+      s.el.style.height = `${vh + s.L}px`;
+    }
+    loopTop = loop.offsetTop;
+    if (flow) { flow.style.transform = ""; const r = flow.getBoundingClientRect(); flowTop = r.top + scrollY; flowH = r.height; flowLeft = r.left; }
+    if (active >= 0) setArrows(active);
+    for (const s of secs) {
+      s.top = s.el.offsetTop;
+      s.prevTarget = null;                                // sizes changed: no jump in the frame
+      const last = s.track.lastElementChild;
+      s.solidL = s.head.offsetLeft + s.head.offsetWidth + 48;
+      s.endStart = last.offsetLeft + last.offsetWidth + 48;
+      s.track.style.setProperty("--solidL", `${s.solidL}px`);
+      s.track.style.setProperty("--endStart", `${s.endStart}px`);
+    }
+    document.documentElement.style.setProperty("--list-w", `${index.offsetWidth || 180}px`);   // content starts clear of the list
+    listK = -1;
+    frame(performance.now());
+  }
+
+  // A room's frame follows the scroll only while you are inside it. Everywhere else, and during a jump,
+  // it stays where it was, so a room you jump away from slides out as it looked.
+  // the room in focus: the one covering the middle of the screen
+  const now0 = (y, i) => { const s = secs[i]; return y + vh / 2 >= s.top && y + vh / 2 < s.top + vh + s.L ? i : -1; };
+  function frame(t) {
+    raf = 0;
+    const dt = last ? Math.min(64, t - last) : 16; last = t;
+    const y = scrollY;
+    let moving = false, now = -1;
+    secs.forEach((s, i) => {
+      // The frame always stands where the scroll position says, worked out afresh every frame: no remembered
+      // offset that could drift. Only during a jump does it stay put, and a jump lands exactly where the
+      // frame stands (landing()), so nothing moves when the jump ends. Rooms out of sight keep their place.
+      const seen = s.L > 0 && y + vh > s.top && y < s.top + vh + s.L;
+      if (seen && !frozen) s.e = s.shape.progressAt(clamp((y - s.top) / s.L, 0, 1));
+      if (y + vh > s.top && y < s.top + vh + s.L) s.track.style.transform = `translate3d(${(-s.e * s.travel).toFixed(1)}px,0,0)`;
+      // the line above a room fades in while the room slides in, and is there once it has arrived
+      const enter = clamp((y + vh - s.top) / (vh * 0.9), 0, 1), en = enter * enter * (3 - 2 * enter);
+      const line = en.toFixed(2);
+      if (line !== s.line) { s.line = line; s.el.style.setProperty("--line", line); s.el.style.setProperty("--enter", line); }
+      // rooms well away from the screen are not drawn at all
+      const far = y + 2 * vh < s.top || y > s.top + s.L + 2 * vh;
+      if (far !== s.far) { s.far = far; s.el.classList.toggle("far", far); }
+      const dim = i !== now0(y, i);
+      if (dim !== s.dim) { s.dim = dim; s.el.classList.toggle("dim", dim); }
+      if (y + vh / 2 >= s.top && y + vh / 2 < s.top + vh + s.L) now = i;
+    });
+    if (now !== active) {
+      active = now;
+      for (const L of lists) {
+        L.links.forEach((a, i) => a.setAttribute("aria-current", i === now ? "true" : "false"));
+        L.marks.forEach((m, i) => (m.hidden = i !== now));
+      }
+      if (now < 0) listLabel.textContent = `1 av ${sections.length}`;   // the button always counts; before the rooms it points at the first
+      if (now >= 0) { setArrows(now); document.documentElement.style.setProperty("--mark", secs[now].el.style.getPropertyValue("--c")); }
+      document.body.classList.toggle("in-rooms", now >= 0);
+    }
+    // the marker on the current thumbnail, as in bk2lå: its leading edge is where the frame is; the tail trails
+    // behind (up to 5 mm) and catches up when you stop, so it only ever stretches in the direction you scroll
+    if (now >= 0) {
+      if (markFor !== now) { markFor = now; markTail = null; }
+      const step = Math.min(1, dt / 16);
+      for (const L of lists) {
+        const tw = L.thumbs[now].offsetWidth; if (!tw) continue;
+        const lead = secs[now].e * tw;
+        let tail = L.tail ?? lead;
+        if (L.lastLead == null || markTail === null) tail = lead;
+        const moved = lead - (L.lastLead ?? lead); L.lastLead = lead;
+        if (moved > 0) tail = Math.max(Math.min(tail, lead), lead - 19);        // moving right: tail stays left
+        else if (moved < 0) tail = Math.min(Math.max(tail, lead), lead + 19);   // moving left: tail stays right
+        tail += (lead - tail) * (1 - Math.pow(0.82, step));                     // and catches up smoothly
+        if (Math.abs(tail - lead) < 0.3) tail = lead; else moving = true;
+        L.tail = tail;
+        const left = Math.min(lead, tail) - 1, w = Math.abs(lead - tail) + 2;
+        L.marks[now].style.setProperty("--px", `${left.toFixed(2)}px`);
+        L.marks[now].style.setProperty("--pw", `${w.toFixed(2)}px`);
+      }
+      markTail = 0;
+    }
+    // the down arrow appears once you have scrolled a screen width into the room
+    downBtn.classList.toggle("early", now >= 0 && y - secs[now].top < vw && !anim);
+    // on a phone the down arrow is there from the start: first to the list, then on into the first room
+    const heroArrow = phone() && now < 0 && secs.length && y < secs[0].top;
+    if (heroArrow) {
+      const toList = y < flowTop - G - 4;
+      downBtn.dataset.go = toList ? "flow" : sections[0].id;
+      downBtn.textContent = "↓";
+      downBtn.setAttribute("aria-label", toList ? "Til innholdslista" : `Neste: ${sections[0].title}`);
+    }
+    arrows.classList.toggle("hero", !!heroArrow);
+    arrows.classList.toggle("on", now >= 0 || !!heroArrow);
+    if (now >= 0) { indexBg.style.setProperty("--c", secs[now].el.style.getPropertyValue("--c")); index.classList.add("in-room"); }
+    else index.classList.remove("in-room");
+    // scrolling inside a room: the list fades out of the way (a quick move of the mouse over there brings it back);
+    // on the opening page and at the contact it stays
+    if (scrolled && !phone()) {
+      scrolled = false;
+      if (now < 0) showList();
+      else if (!index.matches(":hover, :focus-within")) { clearTimeout(idle); index.classList.add("faded"); }
+    }
+    // the section colour is strong only at the very edge, so the navigation stays dark
+    if (phone()) foldList(y); else listBtn.classList.toggle("on", now >= 0);
+    logUpdate(y, now);
+    // the arrow in the direction you scroll gets a thicker outline when you scroll nearly fast enough to jump
+    const v = anim ? 0 : (y - lastY) / dt;
+    // phone: a short thicker stretch of the list button's outline runs round it while the page moves, as if loading
+    if (phone()) {
+      const dy = Math.abs(y - lastY);
+      spin = (spin + dy * 0.6 + (load > 0.02 ? dt * 0.12 : 0)) % 360;
+      load = dy > 0.5 ? Math.min(1, load + dt / 120) : load * Math.pow(0.9, dt / 16);
+      if (load < 0.01) load = 0; else moving = true;
+      drawRing(spin / 360, load);
+    }
+    lastY = y;
+    const heat = (h0, want) => { const h1 = want > h0 ? h0 + (want - h0) * 0.5 : h0 * Math.pow(0.9, dt / 16); return h1 < 0.01 ? 0 : h1; };
+    // nothing below 80 % of the jump speed, so ordinary scrolling leaves the arrows alone; full at the jump speed
+    const ramp = (speed, limit) => Math.min(1, Math.max(0, (speed / limit - 0.8) / 0.2));
+    hotDown = heat(hotDown, ramp(Math.max(0, v), PROFILE.jumpDown));
+    hotUp = heat(hotUp, ramp(Math.max(0, -v), PROFILE.jumpUp));
+    if (hotDown || hotUp) moving = true;
+    downBtn.style.setProperty("--hot", hotDown.toFixed(3));
+    upBtn.style.setProperty("--hot", hotUp.toFixed(3));
+    if (moving) raf = requestAnimationFrame(frame); else last = 0;
+  }
+  // the stretch is drawn as one shape whose thickness swells in the middle and narrows to the outline at both ends
+  const ringPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const ringSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  ringSvg.setAttribute("class", "ring"); ringSvg.setAttribute("aria-hidden", "true"); ringSvg.append(ringPath);
+  listBtn.append(ringSvg);
+  function drawRing(f, k) {
+    if (k <= 0) { ringPath.removeAttribute("d"); return; }
+    const W = listBtn.offsetWidth - 1, H = listBtn.offsetHeight - 1, r = H / 2, a0 = W - 2 * r, P = 2 * a0 + 2 * Math.PI * r;
+    // a point on the outline (the middle of the 1 px border) and its outward normal, at distance s along it
+    const at = s => {
+      s = ((s % P) + P) % P;
+      if (s < a0) return [r + s, 0, 0, -1];
+      s -= a0;
+      if (s < Math.PI * r) { const t = -Math.PI / 2 + s / r; return [W - r + r * Math.cos(t), r + r * Math.sin(t), Math.cos(t), Math.sin(t)]; }
+      s -= Math.PI * r;
+      if (s < a0) return [W - r - s, H, 0, 1];
+      s -= a0;
+      const t = Math.PI / 2 + s / r; return [r + r * Math.cos(t), r + r * Math.sin(t), Math.cos(t), Math.sin(t)];
+    };
+    const L = Math.min(P * 0.3, 70), N = 36, max = 1 + 3 * k, s0 = f * P - L / 2, out = [], inn = [];
+    for (let j = 0; j <= N; j++) {
+      const u = j / N, w = (1 + (max - 1) * Math.sin(Math.PI * u) ** 2) / 2, [x, y, nx, ny] = at(s0 + u * L);
+      out.push(`${(x + .5 + nx * w).toFixed(2)},${(y + .5 + ny * w).toFixed(2)}`);
+      inn.push(`${(x + .5 - nx * w).toFixed(2)},${(y + .5 - ny * w).toFixed(2)}`);
+    }
+    ringPath.setAttribute("d", `M${out.join("L")}L${inn.reverse().join("L")}Z`);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  let scrolled = false;
+  let syncing = false;
+  addEventListener("scroll", () => {
+    // reaching the copy of the opening page: continue from the real one at the top
+    if (scrollY >= loopTop - 1) { if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); } tail = null; scrollTo(0, scrollY - loopTop); }
+    if (syncing) { syncing = false; lastY = scrollY; kick(); return; }
+    scrolled = true; kick();
+  }, { passive: true });
+  let rt = 0;
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(measure, 100); });
+  const trackObserver = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 50); });
+  secs.forEach(s => trackObserver.observe(s.track));
+  trackObserver.observe(hero); trackObserver.observe(main);   // anything above a room changing size moves the rooms
+  const glowIO = new IntersectionObserver(es => es.forEach(e => e.target.style.setProperty("--vis", (e.intersectionRatio).toFixed(2))),
+    { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] });
+  rooms.forEach(r => r.querySelectorAll(".bleed.deep").forEach(f => glowIO.observe(f)));
+  // the blurred glow is costly to draw: it exists only for pictures on or near the screen
+  const litIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)),
+    { rootMargin: "25% 50% 25% 50%" });
+  document.querySelectorAll(".bleed.deep").forEach(f => litIO.observe(f));
+  document.fonts?.ready.then(measure);
+  measure();
+
+  // ---------- inside the rooms the list fades when you scroll, and after 5 s; a quick mouse movement brings it back ----------
+  function showList() {
+    if (phone()) return;
+    index.classList.remove("faded");
+    clearTimeout(idle);
+    idle = setTimeout(() => { if (active >= 0 && !index.matches(":hover, :focus-within")) index.classList.add("faded"); }, 5000);
+  }
+  // a click or a drag in a room hides the list; while hidden, what lies under it can be clicked
+  main.addEventListener("pointerdown", ev => { if (!phone() && ev.target.closest(".stage") && !ev.target.closest("a, button")) { clearTimeout(idle); index.classList.add("faded"); } });
+  // a quick mouse movement in the list's area brings it back
+  let mvx = 0, mvy = 0, mT = 0;
+  addEventListener("mousemove", ev => {
+    const dt = ev.timeStamp - mT; mT = ev.timeStamp;
+    const v = dt > 0 && dt < 100 ? Math.hypot(ev.movementX, ev.movementY) / dt : 0;
+    if (!index.classList.contains("faded") || v < 1.2 || drag) return;
+    const r = index.getBoundingClientRect();
+    if (ev.clientX < r.right + 80 && ev.clientY > r.top - 80 && ev.clientY < r.bottom + 80) showList();
+  });
+  // the button bottom left: on a phone it opens the list from the side; on a laptop it brings the list back
+  listBtn.addEventListener("click", () => {
+    if (phone()) {
+      const open = !document.body.classList.contains("nav-open");
+      document.body.classList.toggle("nav-open", open); listBtn.setAttribute("aria-expanded", open);
+    } else showList();
+  });
+  index.addEventListener("click", ev => { if (ev.target.closest("a")) { document.body.classList.remove("nav-open"); listBtn.setAttribute("aria-expanded", "false"); } });
+  function foldList(y) {
+    // the list under the portrait shrinks into the button bottom left, in step with the scroll
+    const start = flowTop + flowH - vh * 0.55, k0 = clamp((y - start) / (vh * 0.45), 0, 1), k = k0 * k0 * (3 - 2 * k0);
+    const b = listBtn.getBoundingClientRect();                   // the button's bottom-left corner, where the list lands
+    const top0 = flowTop - y, left0 = flowLeft;
+    const dx = (b.left - left0) * k, dy = (b.bottom - (top0 + flowH)) * k;
+    flow.style.transform = k ? `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(1 - .9 * k).toFixed(3)})` : "";
+    flow.style.setProperty("--paper", Math.min(1, k * 8).toFixed(3));   // the white ground fades in as soon as the list starts to move
+    flow.style.opacity = (k < .85 ? 1 : (1 - k) / .15).toFixed(3);   // fully visible until it is down by the button
+    listBtn.classList.toggle("on", k > .6 || active >= 0);
+    listBtn.classList.toggle("framed", k > .98);                 // the outline only once the list has shrunk all the way
+  }
+
+  // ---------- jumps: links, buttons and fast scrolling ----------
+  const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  // every scripted scroll is a jump: the frames stand still while it runs
+  // dir: which arrow stays highlighted until the jump is over
+  function animateTo(target, ms, curve = ease, done, dir) {
+    target = clamp(target, 0, document.documentElement.scrollHeight - vh);
+    frozen = true;
+    arrows.classList.add("jumping");
+    clearWaiting();
+    const d0 = dir || Math.sign(target - scrollY);
+    if (d0) { setWaiting(d0); (d0 > 0 ? downBtn : upBtn).classList.add("pulse"); }
+    const finish = () => { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); kick(); done?.(); };
+    if (reduceMotion || ms <= 0) { scrollTo(0, target); finish(); return; }
+    const y0 = scrollY, d = target - y0, t0 = performance.now(), me = { target };
+    anim = me;
+    const step = t => {
+      if (anim !== me) return;
+      const k = Math.min(1, (t - t0) / ms);
+      scrollTo(0, y0 + d * curve(k));
+      if (k < 1) requestAnimationFrame(step); else finish();
+    };
+    requestAnimationFrame(step);
+  }
+  // where to land in a room: the scroll position that matches where its frame stands,
+  // so you come back to the room as you left it (a room you have not seen starts at the beginning)
+  const landing = i => secs[i].top + (secs[i].L ? secs[i].shape.uAtProgress(secs[i].e) * secs[i].L : 0);
+  // where everything is, read from the page right now (sizes can change after loading)
+  function refreshTops() { for (const s of secs) s.top = s.el.offsetTop; loopTop = loop.offsetTop; }
+  const posOf = id => {
+    refreshTops();
+    if (id === "top") return 0;
+    if (id === "loop") return loopTop;
+    if (id === "flow") return Math.max(0, flowTop - G);
+    const i = secs.findIndex(s => s.el.id === id);
+    return i >= 0 ? landing(i) : document.getElementById(id)?.offsetTop ?? 0;
+  };
+  function go(id) {
+    animateTo(posOf(id), PROFILE.jumpMs, ease);
+    if (id !== "loop" && id !== "flow") history.replaceState(null, "", id === "top" ? location.pathname : `#${id}`);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'), b = e.target.closest("[data-go]");
+    if (a) {
+      e.preventDefault();
+      const id = a.getAttribute("href").slice(1), i = secs.findIndex(s => s.el.id === id);
+      if (i >= 0 && pick.i === i && pick.fx != null && lists[0].nav.contains(a)) {
+        // the marker shows the middle of the screen: put that spot of the room in the middle
+        const s = secs[i];
+        s.e = s.travel ? clamp((pick.fx * (s.travel + vw) - vw / 2) / s.travel, 0, 1) : 0;
+        s.prevTarget = null;
+      }
+      go(id);
+    }
+    else if (b) go(b.dataset.go);
+  });
+
+
+
+  // Fast or slow is decided by how a gesture STARTS:
+  //   - The first steps (up to DECIDE_MS) are held back and measured: distance ÷ the time they took.
+  //   - Slow start: the held-back distance is scrolled and the gesture scrolls normally, frame and all.
+  //   - Fast start: the page waits. Nothing moves and the arrow in that direction lights up.
+  //     Let go within PROFILE.holdMs and the page jumps. Keep going past holdMs and it scrolls normally after all.
+  // Letting go: the steps stop and pause (mouse wheel, Windows), shrink (a Mac trackpad gliding on), or the finger lifts.
+  const DECIDE_MS = 140;   // longest time a gesture is held back while its speed is measured
+  const SLOW_MS = 50;      // a gesture still clearly slow after this is let through at once
+  function report(speed, dur, how, jumped) {
+    lastResult = `${jumped ? "Hopp" : "Ikke hopp"}: startfart ${nf(speed, 2)} px/ms, ${Math.round(dur)} ms, ${how}`;
+    logUpdate(scrollY, active, true);
+  }
+  function jumpFrom(y0, dir) {
+    refreshTops();
+    const i = secs.findIndex(s => y0 >= s.top - 2 && y0 < s.top + s.L + vh * 0.5);
+    if (i < 0) return null;
+    if (dir > 0) return i + 1 < secs.length ? landing(i + 1) : loopTop;   // the last room: round to the top
+    if (y0 > secs[i].top + secs[i].L + 2) return landing(i);   // past this room's frame: back into it
+    return i > 0 ? landing(i - 1) : 0;
+  }
+  const limitFor = dir => (dir > 0 ? PROFILE.jumpDown : PROFILE.jumpUp);
+  function setWaiting(dir) {
+    (dir > 0 ? downBtn : upBtn).classList.add("ready");
+  }
+  function clearWaiting() { downBtn.classList.remove("ready", "pulse"); upBtn.classList.remove("ready", "pulse"); }
+
+  // what to do with a gesture's held-back distance
+  function release(me, how, t) {
+    clearTimeout(me.timer);
+    if (g === me) g = null;
+    if (!anim) clearWaiting();
+    const dur = t - me.t0;
+    if (me.mode === "wait" && dur <= PROFILE.holdMs) {
+      const target = jumpFrom(me.y0, me.dir);
+      report(me.speed, dur, how, target != null);
+      if (target == null || Math.abs(target - scrollY) <= 4) clearWaiting();
+      if (target != null && Math.abs(target - scrollY) > 4) { animateTo(target, PROFILE.jumpMs, easeOut, null, me.dir); tail = { dir: me.dir, t, last: me.prev, start: me.prev, min: me.prev, rises: 0 }; }
+      return;
+    }
+    if (me.mode === "measure") scrollBy(0, me.acc);       // ended before it could be judged: just scroll it
+    report(me.speed, dur, how, false);
+  }
+  function toNormal(me) {                                  // slow start, or held on too long: scroll as usual
+    clearWaiting();
+    scrollBy(0, me.acc); me.acc = 0;
+    me.mode = "normal";
+  }
+
+  function wheelStep(ev, dy, t) {
+    const mag = Math.abs(dy), dir = Math.sign(dy);
+    if (tail) {
+      // the glide after a jump: swallow it while it keeps shrinking or holding.
+      // Steps that grow clearly again are a new push, measured as a new gesture.
+      // A glide shrinks, with some jitter. Fingers back on the pad first give a clear drop to small steps,
+      // then steps that grow twice in a row. Only that counts as a new push.
+      tail.min = Math.min(tail.min, mag);
+      const dropped = tail.min < Math.max(8, tail.start * 0.35);
+      tail.rises = mag > tail.last * 1.3 + 2 ? tail.rises + 1 : 0;
+      const newPush = dir !== tail.dir || t - tail.t > 150 || (dropped && tail.rises >= 2 && mag > tail.min * 2 + 4);
+      if (!newPush) { tail.t = t; tail.last = mag; return true; }
+      tail = null;
+    }
+    // a new push while a jump is running: a slow one takes over; a fast one is measured and jumps on from there
+    const chaining = !!anim;
+    if (g && (dir !== g.dir || t - g.lastT > 150)) release(g, "pause", g.lastT + 1);
+    if (!g) g = { t0: t, y0: chaining ? anim.target : scrollY, dir, lastT: t, acc: 0, n: 0, mode: "measure", speed: 0, prev: mag, peakMag: mag, calm: 0, steps: [] };
+    const me = g;
+    me.acc += dy; me.n++;
+    me.peakMag = Math.max(me.peakMag, mag);
+    me.calm = mag <= me.prev + 0.5 ? me.calm + 1 : 0;
+    me.prev = mag; me.lastT = t;
+    clearTimeout(me.timer);
+    me.timer = setTimeout(() => { if (g === me) release(me, "pause", me.lastT + 1); }, 120);
+
+    if (me.mode === "measure") {
+      // speed = the fastest stretch so far: steps over the last 60 ms ÷ the time they took
+      // (a trackpad starts with small steps that grow, so the average from the start is too low)
+      me.steps.push([t, Math.abs(dy)]);
+      while (me.steps.length > 2 && t - me.steps[0][0] > 60) me.steps.shift();
+      const span = t - me.steps[0][0] + 16;
+      me.speed = Math.max(me.speed, me.steps.reduce((a, x) => a + x[1], 0) / span);
+      const limit = limitFor(dir), age = t - me.t0;
+      if (me.speed >= limit && me.n >= 2) { me.mode = "wait"; setWaiting(dir); logUpdate(scrollY, active, true); return true; }
+      const accelerating = me.steps.length >= 2 && me.steps[me.steps.length - 1][1] > me.steps[me.steps.length - 2][1] * 1.15;
+      if ((age >= SLOW_MS && me.speed < limit * 0.4 && !accelerating) || age >= DECIDE_MS) {
+        if (chaining) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); }   // slow push: you take over
+        toNormal(me); return false;
+      }
+      return true;                                         // held back while measuring
+    }
+    if (me.mode === "wait") {
+      if (me.calm >= 3 && mag < me.peakMag * 0.8) { release(me, "slapp styreflaten", t); return true; }
+      if (t - me.t0 > PROFILE.holdMs) { toNormal(me); return false; }
+      return true;                                         // waiting: the page stands still
+    }
+    return false;                                          // normal scrolling
+  }
+  addEventListener("wheel", ev => {
+    if (viewer.open) { ev.preventDefault(); return; }
+    if (ev.ctrlKey) return;
+    const unit = ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? vh : 1;
+    // sideways scrolling inside a room moves the frame: it is turned into ordinary scrolling, never a jump
+    if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY) && active >= 0) {
+      ev.preventDefault();
+      if (!anim) scrollBy(0, ev.deltaX * unit);
+      return;
+    }
+    const dy = ev.deltaY * unit;
+    if (!dy) return;
+    if (wheelStep(ev, dy, ev.timeStamp)) ev.preventDefault();
+  }, { passive: false });
+
+  // ---------- the picture viewer: a click on a picture enlarges it to fill the screen, within the margins ----------
+  // The page's text fades out under a see-through layer in the room's colour; the list beside it shows every
+  // picture in the room, arrows at the bottom step sideways between them, and × top right closes.
+  const viewer = { open: false, sec: -1, i: 0, from: null };
+  const vImg = h("img", { class: "v-img", alt: "", draggable: "false" });
+  const vGlow = h("img", { class: "v-glow", alt: "", "aria-hidden": "true", draggable: "false" });
+  const vCap = h("p", { class: "v-cap" });
+  const vList = h("nav", { class: "v-list", "aria-label": "Bilder i seksjonen" });
+  const vCount = h("span", { class: "v-count" });
+  const vPrev = h("button", { class: "nav-btn v-prev", type: "button", "aria-label": "Forrige bilde" }, "←");
+  const vNext = h("button", { class: "nav-btn v-next", type: "button", "aria-label": "Neste bilde" }, "→");
+  const vX = h("button", { class: "v-x", type: "button", "aria-label": "Lukk bildevisningen" }, "×");
+  const vBox = h("div", { class: "v-box" }, vGlow, vImg);
+  const vEl = h("div", { class: "viewer", role: "dialog", "aria-modal": "true", "aria-label": "Bildevisning", hidden: "" },
+    h("div", { class: "v-veil" }), vList, vBox, vCap, h("div", { class: "v-nav" }, vPrev, vCount, vNext), vX);
+  document.body.append(vEl);
+  const picsOf = k => sections[k].items.filter(x => x.type === "image");
+  // the space the picture may fill: the whole screen within the margins, beside the list on a wide screen
+  function vArea() {
+    if (phone()) {
+      const top = 64, bottom = 96 + 76 + (vCap.textContent ? 28 : 0);   // × above; the caption, the strip of pictures and the arrows below
+      return { x: 16, y: top, w: vw - 32, h: vh - top - bottom };
+    }
+    // centred on the screen: the same margin on both sides, wide enough to clear the pictures in the list
+    const right = Math.max(vList.getBoundingClientRect().left, ...[...vList.children].map(b => b.getBoundingClientRect().right));
+    const m = Math.max(72, right + 40), mv = 100;
+    return { x: m, y: mv, w: vw - 2 * m, h: vh - 2 * mv };
+  }
+  // the pictures in the list share the height so they all fit under each other, as the sections do
+  function vSize() {
+    const n = picsOf(viewer.sec).length, gap = 14;
+    vList.style.setProperty("--th", phone() ? "" : `${Math.max(28, Math.min(64, (vh - 170 - gap * (n - 1)) / n)).toFixed(1)}px`);
+  }
+  function vFit(it) {
+    const A = vArea(), ar = it.width / it.height;
+    let w = A.w, hh = w / ar;
+    if (hh > A.h) { hh = A.h; w = hh * ar; }
+    return { x: A.x + (A.w - w) / 2, y: A.y + (A.h - hh) / 2, w, h: hh };
+  }
+  function vPlace(r) { viewer.r = r; for (const el of [vBox]) Object.assign(el.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` }); }
+  function vShow(i, dir = 0) {
+    const ps = picsOf(viewer.sec); viewer.i = (i + ps.length) % ps.length;
+    const it = ps[viewer.i];
+    vImg.src = vGlow.src = it.src; vImg.alt = it.alt || "";
+    vEl.style.setProperty("--tint", it.tint || sections[viewer.sec].color);
+    vCap.textContent = it.caption || "";
+    vCount.textContent = `${viewer.i + 1} av ${ps.length}`;
+    vPlace(vFit(it));
+    zReset();
+    if (dir) { vBox.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)" }); }
+    vList.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === viewer.i ? "true" : "false"));
+    vList.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  function vOpen(k, i, fig) {
+    viewer.open = true; viewer.sec = k;
+    const s = sections[k];
+    vEl.style.setProperty("--vc", s.color);
+    vList.replaceChildren(...picsOf(k).map((it, n) => h("button", { type: "button", class: "v-th", "aria-label": `Bilde ${n + 1}${it.alt ? `: ${it.alt}` : ""}` },
+      h("img", { src: it.src, alt: "", loading: "lazy", decoding: "async", draggable: "false" }))));
+    vSize();
+    vEl.hidden = false;
+    document.body.classList.add("viewing");
+    vShow(i);
+    // the picture grows out of where it stood on the page
+    const src = fig?.querySelector(".pic")?.getBoundingClientRect(), to = vBox.getBoundingClientRect();
+    if (src && src.width) {
+      vBox.animate([{ transform: `translate(${src.left - to.left}px,${src.top - to.top}px) scale(${src.width / to.width},${src.height / to.height})` }, { transform: "none" }],
+        { duration: 420, easing: "cubic-bezier(.2,.7,.2,1)" });
+    }
+    requestAnimationFrame(() => vEl.classList.add("on"));
+    vX.focus({ preventScroll: true });
+  }
+  function vClose() {
+    if (!viewer.open) return;
+    viewer.open = false;
+    zReset();
+    vEl.classList.remove("on");
+    document.body.classList.remove("viewing");
+    // back to its place on the page, when that place is on the screen
+    const fig = rooms[viewer.sec].querySelector(`.track > figure[data-img="${viewer.i}"]`);
+    const src = fig?.querySelector(".pic")?.getBoundingClientRect(), to = vBox.getBoundingClientRect();
+    const seen = src && src.width && src.right > 0 && src.left < vw && src.bottom > 0 && src.top < vh;
+    const a = vBox.animate(seen
+      ? [{ transform: "none" }, { transform: `translate(${src.left - to.left}px,${src.top - to.top}px) scale(${src.width / to.width},${src.height / to.height})` }]
+      : [{ opacity: 1 }, { opacity: 0, transform: "scale(.96)" }], { duration: 340, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+    a.onfinish = () => { if (!viewer.open) { vEl.hidden = true; a.cancel(); } };
+  }
+  vX.addEventListener("click", vClose);
+  vPrev.addEventListener("click", () => vShow(viewer.i - 1, -1));
+  vNext.addEventListener("click", () => vShow(viewer.i + 1, 1));
+  vList.addEventListener("click", ev => { const b = ev.target.closest(".v-th"); if (b) { const n = [...vList.children].indexOf(b); if (n !== viewer.i) vShow(n, n > viewer.i ? 1 : -1); else if (zm.s > 1) zReset(true); } });
+  // a click anywhere but on the picture, the list or the buttons closes the viewer
+  vEl.addEventListener("click", ev => { if (!ev.target.closest(".v-img, .v-box, .v-th, button")) vClose(); });
+  addEventListener("keydown", ev => {
+    if (!viewer.open) return;
+    if (ev.key === "Escape") { ev.preventDefault(); if (zm.s > 1) zReset(true); else vClose(); }
+    else if (ev.key === "ArrowRight") { ev.preventDefault(); vShow(viewer.i + 1, 1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); vShow(viewer.i - 1, -1); }
+    else if ([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(ev.key)) ev.preventDefault();
+  });
+  addEventListener("resize", () => { if (viewer.open) { vSize(); vShow(viewer.i); } });
+  // ---------- zoom: the wheel or two fingers, a double click or tap; drag to look around the picture ----------
+  // Zoomed in, the arrows and the other pictures in the list give way: the chosen picture stays where it stood
+  // in the list, with a black dot that shows which part of it fills the screen.
+  const ZMAX = 8;
+  const zm = { s: 1, x: 0, y: 0 };
+  const vDot = h("span", { class: "v-dot", "aria-hidden": "true" });
+  function zApply(ease) {
+    const r = viewer.r; if (!r) return;
+    const w = r.w * zm.s, hh = r.h * zm.s, cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+    // keep the picture on the screen: once it is larger than the screen it always covers it
+    const keep = (t, size, c, view) => { const a = size / 2 - c, b = view - size / 2 - c; return clamp(t, Math.min(a, b), Math.max(a, b)); };
+    if (zm.s <= 1.001) { zm.s = 1; zm.x = zm.y = 0; }
+    zm.x = keep(zm.x, w, cx, vw); zm.y = keep(zm.y, hh, cy, vh);
+    vImg.style.transition = ease ? "transform .32s cubic-bezier(.2,.7,.2,1)" : "none";
+    vImg.style.transform = zm.s > 1 ? `translate(${zm.x}px,${zm.y}px) scale(${zm.s})` : "";
+    vEl.classList.toggle("zoomed", zm.s > 1);
+    const cur = vList.querySelector('[aria-current="true"]');
+    if (cur && vDot.parentNode !== cur) cur.append(vDot);
+    const left = cx + zm.x - w / 2, top = cy + zm.y - hh / 2;
+    vDot.style.left = `${clamp((vw / 2 - left) / w, 0, 1) * 100}%`;
+    vDot.style.top = `${clamp((vh / 2 - top) / hh, 0, 1) * 100}%`;
+  }
+  function zoomAt(px, py, ns, ease) {
+    const r = viewer.r; if (!r) return;
+    ns = clamp(ns, 1, ZMAX);
+    const cx = r.x + r.w / 2, cy = r.y + r.h / 2, k = ns / zm.s;
+    zm.x = (px - cx) - (px - cx - zm.x) * k; zm.y = (py - cy) - (py - cy - zm.y) * k; zm.s = ns;
+    zApply(ease);
+  }
+  function zReset(ease) { zm.s = 1; zm.x = zm.y = 0; zApply(ease); }
+  vEl.addEventListener("wheel", ev => {
+    if (!viewer.open || ev.target.closest(".v-list")) return;
+    ev.preventDefault();
+    const unit = ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? vh : 1;
+    zoomAt(ev.clientX, ev.clientY, zm.s * Math.exp(-ev.deltaY * unit * (ev.ctrlKey ? 0.01 : 0.002)));
+  }, { passive: false });
+  // fingers and the mouse: one pointer drags (or, not zoomed, swipes to the next picture), two pinch
+  const pts = new Map(); let zg = null, lastTap = null;
+  const mid = () => { const [a, b] = [...pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+  vBox.addEventListener("pointerdown", ev => {
+    if (ev.button > 0) return;
+    vBox.setPointerCapture?.(ev.pointerId);
+    pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pts.size === 1) zg = { x0: ev.clientX, y0: ev.clientY, t0: ev.timeStamp, px: ev.clientX, py: ev.clientY, moved: false, pinched: false };
+    else if (pts.size === 2 && zg) { zg.pinched = true; zg.m = mid(); }
+  });
+  vBox.addEventListener("pointermove", ev => {
+    const p = pts.get(ev.pointerId); if (!p || !zg) return;
+    p.x = ev.clientX; p.y = ev.clientY;
+    if (pts.size >= 2) {
+      const m = mid(), o = zg.m;
+      zoomAt(m.x, m.y, zm.s * m.d / o.d);
+      zm.x += m.x - o.x; zm.y += m.y - o.y; zApply();
+      zg.m = m;
+    } else {
+      if (Math.hypot(ev.clientX - zg.x0, ev.clientY - zg.y0) > 6) zg.moved = true;
+      if (zm.s > 1 && zg.moved) { zm.x += ev.clientX - zg.px; zm.y += ev.clientY - zg.py; zApply(); }
+      zg.px = ev.clientX; zg.py = ev.clientY;
+    }
+  });
+  const ptEnd = ev => {
+    if (!pts.delete(ev.pointerId) || !zg) return;
+    if (pts.size === 1) { const [q] = pts.values(); zg.px = q.x; zg.py = q.y; return; }   // one finger left: go on dragging
+    if (pts.size) return;
+    const g0 = zg; zg = null;
+    if (ev.type === "pointercancel" || g0.pinched) { lastTap = null; return; }
+    const dx = ev.clientX - g0.x0, dy = ev.clientY - g0.y0;
+    if (!g0.moved && ev.timeStamp - g0.t0 < 350) {
+      // a double click or a double tap zooms in on that spot, or back out
+      if (lastTap && ev.timeStamp - lastTap.t < 320 && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 30) {
+        lastTap = null;
+        if (zm.s > 1) zReset(true); else zoomAt(ev.clientX, ev.clientY, 3, true);
+      } else lastTap = { t: ev.timeStamp, x: ev.clientX, y: ev.clientY };
+      return;
+    }
+    lastTap = null;
+    if (zm.s === 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) vShow(viewer.i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  };
+  vBox.addEventListener("pointerup", ptEnd);
+  vBox.addEventListener("pointercancel", ptEnd);
+  // a click (not a drag) on a picture in a room opens it
+  let downFig = null;
+  main.addEventListener("pointerdown", ev => {
+    const f = ev.target.closest("figure[data-img]");
+    downFig = f && !ev.target.closest("a, button") ? { f, x: ev.clientX, y: ev.clientY, t: ev.timeStamp } : null;
+  }, true);
+  main.addEventListener("pointerup", ev => {
+    const d = downFig; downFig = null;
+    if (!d || viewer.open || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8 || ev.timeStamp - d.t > 600) return;
+    vOpen(+d.f.dataset.sec, +d.f.dataset.img, d.f);
+  }, true);
+
+  // ---------- drag inside the rooms, with the mouse or a finger ----------
+  // A drag anywhere from straight up to 45° down to the left moves the frame forwards (like pulling the picture
+  // along); the opposite way, from straight down to 45° up to the right, moves it back.
+  // The drag is measured along one axis (22.5° below the horizontal, to the right), so every direction in that
+  // range counts. A fast, short drag (over the jump speed, let go within PROFILE.holdMs) jumps.
+  const DRAG_AXIS = 22.5 * Math.PI / 180, DRAG_GAIN = 1.4;
+  const EDGE = 32;                                         // px along the right edge left to the browser
+  // A finger: the rooms take the whole gesture themselves (touch-action: none), so the browser cannot cancel it.
+  // The drag follows the finger's main direction, a quick flick jumps, anything slower glides on and stops.
+  const TOUCH_GAIN = 1.5, TOUCH_JUMP = 1.1, TOUCH_HOLD = 600;   // px/ms at release, ms
+  let coastRaf = 0;
+  const stopCoast = () => { cancelAnimationFrame(coastRaf); coastRaf = 0; };
+  function coast(v) {
+    stopCoast();
+    let t0 = performance.now();
+    const step = t => {
+      const dt = Math.min(40, t - t0); t0 = t;
+      scrollBy(0, v * dt);
+      v *= Math.pow(0.995, dt);
+      coastRaf = Math.abs(v) > 0.03 ? requestAnimationFrame(step) : 0;
+    };
+    coastRaf = requestAnimationFrame(step);
+  }
+  const ax = Math.cos(DRAG_AXIS), ay = Math.sin(DRAG_AXIS);
+  let drag = null, dragMoved = false;
+  main.addEventListener("pointerdown", ev => {
+    if (ev.button > 0 || ev.target.closest("a, button")) return;
+    // a finger along the right edge belongs to the phone's own scroll bar (iPhone: drag it to scroll fast)
+    if (ev.pointerType !== "mouse" && ev.clientX > vw - EDGE) return;
+    const st = ev.target.closest(".stage"); if (!st) return;
+    stopCoast();
+    if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); }
+    drag = { id: ev.pointerId, touch: ev.pointerType !== "mouse", x: ev.clientX, y: ev.clientY, t0: ev.timeStamp, lt: ev.timeStamp, y0: scrollY, v: 0, peak: 0, dist: 0 };
+    dragMoved = false;
+    st.setPointerCapture(ev.pointerId);
+  });
+  main.addEventListener("pointermove", ev => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    drag.x = ev.clientX; drag.y = ev.clientY;
+    const along = drag.touch
+      ? -(Math.abs(dx) > Math.abs(dy) ? dx : dy) * TOUCH_GAIN   // finger: left or up is forwards
+      : -(dx * ax + dy * ay) * DRAG_GAIN;                       // mouse: forwards is positive
+    drag.dist += along;
+    if (!dragMoved && Math.abs(drag.dist) > 4) { dragMoved = true; document.body.classList.add("dragging"); hideListSoon(); }
+    if (!dragMoved) return;
+    scrollBy(0, along);
+    const dt = Math.max(1, ev.timeStamp - drag.lt); drag.lt = ev.timeStamp;
+    drag.v = drag.v * 0.6 + (along / dt) * 0.4;
+    drag.peak = Math.max(drag.peak, Math.abs(drag.v));
+    const dir = Math.sign(drag.v);
+    const lim = drag.touch ? TOUCH_JUMP : limitFor(dir), hold = drag.touch ? TOUCH_HOLD : PROFILE.holdMs;
+    if (Math.abs(drag.v) >= lim && ev.timeStamp - drag.t0 <= hold) setWaiting(dir); else clearWaiting();
+  });
+  function endDrag(ev) {
+    if (!drag || ev.pointerId !== drag.id) return;
+    const me = drag; drag = null;
+    document.body.classList.remove("dragging");
+    clearWaiting();
+    if (!dragMoved) return;
+    const dur = ev.timeStamp - me.t0, dir = Math.sign(me.dist);
+    // a finger jumps on how fast it is moving when it lets go (a flick); the mouse on its top speed
+    const still = ev.timeStamp - me.lt > 80;                // the finger stopped before lifting: no flick
+    const fast = me.touch
+      ? !still && Math.abs(me.v) >= TOUCH_JUMP && Math.sign(me.v) === dir && dur <= TOUCH_HOLD
+      : me.peak >= limitFor(dir) && dur <= PROFILE.holdMs;
+    const target = fast ? jumpFrom(me.y0, dir) : null;
+    report(me.touch ? Math.abs(me.v) : me.peak, dur, "slapp draget", target != null);
+    if (target != null) animateTo(target, PROFILE.jumpMs, easeOut, null, dir);
+    else if (me.touch && !still) coast(me.v);
+  }
+  main.addEventListener("pointerup", endDrag);
+  main.addEventListener("pointercancel", endDrag);
+  // a drag is not a click on what is under it
+  main.addEventListener("click", ev => { if (dragMoved) { ev.preventDefault(); ev.stopPropagation(); dragMoved = false; } }, true);
+  main.addEventListener("dragstart", ev => ev.preventDefault());
+  function hideListSoon() { index.classList.add("faded"); }
+
+  // open at the section named in the address
+  const id = location.hash.slice(1);
+  if (id && document.getElementById(id)) scrollTo(0, posOf(id));
+  showList();
+}
+
+// ---------- boot ----------
+(async () => {
+  try {
+    const res = await fetch(app.dataset.content || "content.json");
+    if (!res.ok) throw new Error(res.status);
+    start(render(await res.json()));
+  } catch (err) {
+    console.error(err);
+    const st = document.getElementById("status"); if (st) st.textContent = "Fant ikke innholdet. Sjekk at content.json ligger ved siden av siden.";
+  }
+})();

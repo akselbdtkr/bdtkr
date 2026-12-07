@@ -1,0 +1,1049 @@
+{
+  "site": {
+    "name": "Aksel Gøytil Bødtker",
+    "role": "Eventyrer, oppfinner og journalist",
+    "intro": [],
+    "links": [
+      {
+        "label": "Artikler",
+        "href": "https://www.bdtkr.no/artikler.html"
+      },
+      {
+        "label": "Last ned CV",
+        "href": "https://www.bdtkr.no/CV_Aksel.pdf"
+      }
+    ],
+    "portrait": {
+      "src": "media/side-meg-dress.webp",
+      "width": 1440,
+      "height": 1800,
+      "alt": "Bilde av Aksel",
+      "tint": "#b7502d"
+    },
+    "contact": {
+      "email": "aksel@bdtkr.no",
+      "phone": "0047 45 49 14 20",
+      "org": "Org.nr. 926835998"
+    }
+  },
+  "sections": [
+    {
+      "id": "def",
+      "kind": "Prosjekt",
+      "title": "De ensidiges forlag",
+      "year": "2026–",
+      "role": "Medstifter, redaktør og designer",
+      "color": "#1c1c1c",
+      "summary": "Sammen med Stener Vaagland startet jeg De ensidiges forlag, som trykker unike historier på kvitteringspapir. Rett i lomma!",
+      "items": [
+        {
+          "type": "image",
+          "src": "media/def-leser-2.webp",
+          "width": 1194,
+          "height": 1800,
+          "alt": "Leser med kvitteringsrull på Kampen Kaffe & Bar",
+          "size": "l",
+          "y": "middle",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Ideen",
+          "body": "Stener og jeg møttes som designer og redaksjonssjef i Signalen. Vi spurte oss selv: Hvordan kan vi starte et tidsskrift uten penger til trykkeri, og få folk til å bidra før tidsskriftet finnes? Svaret ble å trykke på kvittering, én artikkel av gangen, til vi har en samling med mange sider."
+        },
+        {
+          "type": "image",
+          "src": "media/def-hatt-leser.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Leser De ensidiges tidsskrift i vintersola",
+          "size": "m",
+          "y": "top",
+          "tint": "#b7502d"
+        },
+        {
+          "type": "image",
+          "src": "media/def-kafe.webp",
+          "width": 1194,
+          "height": 1800,
+          "alt": "Lesing over kaffen på Kampen",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#acb72d"
+        },
+        {
+          "type": "text",
+          "y": "top",
+          "heading": "Brev i posten",
+          "body": "De ensidiges tidsskrift kommer som abonnement: smale og gode utgivelser, trykt på kvitteringspapir og sendt hjem til leseren. Hvert brev er en unik utgave."
+        },
+        {
+          "type": "image",
+          "src": "media/def-utklipp-trikkememes.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Utklipp fra tidsskriftet: trikkememes",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#6b6b6b",
+          "caption": "Fra De ensidiges tidsskrift",
+          "flat": true,
+          "glow": false,
+          "plain": true
+        },
+        {
+          "type": "image",
+          "src": "media/def-utklipp-trikk-kveld.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "Utklipp fra tidsskriftet: Koselig å ta trikk på kvelden",
+          "size": "m",
+          "y": "top",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false,
+          "plain": true
+        },
+        {
+          "type": "image",
+          "src": "media/def-utklipp-intervju.webp",
+          "width": 1200,
+          "height": 1500,
+          "alt": "Utklipp fra tidsskriftet: intervju",
+          "size": "m",
+          "y": "middle",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false,
+          "plain": true
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Hva betyr ensidig?",
+          "body": "Ordet er negativt lada, men vi tror gode ting også eier ensidighet: tilstedeværelse, nysgjerrighet og entusiasme. Tidsskriftet vårt har bare én side!"
+        },
+        {
+          "type": "image",
+          "src": "media/def-hatt-leser-2.webp",
+          "width": 1800,
+          "height": 1440,
+          "alt": "Kvitteringen leses med sigarett i munnviken",
+          "size": "l",
+          "y": "middle",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "image",
+          "src": "media/def-redaksjon.webp",
+          "width": 1080,
+          "height": 1620,
+          "alt": "Skriving i redaksjonen, med kvitteringen på bordet",
+          "size": "l",
+          "y": "middle",
+          "tint": "#b72d39"
+        },
+        {
+          "type": "text",
+          "y": "top",
+          "heading": "Nettside og faks",
+          "body": "På ensidige.org kan alle sende oss en faks: en kort melding, et bilde eller en tegning, som skrives ut på kvittering hos oss. Siden kjennes som en kvittering, med løpenummer og klokkeslett øverst.",
+          "links": [
+            {
+              "label": "ensidige.org",
+              "href": "https://ensidige.org/"
+            },
+            {
+              "label": "Send en faks",
+              "href": "https://ensidige.org/faks/"
+            },
+            {
+              "label": "@deensidige",
+              "href": "https://www.instagram.com/deensidige/"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/def-trikk-tskjorte.webp",
+          "width": 1440,
+          "height": 1800,
+          "alt": "T-skjorte med trikkemotiv",
+          "size": "l",
+          "y": "middle",
+          "tint": "#2d67b7",
+          "caption": "T-skjorte – trikk"
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Rekvisita og lansering",
+          "body": "Vi designer nye måter å lese kvitteringsformatet: holdere, ruller og skroller, i tillegg til t-skjorter og kapsler. DEF lanseres med opplesning og live mikrotrykkeri på Kampen Kaffe & Bar 12. desember 2026.",
+          "links": [
+            {
+              "label": "Butikken",
+              "href": "https://ensidige.org/butikk/"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "src": "media/def-mann-med-hatt.png",
+        "width": 468,
+        "height": 416,
+        "alt": "De ensidiges forlag"
+      },
+      "titleStyle": "def"
+    },
+    {
+      "id": "signalen",
+      "kind": "Prosjekt",
+      "title": "Signalen",
+      "year": "2025–2026",
+      "role": "Kreativ leder og redaksjonssjef",
+      "color": "#c13215",
+      "summary": "Mannskapet på Nesoddbåtene startet magasinet i 1988. Jeg ville samle fellesskapet og nå nye lesere, uten å miste de gamle.",
+      "items": [
+        {
+          "type": "image",
+          "src": "media/signalen-nyd.webp",
+          "width": 1800,
+          "height": 1200,
+          "alt": "Bilde for Signalen",
+          "size": "l",
+          "y": "middle",
+          "tint": "#b72d39"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-arne.webp",
+          "width": 1200,
+          "height": 1800,
+          "alt": "Bilde for Signalen",
+          "size": "m",
+          "y": "top",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-wenche.webp",
+          "width": 1013,
+          "height": 1800,
+          "alt": "Bilde for Signalen",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#2d7eb7"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-20250530-dsc08054.webp",
+          "width": 1800,
+          "height": 1200,
+          "alt": "Bilde for Signalen",
+          "size": "l",
+          "y": "middle",
+          "tint": "#2d67b7"
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Visuelt",
+          "body": "Jeg arrangerte innspillsrunder og intervjuet fagfolk og historisk involverte. Jeg oppdrev arkivmateriale og studerte ikonografien i kollektivtrafikken på Nesodden. Til Signalen leverte jeg logo, logotekst, ikonografi, rutetabeller, linjekart og mye mer. Stener Vaagland leverte layout!",
+          "links": [
+            {
+              "label": "Stener Vaagland",
+              "href": "https://stener-vaagland.com/"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/design-dsc04228.webp",
+          "width": 1012,
+          "height": 1454,
+          "alt": "Vårutgaven 2026",
+          "size": "m",
+          "y": "top",
+          "tint": "#000000",
+          "flat": true,
+          "glow": false,
+          "cutout": true,
+          "caption": "Vårutgaven 2026"
+        },
+        {
+          "type": "image",
+          "src": "media/design-dsc04246.webp",
+          "width": 1181,
+          "height": 957,
+          "alt": "Analogfoto fra UNK",
+          "size": "m",
+          "y": "middle",
+          "tint": "#000000",
+          "flat": true,
+          "glow": false,
+          "cutout": true
+        },
+        {
+          "type": "text",
+          "y": "top",
+          "heading": "Ikoner",
+          "body": "Gamle ikoner fra Nesoddbåtene, og nye ikoner laget i samme stil, gjør magasinet til en del av inventaret om bord."
+        },
+        {
+          "type": "image",
+          "src": "media/design-signalen-ikoner-avkobling.webp",
+          "width": 488,
+          "height": 488,
+          "alt": "Ikon fra båten",
+          "size": "s",
+          "y": "bottom",
+          "tint": "#b7392d",
+          "flat": true,
+          "glow": false
+        },
+        {
+          "type": "image",
+          "src": "media/design-2026-signalen-logoer-02.webp",
+          "width": 603,
+          "height": 819,
+          "alt": "Logo inspirert av gammel",
+          "size": "s",
+          "y": "middle",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false
+        },
+        {
+          "type": "image",
+          "src": "media/design-signalen-fergeikon-sort.webp",
+          "width": 1800,
+          "height": 1022,
+          "alt": "Gammelt båtikon",
+          "size": "s",
+          "y": "bottom",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false
+        },
+        {
+          "type": "image",
+          "src": "media/design-signalen-bussikon.webp",
+          "width": 1800,
+          "height": 1022,
+          "alt": "Nytt bussikon",
+          "size": "s",
+          "y": "top",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false
+        },
+        {
+          "type": "text",
+          "y": "middle",
+          "heading": "Nettside",
+          "body": "Sammen med Stener Vaagland og Eivind Lindbråten, lagde vi nettsiden signalen.no. Siden kjennes analog og står i stil med papirutgivelsen! Her deles overskuddet av arrangementer og innhold som ikke kommer med i trykken.",
+          "links": [
+            {
+              "label": "signalen.no",
+              "href": "https://signalen.no/"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "y": "top",
+          "heading": "Innhold og stil",
+          "body": "Jeg definerte Signalen som ”knutepunkt for kultur og kollektivtrafikk”, og etablerte en innholdsstrategi med utgangspunkt i: ”Personlige ideer, historier og kreative bidrag”. For å bevare troverdighet fra eldre lesere, lagde jeg et tydelig skille mellom kollektivtrafikk- og kulturseksjonen."
+        },
+        {
+          "type": "image",
+          "src": "media/design-img20260204-17335950.webp",
+          "width": 1308,
+          "height": 1800,
+          "alt": "Tegning av stativ",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false,
+          "plain": true
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-stativbygging-1.webp",
+          "width": 1800,
+          "height": 1200,
+          "alt": "Stativbygging",
+          "size": "l",
+          "y": "middle",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "image",
+          "src": "media/design-image0.webp",
+          "width": 1350,
+          "height": 1800,
+          "alt": "Ferdig stativ",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-trykking.webp",
+          "width": 1800,
+          "height": 1200,
+          "alt": "T-skjortetrykking på båten",
+          "size": "l",
+          "y": "top",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-lansering.webp",
+          "width": 1800,
+          "height": 1200,
+          "alt": "Lansering av utgaven",
+          "size": "l",
+          "y": "middle",
+          "tint": "#2d67b7"
+        },
+        {
+          "type": "text",
+          "y": "top",
+          "heading": "Opplevelse",
+          "body": "Jeg har formet møteplasser og opplevelser rundt foreningen. Redaksjonskafeen inviterer alle inn i arbeidet. Ikoner kan brukes på t-skjorter og jeg designet nye stativer som gir magasinet en varmere presentasjon."
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Analogfoto"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-hege.webp",
+          "width": 1800,
+          "height": 1800,
+          "alt": "Analogfoto for Signalen",
+          "size": "m",
+          "y": "middle",
+          "tint": "#2d95b7"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-nikki.webp",
+          "width": 1800,
+          "height": 1800,
+          "alt": "Analogfoto for Signalen",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#2d95b7"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-stina.webp",
+          "width": 1800,
+          "height": 1800,
+          "alt": "Analogfoto for Signalen",
+          "size": "m",
+          "y": "top",
+          "tint": "#2d95b7"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-nadja.webp",
+          "width": 1800,
+          "height": 1800,
+          "alt": "Analogfoto for Signalen",
+          "size": "m",
+          "y": "middle",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-karen.webp",
+          "width": 1800,
+          "height": 1800,
+          "alt": "Analogfoto for Signalen",
+          "size": "m",
+          "y": "top",
+          "tint": "#acb72d"
+        },
+        {
+          "type": "image",
+          "src": "media/signalen-ingeborg.webp",
+          "width": 1800,
+          "height": 1800,
+          "alt": "Analogfoto for Signalen",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#b77e2d"
+        }
+      ],
+      "logo": {
+        "src": "media/side-2026-signalen-logotekst.webp",
+        "width": 1340,
+        "height": 357,
+        "alt": "Signalen"
+      }
+    },
+    {
+      "id": "dbs",
+      "kind": "Oppdrag",
+      "title": "Den Beste Sykkel",
+      "year": "2024–",
+      "role": "Markedskonsulent",
+      "color": "#e6c119",
+      "summary": "DBS satser på elsykler i et mettet marked. Med små ressurser har jeg fortalt historier og løftet kvaliteten på innholdet.",
+      "items": [
+        {
+          "type": "image",
+          "src": "media/dbs-sykkel-solnedgang.webp",
+          "width": 1000,
+          "height": 800,
+          "alt": "DBS-sykkel i motlys med folk i solnedgang",
+          "size": "l",
+          "y": "middle",
+          "tint": "#b77c2d"
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-apache-bursdag.webp",
+          "width": 500,
+          "height": 889,
+          "alt": "Apache fra arkivet",
+          "size": "m",
+          "y": "middle",
+          "tint": "#b7502d"
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-arbeidere-1.webp",
+          "width": 500,
+          "height": 889,
+          "alt": "1. mai sykkelhistorie",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#b7952d"
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-arbeidere-2.webp",
+          "width": 500,
+          "height": 889,
+          "alt": "1. mai sykkelhistorie",
+          "size": "m",
+          "y": "top",
+          "tint": "#b7952d"
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-lys-kontor.webp",
+          "width": 500,
+          "height": 889,
+          "alt": "Studiobelysning",
+          "size": "m",
+          "y": "middle",
+          "tint": "#392db7"
+        },
+        {
+          "type": "text",
+          "y": "top",
+          "heading": "Produktvideoer",
+          "body": "Jeg produserer, klipper og står foran kamera i produkpresentasjonsvideoene til DBS, og viser frem de nyeste modellene. For å få bedre lysforhold på sykkelverkstedet har jeg brukt dusjforheng og fastlys.",
+          "links": [
+            {
+              "label": "DBS på YouTube",
+              "href": "https://www.youtube.com/@dbssykler"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-skjermbilde-2026-06-15-122215.webp",
+          "width": 1800,
+          "height": 1077,
+          "alt": "Fra produktvideo",
+          "size": "l",
+          "y": "bottom",
+          "tint": "#b7502d"
+        },
+        {
+          "type": "text",
+          "y": "middle",
+          "heading": "Produktfoto",
+          "body": "Jeg løste produktfoto med hvit bakgrunn i et lite rom hos DBS, med tre blitser og automatisert etterprossering i Bridge og Photoshop."
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-uten-navn-1.webp",
+          "width": 1800,
+          "height": 1290,
+          "alt": "Hvit bakgrunn",
+          "size": "l",
+          "y": "bottom",
+          "tint": "#2d50b7",
+          "flat": true,
+          "glow": false,
+          "plain": true
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-20250214-dbs-promo-02964.webp",
+          "width": 1000,
+          "height": 800,
+          "alt": "Rekk solnedgangen",
+          "size": "m",
+          "y": "top",
+          "tint": "#b77e2d"
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-20250214-dbs-promo-03103.webp",
+          "width": 1000,
+          "height": 1250,
+          "alt": "Rekk solnedgangen",
+          "size": "m",
+          "y": "middle",
+          "tint": "#b77e2d"
+        },
+        {
+          "type": "image",
+          "src": "media/dbs-20250214-dbs-promo-03131.webp",
+          "width": 1000,
+          "height": 800,
+          "alt": "Rekk solnedgangen",
+          "size": "m",
+          "y": "top",
+          "tint": "#b77e2d"
+        }
+      ],
+      "logo": {
+        "src": "media/dbs-logo.svg",
+        "width": 676.48,
+        "height": 177.22,
+        "alt": "Den Beste Sykkel"
+      }
+    },
+    {
+      "id": "journalist",
+      "kind": "Arbeid",
+      "title": "Journalistikk",
+      "year": "2021–",
+      "role": "Journalist",
+      "color": "#c12715",
+      "summary": "Journalist siden 2021. Jeg har jobbet i Akershus Amtstidene og skrevet for Ballade, Kysten, Glåmdalen og Avisa Hordaland.",
+      "items": [
+        {
+          "type": "image",
+          "src": "media/bilder-amta-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Bilde for Amta",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#2d67b7"
+        },
+        {
+          "type": "image",
+          "src": "media/bilder-amta-2.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Bilde for Amta",
+          "size": "m",
+          "y": "middle",
+          "tint": "#b7502d"
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Mine saker",
+          "links": [
+            {
+              "label": "Akershus Amtstidene",
+              "href": "https://www.amta.no/sok?keyword=aksel+g%C3%B8ytil+b%C3%B8dtker"
+            },
+            {
+              "label": "Ballade",
+              "href": "https://www.ballade.no/?s=aksel+g%C3%B8ytil+b%C3%B8dtker"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/bilder-amta-3.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Bilde for Amta",
+          "size": "m",
+          "y": "top",
+          "tint": "#b7392d"
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "kind": "Arbeid",
+      "title": "Film",
+      "year": "",
+      "role": "Produksjon, regi, kamera og klipp",
+      "color": "#1540c1",
+      "summary": "I prosjektene mine jobber jeg med tilstedeværelse og tillit.",
+      "items": [
+        {
+          "type": "image",
+          "src": "media/film-vb.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "På eventyr",
+          "size": "l",
+          "y": "middle",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "text",
+          "y": "top",
+          "heading": "Erfaring",
+          "body": "Mens jeg klipper materiale fra en 10 dager lang tur langs Valdresbanen, jobber jeg med en film fra Human Filmfestivals dokumentarfilmkurs, Øyeblikk. Jeg har vært klipper og prod.ass ved studentproduksjoner, ved Catalyst i Berlin og Filmkunstskolen i Kabelvåg. Jeg har erfaring med produksjon, regi og kamera fra prosjektene jeg gjør for Den Beste Sykkel, og mine egne prosjekter. Jeg var nesteleder i Dokumentarfilmfestivalen i Volda."
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Valdresbanen",
+          "body": "I filmprosjektet mitt om Valdresbanen møter jeg landskapet, kulturen og menneskene langs det nedlagte jernbanesporet, og får innblikk i kampen for å bevare det som er igjen av skinnegangen."
+        },
+        {
+          "type": "image",
+          "src": "media/film-vb-dokka.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "Ordføreren er distrahert",
+          "size": "l",
+          "y": "middle",
+          "tint": "#b7392d",
+          "caption": "Ordføreren er distrahert"
+        },
+        {
+          "type": "image",
+          "src": "media/film-vb-fagernes1.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "Legender i Fagernes",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#b7502d",
+          "caption": "Legender i Fagernes"
+        },
+        {
+          "type": "image",
+          "src": "media/film-vb-fagernes2.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "Fortellinger fra banen",
+          "size": "l",
+          "y": "top",
+          "tint": "#b7502d",
+          "caption": "Fortellinger fra banen"
+        },
+        {
+          "type": "text",
+          "y": "middle",
+          "heading": "Dronning Ingrids Plass 1",
+          "body": "Filmen ”Dronning Ingrids plass 1” utforsker kontrastene rundt høyblokka på Tøyen, og tar oss med inn i tre forskjellige leiligheter og liv."
+        },
+        {
+          "type": "image",
+          "src": "media/film-dip.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "Dronning Ingrids Plass 1",
+          "size": "l",
+          "y": "top",
+          "tint": "#2d39b7"
+        },
+        {
+          "type": "image",
+          "src": "media/film-dip2.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "Dronning Ingrids Plass 1",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#672db7"
+        },
+        {
+          "type": "image",
+          "src": "media/film-dip3.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "Dronning Ingrids Plass 1",
+          "size": "l",
+          "y": "middle",
+          "tint": "#2d50b7"
+        },
+        {
+          "type": "image",
+          "src": "media/film-dip4.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "Dronning Ingrids Plass 1",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#2d50b7"
+        },
+        {
+          "type": "text",
+          "y": "top",
+          "heading": "Mer film",
+          "body": "Jeg har samlet noen filmer på blaner.no og på YouTube.",
+          "links": [
+            {
+              "label": "blaner.no",
+              "href": "https://www.blaner.no/"
+            },
+            {
+              "label": "YouTube",
+              "href": "https://www.youtube.com/@akelgb"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "media/film-hgp-utsnitt6.webp",
+          "width": 1000,
+          "height": 563,
+          "alt": "Volda Handlevogn Grand Prix",
+          "size": "m",
+          "y": "middle",
+          "tint": "#2d67b7",
+          "caption": "Volda Handlevogn Grand Prix"
+        },
+        {
+          "type": "image",
+          "src": "media/film-p1110230.webp",
+          "width": 1000,
+          "height": 563,
+          "alt": "Ivo Ek ved Filmkunstskolen i Kabelvåg",
+          "size": "m",
+          "y": "top",
+          "tint": "#2d67b7",
+          "caption": "Ivo Ek ved Filmkunstskolen i Kabelvåg"
+        },
+        {
+          "type": "image",
+          "src": "media/film-seilkameratene.webp",
+          "width": 1000,
+          "height": 667,
+          "alt": "Seilkameratene vender hjem",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#b7672d",
+          "caption": "Seilkameratene vender hjem"
+        },
+        {
+          "type": "image",
+          "src": "media/film-sequence-05-00-00-00-01-still001.webp",
+          "width": 1000,
+          "height": 527,
+          "alt": "Behind the Wall Panels",
+          "size": "m",
+          "y": "middle",
+          "tint": "#b77e2d",
+          "caption": "Behind the Wall Panels"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "kind": "Ferdighet",
+      "title": "Illustrasjon og design",
+      "year": "",
+      "role": "Grafikk, typografi, merkevare og illustrasjon",
+      "color": "#154cc1",
+      "summary": "Jeg interesserer meg for grafikk, typografi, merkevare og illustrasjon!",
+      "items": [
+        {
+          "type": "image",
+          "src": "media/design-bl-merke-bla.webp",
+          "width": 1800,
+          "height": 960,
+          "alt": "Egen logo",
+          "size": "s",
+          "y": "bottom",
+          "tint": "#2d67b7"
+        },
+        {
+          "type": "image",
+          "src": "media/design-nesoddenfred.webp",
+          "width": 484,
+          "height": 557,
+          "alt": "Logo for nesoddenfred",
+          "size": "s",
+          "y": "top",
+          "tint": "#2d95b7",
+          "flat": true,
+          "glow": false
+        },
+        {
+          "type": "image",
+          "src": "media/design-hokholt-logoer.webp",
+          "width": 334,
+          "height": 401,
+          "alt": "Logoidé for gård",
+          "size": "s",
+          "y": "middle",
+          "tint": "#b72d39",
+          "flat": true,
+          "glow": false
+        },
+        {
+          "type": "image",
+          "src": "media/design-follo-trykk-pitch-02.webp",
+          "width": 874,
+          "height": 878,
+          "alt": "Logoidé for trykkeri",
+          "size": "s",
+          "y": "top",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false,
+          "cutout": true
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Tegninger",
+          "body": "Her er noen tegninger jeg har laget."
+        },
+        {
+          "type": "image",
+          "src": "media/design-trossekaster-tegning-v3.webp",
+          "width": 1057,
+          "height": 1800,
+          "alt": "Trossekaster",
+          "size": "m",
+          "y": "middle",
+          "tint": "#b7672d",
+          "flat": true,
+          "glow": false,
+          "caption": "Trossekaster"
+        },
+        {
+          "type": "image",
+          "src": "media/design-img-5562.webp",
+          "width": 1000,
+          "height": 1431,
+          "alt": "Opp i kirkespiret",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#6b6b6b",
+          "caption": "Opp i kirkespiret"
+        },
+        {
+          "type": "image",
+          "src": "media/design-lpeseddel.webp",
+          "width": 1221,
+          "height": 783,
+          "alt": "Vi er på nett!",
+          "size": "l",
+          "y": "top",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false,
+          "cutout": true,
+          "caption": "Vi er på nett!"
+        },
+        {
+          "type": "image",
+          "src": "media/design-img20260201-18310662.webp",
+          "width": 1800,
+          "height": 1800,
+          "alt": "Hellviktangen",
+          "size": "m",
+          "y": "middle",
+          "tint": "#6b6b6b",
+          "flat": true,
+          "glow": false,
+          "plain": true,
+          "caption": "Hellviktangen"
+        }
+      ]
+    },
+    {
+      "id": "kart",
+      "kind": "Ferdighet",
+      "title": "Kart",
+      "year": "",
+      "role": "Linjekart og turistkart",
+      "color": "#1557c1",
+      "summary": "Jeg er veldig glad i kart. For Signalen lagde jeg et linjekart for buss og båt på Nesodden, med alle stopp på samme linje.",
+      "items": [
+        {
+          "type": "image",
+          "src": "media/kart-signalen-kart-2.webp",
+          "width": 1273,
+          "height": 1800,
+          "alt": "Linjekart",
+          "size": "l",
+          "y": "top",
+          "tint": "#2d95b7",
+          "flat": true,
+          "glow": false,
+          "plain": true,
+          "caption": "Linjekart for Nesodden og Indre Oslofjord"
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Turistkart",
+          "body": "Her er skisser til et detaljert turistkart for Nesodden."
+        },
+        {
+          "type": "image",
+          "src": "media/kart-hellvik-skisse-farger.webp",
+          "width": 1030,
+          "height": 1030,
+          "alt": "Hellvik",
+          "size": "m",
+          "y": "middle",
+          "tint": "#2d7eb7",
+          "caption": "Hellvik"
+        },
+        {
+          "type": "image",
+          "src": "media/kart-signalen-skisse-farger.webp",
+          "width": 834,
+          "height": 834,
+          "alt": "Signalen",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#2d7eb7",
+          "caption": "Signalen"
+        },
+        {
+          "type": "image",
+          "src": "media/kart-varden-skisse-farger.webp",
+          "width": 1635,
+          "height": 1635,
+          "alt": "Varden",
+          "size": "m",
+          "y": "top",
+          "tint": "#39b72d",
+          "caption": "Varden"
+        },
+        {
+          "type": "image",
+          "src": "media/kart-tangen-skisse-farger.webp",
+          "width": 1065,
+          "height": 1065,
+          "alt": "Tangen",
+          "size": "m",
+          "y": "middle",
+          "tint": "#2d7eb7",
+          "caption": "Tangen"
+        }
+      ]
+    }
+  ]
+}
