@@ -886,8 +886,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // range counts. A fast, short drag (over the jump speed, let go within PROFILE.holdMs) jumps.
   const DRAG_AXIS = 22.5 * Math.PI / 180, DRAG_GAIN = 1.4;
   const EDGE = 32;                                         // px along the right edge left to the browser
-  // A finger: the rooms take the whole gesture themselves (touch-action: none), so the browser cannot cancel it.
-  // The drag follows the finger's main direction and glides on when you let go, slowing to a stop.
+  // A finger: up and down is the browser's own scrolling (touch-action: pan-y), glide and all. A sideways drag is
+  // the page's: the pictures follow the finger, and glide on a little when you let go.
   // a flick jumps only when the finger is clearly fast as it lets go: 2.4 px/ms (about 2.4 m/s… on screen, a
   // decisive throw), within 350 ms of touching; an ordinary swipe glides
   const TOUCH_GAIN = 1.5, TOUCH_JUMP = 2.4, TOUCH_HOLD = 350;   // finger px/ms at release, ms
@@ -941,6 +941,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // a finger keeps to the direction it set out in: sideways, the pictures follow it; up and down, the page
     // scrolls (left or up is forwards)
     if (drag.touch && !drag.axis && Math.hypot(tx, ty) > 6) drag.axis = Math.abs(tx) > Math.abs(ty) ? "x" : "y";
+    // up and down belongs to Safari (touch-action: pan-y), glide included: the page only follows the scroll
+    if (drag.touch && drag.axis === "y") { drag = null; return; }
     if (!dragMoved && Math.hypot(tx, ty) > 4 && (!drag.touch || drag.axis)) { dragMoved = true; document.body.classList.add("dragging"); hideListSoon(); }
     if (!dragMoved) return;
     let want = !drag.touch ? drag.y0 - (tx * ax + ty * ay) * DRAG_GAIN   // mouse
@@ -980,10 +982,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     stopCoast();
     if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); kick(); }
   }, { passive: true, capture: true });
-  // While a finger drags in a room the page alone moves it. touch-action: none should keep Safari out, but an
-  // iPhone scrolled on as well (its toolbar came and went mid-drag): the two pulled against each other and the
-  // position jumped about. Cancelling the touch's movement stops Safari for certain; taps still go through.
-  main.addEventListener("touchmove", ev => { if (drag && drag.touch && ev.cancelable) ev.preventDefault(); }, { passive: false });
+  // A finger: Safari scrolls up and down itself, with its own glide (two scrolls on top of each other made the
+  // page jump about). The page takes only a sideways drag, and then keeps Safari out of it for certain.
+  main.addEventListener("touchmove", ev => { if (drag && drag.touch && drag.axis === "x" && ev.cancelable) ev.preventDefault(); }, { passive: false });
   main.addEventListener("pointerup", endDrag);
   main.addEventListener("pointercancel", endDrag);
   // a drag is not a click on what is under it
