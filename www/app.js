@@ -157,7 +157,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // the last room: on a laptop the page goes round to the start; on a phone it has an end, and the arrow
     // turns into a way back to the top
     downBtn.dataset.go = next ? next.id : phone() ? "top" : "loop";
-    downBtn.textContent = phone() ? (next ? "↓" : "↑") : next ? `${next.title} ↓` : "Til starten ↓";
+    downBtn.textContent = phone() ? (next ? "↓" : "Til toppen ↑") : next ? `${next.title} ↓` : "Til starten ↓";
+    downBtn.classList.toggle("txt", phone() && !next);
     downBtn.setAttribute("aria-label", next ? `Neste: ${next.title}` : phone() ? "Til toppen" : "Til starten");
     count.textContent = `${i + 1} av ${sections.length}`;
   }
