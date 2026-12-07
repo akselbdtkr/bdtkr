@@ -154,9 +154,11 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const prev = sections[i - 1], next = sections[i + 1];
     upBtn.dataset.go = prev ? prev.id : "top";
     upBtn.setAttribute("aria-label", prev ? `Forrige: ${prev.title}` : "Til forsiden");
-    downBtn.dataset.go = next ? next.id : "loop";
-    downBtn.textContent = phone() ? "↓" : next ? `${next.title} ↓` : "Til starten ↓";
-    downBtn.setAttribute("aria-label", next ? `Neste: ${next.title}` : "Til starten");
+    // the last room: on a laptop the page goes round to the start; on a phone it has an end, and the arrow
+    // turns into a way back to the top
+    downBtn.dataset.go = next ? next.id : phone() ? "top" : "loop";
+    downBtn.textContent = phone() ? (next ? "↓" : "↑") : next ? `${next.title} ↓` : "Til starten ↓";
+    downBtn.setAttribute("aria-label", next ? `Neste: ${next.title}` : phone() ? "Til toppen" : "Til starten");
     count.textContent = `${i + 1} av ${sections.length}`;
   }
   const secs = rooms.map((el, i) => ({
@@ -248,7 +250,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       s.L = s.shape.length;
       s.el.style.height = `${vh + s.L}px`;
     }
-    loopTop = loop.offsetTop;
+    loopTop = phone() ? 1e9 : loop.offsetTop;   // no going round on a phone: the copy is hidden there
     if (flow) { flow.style.transform = ""; const r = flow.getBoundingClientRect(); flowTop = r.top + scrollY; flowH = r.height; flowLeft = r.left; }
     if (active >= 0) setArrows(active);
     for (const s of secs) {
@@ -519,7 +521,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // so you come back to the room as you left it (a room you have not seen starts at the beginning)
   const landing = i => secs[i].top + (secs[i].L ? secs[i].shape.uAtProgress(secs[i].e) * secs[i].L : 0);
   // where everything is, read from the page right now (sizes can change after loading)
-  function refreshTops() { for (const s of secs) s.top = s.el.offsetTop; loopTop = loop.offsetTop; }
+  function refreshTops() { for (const s of secs) s.top = s.el.offsetTop; loopTop = phone() ? 1e9 : loop.offsetTop; }
   const posOf = id => {
     refreshTops();
     if (id === "top") return 0;
@@ -566,7 +568,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     refreshTops();
     const i = secs.findIndex(s => y0 >= s.top - 2 && y0 < s.top + s.L + vh * 0.5);
     if (i < 0) return null;
-    if (dir > 0) return i + 1 < secs.length ? landing(i + 1) : loopTop;   // the last room: round to the top
+    if (dir > 0) return i + 1 < secs.length ? landing(i + 1) : phone() ? null : loopTop;   // the last room: round to the top (not on a phone)
     if (y0 > secs[i].top + secs[i].L + 2) return landing(i);   // past this room's frame: back into it
     return i > 0 ? landing(i - 1) : 0;
   }

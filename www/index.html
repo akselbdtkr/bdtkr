@@ -329,6 +329,8 @@ main .txt,main .head,main .meta-col,main figcaption{transition:opacity .35s}
   .v-glow{filter:blur(22px)}
 }
 
+/* phone: the page has an end; no copy of the opening page to go round to */
+@media (max-width:760px){.hero.loop{display:none}}
 /* phone: the buttons at the bottom stand clear of the strip where a tap makes Safari open its toolbar */
 @media (max-width:760px){
   :root{--lift:calc(env(safe-area-inset-bottom,0px) + 48px)}
