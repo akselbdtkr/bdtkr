@@ -38,20 +38,26 @@ const inkFor = hex => {
 
 // periods: en dash between years, and «dd.» (to this day) after an open end
 const period = y => !y ? "" : String(y).replace(/\s*[-–]\s*/g, "–").replace(/–$/, "–dd.");
-const linkList = links => links?.length ? h("p", { class: "links" }, links.map(l => h("a", /^(mailto|tel):/.test(l.href) ? { href: l.href } : { href: l.href, target: "_blank", rel: "noopener" }, l.label))) : null;
+// only links to other sites open in a new tab; mail, phone and pages of this site open where you are
+const linkAttrs = href => /^https?:/.test(href) ? { href, target: "_blank", rel: "noopener" } : { href };
+const linkList = links => links?.length ? h("p", { class: "links" }, links.map(l => h("a", linkAttrs(l.href), l.label))) : null;
 function picture(item, cls = "") {
   const deep = !item.flat && item.glow !== false && item.size !== "s";
-  return h("figure", { class: `bleed ${item.width && item.height && item.width <= item.height ? "tall" : "wide"} ${deep ? "deep" : ""} ${item.flat ? "flat" : ""} ${item.cutout ? "cutout" : ""} ${cls}`.trim(), "--tint": item.tint, "--ar": item.width && item.height ? (item.width / item.height).toFixed(4) : null },
+  return h("figure", { class: `bleed ${item.width && item.height && item.width <= item.height ? "tall" : "wide"} ${deep ? "deep" : ""} ${item.flat ? "flat" : ""} ${item.cutout ? "cutout" : ""} ${cls}`.trim(), "--tint": item.tint, "--tilt": item.tilt != null ? `${item.tilt}deg` : null, "--jx": item.jx, "--jy": item.jy, "--ar": item.width && item.height ? (item.width / item.height).toFixed(4) : null },
     deep && h("img", { class: "glow", src: item.src, alt: "", "aria-hidden": "true", loading: item.eager ? "eager" : "lazy", decoding: "async" }),
     h("img", { class: "pic", src: item.src, width: item.width, height: item.height, alt: item.alt || "", loading: item.eager ? "eager" : "lazy", decoding: "async" }),
-    item.caption && h("figcaption", {}, item.caption));
+    item.caption && h("figcaption", { class: item.caption.length > 70 ? "long" : null }, item.caption));
 }
 
 // ---------- the list of sections (the same on the opening page and in the rooms) ----------
-function sectionList(sections, cls) {
+function sectionList(sections, cls, home) {
   // text only: the title (or the logo, where there is one) with one line of info under it, always visible.
   // The title is the track for the marker and the place you click to go into the room.
   return h("nav", { class: cls, "aria-label": "Seksjoner" },
+    // the little mark on top: home (the opening of this page, or the front page from another page)
+    home && h("a", { class: "home-mark", href: home.href, "aria-label": home.label, title: home.label },
+      h("img", { src: "media/logo-mark.svg", alt: "", width: 10, height: 6, draggable: "false" }),
+      home.name && h("span", { class: "home-name" }, home.name)),
     h("ol", {}, sections.map(s => h("li", {}, h("a", { href: `#${s.id}`, "aria-label": s.title },
       h("span", { class: `thumb ${s.logo ? "logo" : ""}` },
         s.logo ? h("img", { src: s.logo.src, alt: "", draggable: "false" }) : h("b", { class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
@@ -64,9 +70,9 @@ function sectionList(sections, cls) {
 function render(data) {
   const { site, sections } = data;
 
-  const index = sectionList(sections, "index");             // fixed on the left on a laptop
+  const index = sectionList(sections, "index", site.home && { ...site.home, name: site.name });             // fixed on the left on a laptop
   const hero = h("header", { class: "hero", id: "top" },
-    sectionList(sections, "index-flow"),                    // the same list in the page flow on a phone
+    sectionList(sections, "index-flow", site.home && { ...site.home, name: site.name }),                    // the same list in the page flow on a phone
     h("div", { class: "hero-col" },
     picture({ ...site.portrait, size: "l", glow: true }),
     h("div", { class: "hero-text" },
@@ -77,11 +83,12 @@ function render(data) {
       h("div", { class: "intro" }, site.intro.map(t => h("p", {}, t)))),
     // two lines spread across the whole width: the links and e-mail, then phone and company number
     h("div", { class: "hero-contact" },
-      h("p", { class: "links row" }, [...(site.links || []), { label: site.contact.email, href: `mailto:${site.contact.email}` }]
-        .map(l => h("a", /^(mailto|tel):/.test(l.href) ? { href: l.href } : { href: l.href, target: "_blank", rel: "noopener" }, l.label))),
       h("p", { class: "links row" },
-        h("a", { href: `tel:${site.contact.phone.replace(/\s/g, "")}` }, site.contact.phone),
-        site.contact.org && h("span", { class: "org" }, site.contact.org)),
+        h("a", { href: `mailto:${site.contact.email}` }, site.contact.email),
+        h("a", { href: `tel:${site.contact.phone.replace(/\s/g, "")}` }, site.contact.phone)),
+      site.contact.org && h("p", { class: "links row" }, h("span", { class: "org" }, site.contact.org)),
+      // the page links as buttons at the bottom, one at each side of the column
+      site.links?.length && h("p", { class: "btns" }, site.links.map(l => h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label))),
       site.note && h("p", { class: "note" }, site.note))));
   // the name's size is a share of the column's width: measured once in the real font, so the widest line fits exactly
   const fitName = () => {
@@ -99,13 +106,13 @@ function render(data) {
     // on a phone the room's first picture stands above the title instead of in the track (not where the room has its own mark)
     // only a lying or square picture goes above the text, never an upright one
     const flatOrSquare = x => x.type === "image" && x.width >= x.height;
-    const headIm = !s.mark && (s.items.find(x => flatOrSquare(x) && !x.flat) || s.items.find(flatOrSquare));
+    const headIm = !s.mark && !s.still && (s.items.find(x => flatOrSquare(x) && !x.flat) || s.items.find(flatOrSquare));
     const pics = s.items.filter(x => x.type === "image");
     const tag = (fig, it) => { fig.dataset.sec = i; fig.dataset.img = pics.indexOf(it); return fig; };   // which picture the viewer opens
     const items = s.items.map(it => it.type === "image"
       ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}`), it)
-      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), it.body && h("p", {}, it.body), linkList(it.links)));
-    return h("section", { class: "sec", id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
+      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links)));
+    return h("section", { class: s.still ? "sec still" : "sec", id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
       h("div", { class: "stage" },
         h("div", { class: "track" },
           h("header", { class: "head" },
@@ -116,10 +123,13 @@ function render(data) {
               : h("h2", { id: `${s.id}-t`, class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
             h("p", { class: "meta" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
             h("p", { class: "sum" }, s.summary),
+            s.byline && h("p", { class: "byline" }, s.byline),
             linkList(s.links)),
           // on a phone the line of year and role stands in its own narrow column beside the header
           h("p", { class: "meta-col", "aria-hidden": "true" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
-          items),
+          items,
+          s.finder && h("button", { class: "finder", type: "button", "data-sec": i, "data-img": pics.length, "aria-label": s.finder.caption || s.finder.alt },
+            h("img", { class: "pic", src: s.finder.src, width: s.finder.width, height: s.finder.height, alt: "", draggable: "false", decoding: "async" }))),
         h("span", { class: "bar", "aria-hidden": "true" })));
   });
 
@@ -163,7 +173,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     count.textContent = `${i + 1} av ${sections.length}`;
   }
   const secs = rooms.map((el, i) => ({
-    el, track: el.querySelector(".track"), bar: el.querySelector(".bar"),
+    el, track: el.querySelector(".track"), bar: el.querySelector(".bar"), finder: el.querySelector(".finder"),
     ink: el.style.getPropertyValue("--sink"),
     head: el.querySelector(".head"),
     solidL: 0, endStart: 0,   // where the section colour fades out at the start, and fades in at the end (px in the track)
@@ -316,6 +326,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       s.shape = section(s.travel, vh);                    // ramps are measured in screen heights
       s.L = s.shape.length;
       s.el.style.height = `${vh + s.L}px`;
+      // the finder hangs at a random place in the room (new each visit to the page) and is in the middle of the
+      // screen, both ways, when the room stands at that place
+      if (s.finder) {
+        s.fe ??= 0.3 + Math.random() * 0.45;
+        s.fw = s.finder.offsetWidth; s.fh = s.finder.offsetHeight;
+        s.finder.style.left = `${(s.fe * s.travel + vw / 2 - s.fw / 2).toFixed(1)}px`;
+        s.fu = s.L ? s.shape.uAtProgress(s.fe) * s.L : 0;
+      }
     }
     loopTop = phone() ? 1e9 : loop.offsetTop;   // no going round on a phone: the copy is hidden there
     if (flow) { flow.style.transform = ""; const r = flow.getBoundingClientRect(); flowTop = r.top + scrollY; flowH = r.height; flowLeft = r.left; }
@@ -350,7 +368,11 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       // frame stands (landing()), so nothing moves when the jump ends. Rooms out of sight keep their place.
       const seen = s.L > 0 && y + vh > s.top && y < s.top + vh + s.L;
       if (seen && !frozen) s.e = s.shape.progressAt(clamp((y - s.top) / s.L, 0, 1));
-      if (y + vh > s.top && y < s.top + vh + s.L) s.track.style.transform = `translate3d(${(-s.e * s.travel).toFixed(1)}px,0,0)`;
+      if (y + vh > s.top && y < s.top + vh + s.L) {
+        s.track.style.transform = `translate3d(${(-s.e * s.travel).toFixed(1)}px,0,0)`;
+        // it sinks as fast as you scroll: one pixel down the screen for every pixel scrolled
+        if (s.finder) s.finder.style.transform = `translate3d(0,${((vh - s.fh) / 2 + (y - s.top - s.fu)).toFixed(1)}px,0)`;
+      }
       // the line above a room fades in while the room slides in, and is there once it has arrived
       const enter = clamp((y + vh - s.top) / (vh * 0.9), 0, 1), en = enter * enter * (3 - 2 * enter);
       const line = en.toFixed(2);
@@ -775,7 +797,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const vEl = h("div", { class: "viewer", role: "dialog", "aria-modal": "true", "aria-label": "Bildevisning", hidden: "" },
     h("div", { class: "v-veil" }), vList, vBox, vCap, h("div", { class: "v-nav" }, vPrev, vCount, vNext), vX);
   document.body.append(vEl);
-  const picsOf = k => sections[k].items.filter(x => x.type === "image");
+  const picsOf = k => [...sections[k].items.filter(x => x.type === "image"), ...(sections[k].finder ? [{ ...sections[k].finder, alt: sections[k].finder.caption || sections[k].finder.alt, cutout: true }] : [])];
   // the browser's address bar: the room's colour while the viewer is open (as the see-through layer looks,
   // 42 % of it over white), otherwise white
   const themeMeta = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color", content: "#ffffff" }));
@@ -821,6 +843,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     vImg.src = vGlow.src = it.src; vImg.alt = it.alt || "";
     vEl.style.setProperty("--tint", it.tint || sections[viewer.sec].color);
     vCap.textContent = it.caption || "";
+    vBox.classList.toggle("cut", !!it.cutout);   // a cut-out picture: no frame of shadow around it
     vCount.textContent = `${viewer.i + 1} av ${ps.length}`;
     vPlace(vFit(it));
     zReset();
@@ -958,6 +981,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   };
   vBox.addEventListener("pointerup", ptEnd);
   vBox.addEventListener("pointercancel", ptEnd);
+  // the finder opens in the viewer, as the last of the room's pictures
+  for (const f of document.querySelectorAll(".finder")) f.addEventListener("click", () => { if (!viewer.open) vOpen(+f.dataset.sec, +f.dataset.img, f); });
   // a click (not a drag) on a picture in a room opens it
   let downFig = null;
   main.addEventListener("pointerdown", ev => {
@@ -967,8 +992,21 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   main.addEventListener("pointerup", ev => {
     const d = downFig; downFig = null;
     if (!d || viewer.open || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8 || ev.timeStamp - d.t > 600) return;
-    vOpen(+d.f.dataset.sec, +d.f.dataset.img, d.f);
+    const it = picsOf(+d.f.dataset.sec)[+d.f.dataset.img];
+    if (it?.goto) goToPic(it.goto.sec, it.goto.img); else vOpen(+d.f.dataset.sec, +d.f.dataset.img, d.f);
   }, true);
+  // from the gallery to the picture in its article: the room stands with that picture in the middle of the
+  // screen, and the picture lights up once you are there
+  function goToPic(id, n) {
+    const i = secs.findIndex(s => s.el.id === id); if (i < 0) return;
+    const s = secs[i], fig = s.track.querySelector(`:scope > figure[data-img="${n}"]`);
+    const w = fig?.offsetWidth || 0;
+    s.e = w && s.travel ? clamp((fig.offsetLeft + w / 2 - vw / 2) / s.travel, 0, 1) : 0;
+    s.prevTarget = null;
+    go(id);
+    const lit = w ? fig : s.head;
+    setTimeout(() => { lit.classList.add("found"); setTimeout(() => lit.classList.remove("found"), 1700); }, PROFILE.jumpMs);
+  }
 
   // ---------- drag inside the rooms, with the mouse or a finger ----------
   // A drag anywhere from straight up to 45° down to the left moves the frame forwards (like pulling the picture

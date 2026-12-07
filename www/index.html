@@ -5,7 +5,17 @@
 <meta property="og:description" content="Portefølje – eventyrer, oppfinner og journalist.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.bdtkr.no/media/side-meg-dress.webp">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="android-icon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="manifest" href="manifest.json">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="ms-icon-144x144.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE occasion: a personal portfolio, calm and confident
@@ -271,8 +281,8 @@ body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;t
    then a thin line, then the list */
 @media (max-width:760px){
   .hero{padding-top:calc(env(safe-area-inset-top,0px) + 40px);gap:0}
-  .hero-col{height:calc(100svh - env(safe-area-inset-top,0px) - 40px);padding-bottom:calc(var(--lift,48px) + 60px);gap:18px;justify-content:flex-start}
-  .hero .bleed{flex:1 1 0;min-height:120px;width:auto;display:flex;justify-content:center}
+  .hero-col{height:calc(100svh - env(safe-area-inset-top,0px) - 40px);padding-bottom:calc(var(--lift,48px) + 60px);gap:14px;justify-content:flex-start}
+  .hero .bleed{flex:1 1 0;min-height:56px;width:auto;display:flex;justify-content:center}
   /* the portrait keeps its proportions: as tall as there is room for, but never wider than the screen allows */
   .hero .bleed .pic{height:100%;max-height:calc((100vw - 2 * max(28px,8vw)) / var(--ar,.8));width:auto;max-width:none;object-fit:fill}
   .hero-text{flex:none;gap:8px}
@@ -381,6 +391,47 @@ html.mdrag,html.mdrag *{user-select:none;-webkit-user-select:none}
   .index a,.index-flow a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   .thumb.held .hm{opacity:1;top:-7px;bottom:-5px;height:auto;width:4px;margin-left:-2px;border-radius:2px;background:var(--mark,#141414)}
   .thumb.held .pm{opacity:.25}
+}
+/* articles: several paragraphs in one column, the byline under the summary */
+.txt p+p{margin-top:.75em}
+.head .byline{margin:12px 0 0;font-size:14px;font-style:italic;opacity:.75}
+/* the finder: a picture hidden in a room, sinking down the screen as you scroll; click it to see it */
+.finder{position:absolute;top:0;left:0;z-index:4;margin:0;padding:0;border:0;background:none;cursor:pointer;height:clamp(110px,22svh,210px);aspect-ratio:664 / 1200;will-change:transform;-webkit-tap-highlight-color:transparent}
+.finder img{display:block;height:100%;width:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.22));transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.finder:hover img,.finder:focus-visible img{transform:scale(1.07) rotate(-4deg)}
+@media (max-width:760px){.finder{height:clamp(90px,17svh,150px)}}
+body.viewing .finder{opacity:0;pointer-events:none}
+/* a long caption wraps to the width of its picture */
+.bleed figcaption.long{right:0;white-space:normal;line-height:1.35}
+.v-box.cut .v-img{box-shadow:none;filter:drop-shadow(0 18px 22px rgba(0,0,0,.25))}
+.v-box.cut .v-glow{display:none}
+/* the mark above the list: a link home */
+.index .home-mark,.index-flow .home-mark{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px;width:auto;margin:0 0 22px;line-height:1.2;color:inherit;text-decoration:none;opacity:.9;transition:opacity .2s,transform .2s}
+.home-mark img{display:block;width:30px;height:auto}
+.home-mark:hover{opacity:1;transform:translateY(-1px)}
+/* the gallery of pictures from the articles: a little out of line, and each one leads to its place in the article */
+.bleed{rotate:var(--tilt,0deg)}
+figure[style*="--tilt"]{cursor:pointer}
+figure[style*="--tilt"] .pic{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+figure[style*="--tilt"]:hover .pic{transform:scale(1.03)}
+@keyframes found{0%{outline-color:transparent;outline-offset:18px}30%{outline-color:var(--c,#000);outline-offset:8px}100%{outline-color:transparent;outline-offset:8px}}
+.found{outline:2px solid transparent;animation:found 1.6s ease-out}
+/* the page links in the opening: outlined buttons with round ends, as the navigation buttons, one at each side */
+.hero-contact .btns{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 0;width:100%}
+.btn-link{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font-weight:500;white-space:nowrap;background:rgba(255,255,255,.85);transition:background-color .2s,color .2s}
+.btn-link:hover{background:var(--ink,#141414);color:#fff}
+@media (max-width:760px){.hero-contact{gap:6px}.hero-contact .btns{margin-top:6px}.btn-link{min-height:40px;padding:8px 18px}}
+.home-name{font-size:12px;font-weight:500;white-space:nowrap}
+/* a still room: no header and no sideways travel, all its pictures on the screen at once, scattered a little */
+.sec.still .head,.sec.still .meta-col{display:none}
+.sec.still .track{inset:0;width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3vw;
+  padding:calc(env(safe-area-inset-top,0px) + 72px) calc(var(--gr) + 2vw) 72px calc(var(--gl) + var(--list-w,18vw) + 72px)}
+.sec.still .track>figure{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;translate:var(--jx,0) var(--jy,0)}
+.sec.still .track>figure .pic{width:auto;height:auto;max-width:100%;max-height:100%}
+.sec.still .glow{display:none!important}
+@media (max-width:760px){
+  .sec.still .track{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6vw 7vw;
+    padding:calc(env(safe-area-inset-top,0px) + 76px) var(--gr) var(--pb,140px) var(--gl)}
 }
 </style>
 
