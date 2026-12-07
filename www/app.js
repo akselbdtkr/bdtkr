@@ -77,8 +77,9 @@ function render(data) {
     picture({ ...site.portrait, size: "l", glow: true }),
     h("div", { class: "hero-text" },
       // the name, one word to a line, sized so the widest of them spans the column (see fitName)
-      h("h1", { class: "name" }, ...site.name.split(/\s+/).map(t => h("span", {}, t))),
-      h("p", { class: "role" }, site.role),
+      // the title, one line to a line (the name where no title is given), sized so the widest line spans the column
+      h("h1", { class: "name" }, ...(site.titleLines || site.name.split(/\s+/)).map(t => h("span", {}, t))),
+      !site.titleLines && h("p", { class: "role" }, site.role),
       site.lead && h("h2", { class: "lead" }, site.lead),
       h("div", { class: "intro" }, site.intro.map(t => h("p", {}, t)))),
     // two lines spread across the whole width: the links and e-mail, then phone and company number

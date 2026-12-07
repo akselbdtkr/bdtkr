@@ -2,7 +2,9 @@
  "site": {
   "name": "Aksel Gøytil Bødtker",
   "role": "Eventyrer, oppfinner og journalist",
-  "intro": [],
+  "intro": [
+   "Jeg bruker nysgjerrighet og oppfinnsomhet til å inspirere andre – som journalist, redaktør og designer."
+  ],
   "links": [
    {
     "label": "Artikler",
@@ -28,7 +30,12 @@
   "home": {
    "href": "#top",
    "label": "Til toppen"
-  }
+  },
+  "titleLines": [
+   "Eventyrer,",
+   "journalist og",
+   "oppfinner"
+  ]
  },
  "sections": [
   {
