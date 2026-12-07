@@ -284,23 +284,20 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const vhProbe = h("div", { "aria-hidden": "true", style: "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none" });
   document.body.append(vhProbe);
   const screenH = () => vhProbe.offsetHeight || window.innerHeight;
-  // on a phone the text and pictures in a room end a clear margin above the buttons at the bottom. Measured from
-  // where the buttons really are, with the browser's toolbar shown (the lowest they get), not worked out in CSS:
-  // Safari's bars made that guess wrong. The limit only ever moves up, so nothing shifts while the toolbar comes
-  // and goes.
-  const CLEAR = 90;
-  let btnLow = Infinity, btnW = 0;
+  // on a phone the text and pictures in a room end about a centimetre above the buttons at the bottom, measured
+  // with Safari's toolbar hidden (the room is then the whole screen, 100lvh). The buttons are fixed to the bottom
+  // of the window, so their distance from it is the same whether the toolbar is out or not.
+  const CLEAR = 38;
   function fitBottom() {
     const R = document.documentElement.style;
-    if (!phone()) { R.removeProperty("--pb"); R.removeProperty("--avail"); btnLow = Infinity; return; }
+    if (!phone()) { R.removeProperty("--pb"); R.removeProperty("--avail"); return; }
     const st = document.querySelector(".stage"), tr = st && st.querySelector(".track");
     const b = listBtn.getBoundingClientRect();
     if (!tr || !b.height) return;
-    if (btnW !== document.documentElement.clientWidth) { btnW = document.documentElement.clientWidth; btnLow = Infinity; }
-    const fromBottom = window.innerHeight - b.top;               // the buttons are fixed to the bottom of the window
-    btnLow = Math.min(btnLow, b.top, screenH() - fromBottom);   // ... and are highest when the toolbar is out
-    const limit = btnLow - CLEAR, pt = parseFloat(getComputedStyle(tr).paddingTop) || 0;
-    R.setProperty("--pb", `${Math.max(0, Math.round(st.offsetHeight - limit))}px`);
+    const fromBottom = window.innerHeight - b.top;               // the top of the buttons, from the bottom of the window
+    const pb = Math.max(0, Math.round(fromBottom + CLEAR)), limit = st.offsetHeight - pb;
+    const pt = parseFloat(getComputedStyle(tr).paddingTop) || 0;
+    R.setProperty("--pb", `${pb}px`);
     R.setProperty("--avail", `${Math.max(120, Math.round(limit - pt - 16))}px`);
     // a text too tall for the room on a small phone gets wider, so it takes fewer lines
     const room = limit - pt;
