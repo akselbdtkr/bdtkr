@@ -376,6 +376,12 @@ html.mdrag,html.mdrag *{user-select:none;-webkit-user-select:none}
   body.nav-open .index li{opacity:1;transform:none;transition:opacity .4s calc(.12s + var(--i,0) * .05s),transform .55s cubic-bezier(.2,.7,.2,1) calc(.12s + var(--i,0) * .05s)}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.index,body.nav-open .index,.index li,body.nav-open .index li{transition:none}}
+/* phone: holding a title shows where it would take you */
+@media (max-width:760px){
+  .index a,.index-flow a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .thumb.held .hm{opacity:1;top:-7px;bottom:-5px;height:auto;width:4px;margin-left:-2px;border-radius:2px;background:var(--mark,#141414)}
+  .thumb.held .pm{opacity:.25}
+}
 </style>
 
 <div id="app" data-content="content.json">

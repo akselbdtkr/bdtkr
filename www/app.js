@@ -240,6 +240,43 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     });
     th.addEventListener("mouseleave", () => { pick.i = -1; pick.fx = null; });
   });
+  // on a phone: hold a finger on a title and a (slightly bigger) marker shows where in the room you would land;
+  // slide along the title to move it, let go to jump there. A quick tap still just opens the room from its start.
+  const HOLD_MS = 280;
+  let held = null, swallowClick = false;
+  for (const L of lists) L.thumbs.forEach((th, i) => {
+    const hm = th.querySelector(".hm");
+    const place = x => { const r = th.getBoundingClientRect(); held.fx = clamp((x - r.left) / r.width, 0, 1); hm.style.left = `${held.fx * 100}%`; };
+    th.addEventListener("touchstart", ev => {
+      if (!phone() || ev.touches.length > 1) return;
+      const t = ev.touches[0];
+      held = { th, i, hm, x0: t.clientX, y0: t.clientY, on: false, fx: 0 };
+      held.timer = setTimeout(() => { if (!held || held.th !== th) return; held.on = true; th.classList.add("held"); place(held.x0); }, HOLD_MS);
+    }, { passive: true });
+    th.addEventListener("touchmove", ev => {
+      if (!held || held.th !== th) return;
+      const t = ev.touches[0];
+      if (!held.on) { if (Math.hypot(t.clientX - held.x0, t.clientY - held.y0) > 10) { clearTimeout(held.timer); held = null; } return; }
+      ev.preventDefault();             // the list stays still while the marker follows the finger
+      place(t.clientX);
+    }, { passive: false });
+    const end = ev => {
+      if (!held || held.th !== th) return;
+      clearTimeout(held.timer);
+      const me = held; held = null;
+      th.classList.remove("held");
+      if (!me.on || ev.type === "touchcancel") return;
+      ev.preventDefault(); swallowClick = true; setTimeout(() => { swallowClick = false; }, 600);
+      const sec = secs[i];
+      sec.e = sec.travel ? clamp((me.fx * (sec.travel + vw) - vw / 2) / sec.travel, 0, 1) : 0;
+      sec.prevTarget = null;
+      document.body.classList.remove("nav-open"); listBtn.setAttribute("aria-expanded", "false");
+      go(sec.el.id);
+    };
+    th.addEventListener("touchend", end);
+    th.addEventListener("touchcancel", end);
+    th.addEventListener("contextmenu", ev => { if (phone()) ev.preventDefault(); });
+  });
 
   // the screen height everything is measured in: the small viewport (100svh), which stays the same when Safari
   // shows or hides its toolbars. innerHeight changes then, and with it the length of every room: the page would
@@ -591,6 +628,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (id !== "loop" && id !== "flow") history.replaceState(null, "", id === "top" ? location.pathname : `#${id}`);
   }
   document.addEventListener("click", e => {
+    if (swallowClick && e.target.closest(".thumb")) { e.preventDefault(); swallowClick = false; return; }
     const a = e.target.closest('a[href^="#"]'), b = e.target.closest("[data-go]");
     if (a) {
       e.preventDefault();
