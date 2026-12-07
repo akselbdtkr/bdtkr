@@ -238,13 +238,13 @@ body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;t
   .hero-col{order:-1}
   .track>.is-head{display:none}
   /* the room header always fits between the margins: the picture gives way when the text is long */
-  .head{max-height:calc(100svh - 18svh - env(safe-area-inset-top,0px))}
+  .head{max-height:calc(100svh - 13svh - var(--lift,48px) - 64px - 75px - 16px - env(safe-area-inset-top,0px))}
   /* the picture above the title keeps its own proportions: as wide as the room allows at its height */
   /* the picture above the title fills the whole column, centred, and keeps its own proportions */
-  .head-pic{display:block;flex:none;width:100%;align-self:center;aspect-ratio:var(--ar,1.5);height:auto;margin-bottom:4px}
+  .head-pic{display:block;flex:0 1 auto;min-height:72px;width:100%;align-self:center;aspect-ratio:var(--ar,1.5);height:auto;margin-bottom:4px}   /* shrinks (cropped) when the room is short, so the text keeps clear of the buttons */
   /* the small line of year and role: one short line in a smaller size, so the header still fits */
   .head .meta{display:none}
-  .meta-col{display:block;flex:none;align-self:flex-end;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;line-height:1.3;font-weight:400;max-height:calc(100svh - 26svh - env(safe-area-inset-top,0px));margin-left:calc(var(--u) * -3)}
+  .meta-col{display:block;flex:none;align-self:flex-end;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;line-height:1.3;font-weight:400;max-height:calc(100svh - 13svh - var(--lift,48px) - 64px - 75px - 48px - env(safe-area-inset-top,0px));margin-left:calc(var(--u) * -3)}
   /* the picture fills its box exactly and can never spill over the title (Safari does not always resolve height:100% here) */
   .head-pic{position:relative}
   .head-pic .pic{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
@@ -252,7 +252,10 @@ body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;t
   .index-flow ol{gap:14px}
   .index-flow a{flex-direction:column;align-items:flex-start;gap:6px}
   .track{padding-left:var(--gl)}
-  .track{gap:calc(var(--u) * 6);padding-top:calc(env(safe-area-inset-top,0px) + 13svh);padding-bottom:13svh}
+  /* the bottom of a room's content stays clear of the buttons, also with Safari's toolbar showing (the room is
+     100lvh tall, so its lowest part can lie behind the toolbar) */
+  .track{--below:calc(100lvh - 100svh + var(--lift,48px) + 64px + 75px)}   /* + about 2 cm higher on the screen */
+  .track{gap:calc(var(--u) * 6);padding-top:calc(env(safe-area-inset-top,0px) + 13svh);padding-bottom:max(13svh,var(--below))}
   .head{width:78vw}
   /* the mark above the title: small enough that the whole header fits inside the margins */
   .head .head-mark{width:auto;height:min(12svh,110px);max-width:40vw}
