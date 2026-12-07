@@ -84,10 +84,13 @@ function render(data) {
       h("div", { class: "intro" }, site.intro.map(t => h("p", {}, t)))),
     // two lines spread across the whole width: the links and e-mail, then phone and company number
     h("div", { class: "hero-contact" },
+      // e-mail, phone and company number on one line; the number leads to the company in the register
       h("p", { class: "links row" },
         h("a", { href: `mailto:${site.contact.email}` }, site.contact.email),
-        h("a", { href: `tel:${site.contact.phone.replace(/\s/g, "")}` }, site.contact.phone)),
-      site.contact.org && h("p", { class: "links row" }, h("span", { class: "org" }, site.contact.org)),
+        h("a", { href: `tel:${site.contact.phone.replace(/\s/g, "")}` }, site.contact.phone),
+        site.contact.org && (site.contact.orgHref
+          ? h("a", { ...linkAttrs(site.contact.orgHref), class: "org", "aria-label": `Organisasjonsnummer ${site.contact.org} i Brønnøysundregistrene` }, site.contact.org)
+          : h("span", { class: "org" }, site.contact.org))),
       // the page links as buttons at the bottom, one at each side of the column
       site.links?.length && h("p", { class: "btns" }, site.links.map(l => h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label))),
       site.note && h("p", { class: "note" }, site.note))));

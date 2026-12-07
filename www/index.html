@@ -433,6 +433,9 @@ figure[style*="--tilt"]:hover .pic{transform:scale(1.03)}
   .sec.still .track{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6vw 7vw;
     padding:calc(env(safe-area-inset-top,0px) + 76px) var(--gr) var(--pb,140px) var(--gl)}
 }
+/* e-mail, phone and company number: one line across the column, the ends in line with the buttons below */
+.hero-contact .links.row{justify-content:space-between!important;flex-wrap:nowrap!important;gap:10px!important}
+@media (max-width:760px){.hero-contact .links.row{font-size:min(16px,4.1vw)}}
 </style>
 
 <div id="app" data-content="content.json">
