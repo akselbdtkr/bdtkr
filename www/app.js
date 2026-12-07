@@ -697,7 +697,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const vCount = h("span", { class: "v-count" });
   const vPrev = h("button", { class: "nav-btn v-prev", type: "button", "aria-label": "Forrige bilde" }, "←");
   const vNext = h("button", { class: "nav-btn v-next", type: "button", "aria-label": "Neste bilde" }, "→");
-  const vX = h("button", { class: "v-x", type: "button", "aria-label": "Lukk bildevisningen" }, "×");
+  const vX = h("button", { class: "v-x", type: "button", "aria-label": "Lukk bildevisningen" });
+  vX.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1L13 13M13 1L1 13"/></svg>';
   const vBox = h("div", { class: "v-box" }, vGlow, vImg);
   const vEl = h("div", { class: "viewer", role: "dialog", "aria-modal": "true", "aria-label": "Bildevisning", hidden: "" },
     h("div", { class: "v-veil" }), vList, vBox, vCap, h("div", { class: "v-nav" }, vPrev, vCount, vNext), vX);
@@ -940,6 +941,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       t0: ev.timeStamp, lt: ev.timeStamp, y0: scrollY, want: scrollY, v: 0, fv: 0, peak: 0, dist: 0, axis: null,
       sec: secs.findIndex(s => s.el.contains(st)) };
     dragMoved = false;
+    // a mouse drag moves the pictures; it should not select the text it passes over
+    if (!drag.touch) { document.documentElement.classList.add("mdrag"); getSelection()?.removeAllRanges(); }
     if (DEBUG && drag.touch) dbg(`finger ned, y ${Math.round(scrollY)}, rom ${drag.sec}`);
     st.setPointerCapture(ev.pointerId);
   });
@@ -971,6 +974,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (!drag.touch && Math.abs(drag.v) >= lim && ev.timeStamp - drag.t0 <= hold) setWaiting(dir); else clearWaiting();
   });
   function endDrag(ev) {
+    document.documentElement.classList.remove("mdrag");
     if (!drag || ev.pointerId !== drag.id) return;
     const me = drag; drag = null;
     document.body.classList.remove("dragging");
