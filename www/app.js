@@ -849,7 +849,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const DRAG_AXIS = 22.5 * Math.PI / 180, DRAG_GAIN = 1.4;
   const EDGE = 32;                                         // px along the right edge left to the browser
   // A finger: the rooms take the whole gesture themselves (touch-action: none), so the browser cannot cancel it.
-  // The drag follows the finger's main direction, a quick flick jumps, anything slower glides on and stops.
+  // The drag follows the finger's main direction and glides on when you let go, slowing to a stop.
   const TOUCH_GAIN = 1.5, TOUCH_JUMP = 1.1, TOUCH_HOLD = 600;   // px/ms at release, ms
   let coastRaf = 0;
   const stopCoast = () => { cancelAnimationFrame(coastRaf); coastRaf = 0; };
@@ -893,7 +893,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     drag.peak = Math.max(drag.peak, Math.abs(drag.v));
     const dir = Math.sign(drag.v);
     const lim = drag.touch ? TOUCH_JUMP : limitFor(dir), hold = drag.touch ? TOUCH_HOLD : PROFILE.holdMs;
-    if (Math.abs(drag.v) >= lim && ev.timeStamp - drag.t0 <= hold) setWaiting(dir); else clearWaiting();
+    if (!drag.touch && Math.abs(drag.v) >= lim && ev.timeStamp - drag.t0 <= hold) setWaiting(dir); else clearWaiting();
   });
   function endDrag(ev) {
     if (!drag || ev.pointerId !== drag.id) return;
@@ -904,9 +904,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const dur = ev.timeStamp - me.t0, dir = Math.sign(me.dist);
     // a finger jumps on how fast it is moving when it lets go (a flick); the mouse on its top speed
     const still = ev.timeStamp - me.lt > 80;                // the finger stopped before lifting: no flick
-    const fast = me.touch
-      ? !still && Math.abs(me.v) >= TOUCH_JUMP && Math.sign(me.v) === dir && dur <= TOUCH_HOLD
-      : me.peak >= limitFor(dir) && dur <= PROFILE.holdMs;
+    // a finger never jumps: an ordinary swipe was easily taken for a flick and threw you a whole room (from the
+    // first room up to the opening page). It glides on and stops; the arrows and the list jump.
+    const fast = !me.touch && me.peak >= limitFor(dir) && dur <= PROFILE.holdMs;
     const target = fast ? jumpFrom(me.y0, dir) : null;
     report(me.touch ? Math.abs(me.v) : me.peak, dur, "slapp draget", target != null);
     if (target != null) animateTo(target, PROFILE.jumpMs, easeOut, null, dir);
