@@ -70,8 +70,8 @@ function render(data) {
     h("div", { class: "hero-col" },
     picture({ ...site.portrait, size: "l", glow: true }),
     h("div", { class: "hero-text" },
-      // the name on two lines, sized so the wider of them spans the column (see fitName)
-      h("h1", { class: "name" }, ...(n => [n.slice(0, n.lastIndexOf(" ")), n.slice(n.lastIndexOf(" ") + 1)])(site.name).map(t => h("span", {}, t))),
+      // the name, one word to a line, sized so the widest of them spans the column (see fitName)
+      h("h1", { class: "name" }, ...site.name.split(/\s+/).map(t => h("span", {}, t))),
       h("p", { class: "role" }, site.role),
       site.lead && h("h2", { class: "lead" }, site.lead),
       h("div", { class: "intro" }, site.intro.map(t => h("p", {}, t)))),
