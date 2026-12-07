@@ -308,11 +308,11 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     arrows.classList.toggle("on", now >= 0 || !!heroArrow);
     if (now >= 0) { indexBg.style.setProperty("--c", secs[now].el.style.getPropertyValue("--c")); index.classList.add("in-room"); }
     else index.classList.remove("in-room");
-    // scrolling inside a room: the list fades out of the way (a quick move of the mouse over there brings it back);
-    // on the opening page and at the contact it stays
+    // at the start of a room the list shows; scrolling further in, it fades out of the way (a quick move of the
+    // mouse over there brings it back); on the opening page and at the contact it stays
     if (scrolled && !phone()) {
       scrolled = false;
-      if (now < 0) showList();
+      if (listHere(y, now)) showList();
       else if (!index.matches(":hover, :focus-within")) { clearTimeout(idle); index.classList.add("faded"); }
     }
     // the section colour is strong only at the very edge, so the navigation stays dark
@@ -391,11 +391,13 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   measure();
 
   // ---------- inside the rooms the list fades when you scroll, and after 5 s; a quick mouse movement brings it back ----------
+  // where the list stays: outside the rooms, and in the first stretch of each room
+  const listHere = (y, now) => now < 0 || !secs[now] || y - secs[now].top < vh * 0.2;
   function showList() {
     if (phone()) return;
     index.classList.remove("faded");
     clearTimeout(idle);
-    idle = setTimeout(() => { if (active >= 0 && !index.matches(":hover, :focus-within")) index.classList.add("faded"); }, 5000);
+    idle = setTimeout(() => { if (!listHere(scrollY, active) && !index.matches(":hover, :focus-within")) index.classList.add("faded"); }, 5000);
   }
   // a click or a drag in a room hides the list; while hidden, what lies under it can be clicked
   main.addEventListener("pointerdown", ev => { if (!phone() && ev.target.closest(".stage") && !ev.target.closest("a, button")) { clearTimeout(idle); index.classList.add("faded"); } });
