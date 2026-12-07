@@ -467,6 +467,10 @@ html.glass :is(.nav-btn,.list-btn,.btn-link,.v-x,.v-nav .nav-btn){
   box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.08),inset 0 0 12px rgba(255,255,255,.35),0 8px 24px -8px rgba(0,0,0,.25)!important}
 html.glass .nav-btn.down:not(.wide){border-color:rgba(255,255,255,.7)!important}
 html.glass :is(.btn-link):hover{background:rgba(255,255,255,.32)!important;color:var(--ink,#141414)}
+html:not(.refract) .finder .ripple,html:not(.refract) .finder .wake{display:none}
+/* the pictures behind the viewer fade back, so the caption reads clearly */
+main .bleed,main .head-pic{transition:opacity .35s}
+body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 </style>
 
 <div id="app" data-content="content.json">

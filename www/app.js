@@ -93,6 +93,8 @@ function render(data) {
     const q = new URLSearchParams(location.search).get("glass");
     if (q !== null) localStorage.setItem("glass", q === "0" ? "" : "1");
     document.documentElement.classList.toggle("glass", !!localStorage.getItem("glass"));
+    // real refraction (a backdrop-filter with an SVG filter) works only in Chromium; elsewhere the finder goes plain
+    document.documentElement.classList.toggle("refract", !!navigator.userAgentData?.brands?.some(b => /Chromium/.test(b.brand)));
   } catch (e) {}
 
   const index = sectionList(sections, "index", site.home && { ...site.home, name: site.name });             // fixed on the left on a laptop
@@ -1053,30 +1055,32 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const w = fig?.offsetWidth || 0;
     s.e = w && s.travel ? clamp((fig.offsetLeft + w / 2 - vw / 2) / s.travel, 0, 1) : 0;
     s.prevTarget = null;
-    // the picture you pressed lifts off the gallery, waits while the page goes to the article, and then flies
-    // down into its own place there
+    // the picture you pressed flies straight to its place in the article while the page goes there: position,
+    // rotation and size change together, aimed each frame at where the picture stands now, so it lands in one go
     const to = (w ? fig : s.head.querySelector(".head-pic"))?.querySelector(".pic");
     const src = from?.querySelector(".pic"), r0 = src?.getBoundingClientRect();
-    let ghost = null;
-    if (to && r0?.width && !reduceMotion) {
-      ghost = h("img", { class: "ghost", src: src.currentSrc || src.src, alt: "", "aria-hidden": "true" });
-      // the picture's own size, centred where it stands (its box on the screen is bigger when it is tilted)
-      r0.w = src.offsetWidth; r0.h = src.offsetHeight; r0.x = r0.left + r0.width / 2 - r0.w / 2; r0.y = r0.top + r0.height / 2 - r0.h / 2;
-      Object.assign(ghost.style, { left: `${r0.x}px`, top: `${r0.y}px`, width: `${r0.w}px`, height: `${r0.h}px`, rotate: getComputedStyle(from).rotate });
-      document.body.append(ghost);
-      ghost.animate([{ transform: "none" }, { transform: "scale(1.06) translateY(-6px)" }], { duration: 260, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
-      to.style.opacity = "0";
-    }
-    animateTo(posOf(id), PROFILE.jumpMs, ease, () => {
-      if (!ghost) return;
-      const r1 = to.getBoundingClientRect();
-      const sx = r1.width / r0.w, sy = r1.height / r0.h;
-      const fly = ghost.animate([
-        { transform: "scale(1.06) translateY(-6px)", rotate: getComputedStyle(from).rotate },
-        { transform: `translate(${r1.left + r1.width / 2 - (r0.x + r0.w / 2)}px,${r1.top + r1.height / 2 - (r0.y + r0.h / 2)}px) scale(${sx},${sy})`, rotate: "0deg" }],
-        { duration: 700, easing: "cubic-bezier(.3,.9,.25,1)", fill: "forwards" });
-      fly.onfinish = () => { to.style.opacity = ""; ghost.remove(); };
-    });
+    if (!(to && r0?.width) || reduceMotion) { animateTo(posOf(id), PROFILE.jumpMs, ease); history.replaceState(null, "", `#${id}`); return; }
+    // the picture's own size and centre (its box on the screen is bigger when it is tilted)
+    const w0 = src.offsetWidth, h0 = src.offsetHeight, cx0 = r0.left + r0.width / 2, cy0 = r0.top + r0.height / 2;
+    const rot0 = parseFloat(getComputedStyle(from).rotate) || 0;
+    const ghost = h("img", { class: "ghost", src: src.currentSrc || src.src, alt: "", "aria-hidden": "true" });
+    const place = k => {
+      const r1 = to.getBoundingClientRect(), w1 = to.offsetWidth || r1.width, h1 = to.offsetHeight || r1.height;
+      const cx = cx0 + (r1.left + r1.width / 2 - cx0) * k, cy = cy0 + (r1.top + r1.height / 2 - cy0) * k;
+      const gw = w0 + (w1 - w0) * k, gh = h0 + (h1 - h0) * k;
+      Object.assign(ghost.style, { left: `${cx - gw / 2}px`, top: `${cy - gh / 2}px`, width: `${gw}px`, height: `${gh}px`, rotate: `${rot0 * (1 - k)}deg` });
+    };
+    place(0); document.body.append(ghost); to.style.opacity = "0";
+    const t0 = performance.now(), dur = Math.max(PROFILE.jumpMs, 500);
+    let arrived = false;
+    const fly = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      place(ease(p));
+      if (p < 1 || (!arrived && now - t0 < dur + 800)) return requestAnimationFrame(fly);
+      requestAnimationFrame(() => { place(1); to.style.opacity = ""; ghost.remove(); });
+    };
+    requestAnimationFrame(fly);
+    animateTo(posOf(id), dur, ease, () => { arrived = true; });
     history.replaceState(null, "", `#${id}`);
   }
 
