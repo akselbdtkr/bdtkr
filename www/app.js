@@ -208,9 +208,15 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     th.addEventListener("mouseleave", () => { pick.i = -1; pick.fx = null; });
   });
 
+  // the screen height everything is measured in: the small viewport (100svh), which stays the same when Safari
+  // shows or hides its toolbars. innerHeight changes then, and with it the length of every room: the page would
+  // grow or shrink by a thousand pixels under the finger and throw you somewhere else.
+  const vhProbe = h("div", { "aria-hidden": "true", style: "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none" });
+  document.body.append(vhProbe);
+  const screenH = () => vhProbe.offsetHeight || window.innerHeight;
   function measure() {
     vw = document.documentElement.clientWidth;
-    vh = window.innerHeight;
+    vh = screenH();
     G = Math.max(16, vw * 0.05);
     for (const s of secs) {
       s.travel = Math.max(0, s.track.scrollWidth - vw);
@@ -376,7 +382,17 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     scrolled = true; kick();
   }, { passive: true });
   let rt = 0;
-  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(measure, 100); });
+  addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      // only a real change of size counts (turning the phone, a new window size), not a toolbar coming or going
+      if (document.documentElement.clientWidth === vw && screenH() === vh) return;
+      // keep your place: the same spot in the same room after the sizes change
+      const i = active, s = secs[i], u = s && s.L ? clamp((scrollY - s.top) / s.L, 0, 1) : null, y0 = scrollY;
+      measure();
+      if (s) { syncing = true; scrollTo(0, s.top + (u != null ? u * s.L : Math.max(0, y0 - s.top))); }
+    }, 100);
+  });
   const trackObserver = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 50); });
   secs.forEach(s => trackObserver.observe(s.track));
   trackObserver.observe(hero); trackObserver.observe(main);   // anything above a room changing size moves the rooms
@@ -866,6 +882,11 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (target != null) animateTo(target, PROFILE.jumpMs, easeOut, null, dir);
     else if (me.touch && !still) coast(me.v);
   }
+  // a finger on the screen takes over from any scripted scrolling: no jump or glide goes on fighting it
+  addEventListener("touchstart", () => {
+    stopCoast();
+    if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); kick(); }
+  }, { passive: true, capture: true });
   main.addEventListener("pointerup", endDrag);
   main.addEventListener("pointercancel", endDrag);
   // a drag is not a click on what is under it
