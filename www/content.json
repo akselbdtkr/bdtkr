@@ -204,7 +204,8 @@
     "src": "media/def-mann-med-hatt.png",
     "width": 468,
     "height": 416,
-    "alt": "De ensidiges forlag"
+    "alt": "De ensidiges forlag",
+    "cutout": true
    },
    "titleStyle": "def"
   },
@@ -312,7 +313,8 @@
      "y": "bottom",
      "tint": "#b7392d",
      "flat": true,
-     "glow": false
+     "glow": false,
+     "cutout": true
     },
     {
      "type": "image",
@@ -324,7 +326,8 @@
      "y": "middle",
      "tint": "#6b6b6b",
      "flat": true,
-     "glow": false
+     "glow": false,
+     "cutout": true
     },
     {
      "type": "image",
@@ -336,7 +339,8 @@
      "y": "bottom",
      "tint": "#6b6b6b",
      "flat": true,
-     "glow": false
+     "glow": false,
+     "cutout": true
     },
     {
      "type": "image",
@@ -348,7 +352,8 @@
      "y": "top",
      "tint": "#6b6b6b",
      "flat": true,
-     "glow": false
+     "glow": false,
+     "cutout": true
     },
     {
      "type": "text",
@@ -497,7 +502,8 @@
     "src": "media/side-2026-signalen-logotekst.webp",
     "width": 1340,
     "height": 357,
-    "alt": "Signalen"
+    "alt": "Signalen",
+    "cutout": true
    }
   },
   {
@@ -895,7 +901,8 @@
      "y": "top",
      "tint": "#2d95b7",
      "flat": true,
-     "glow": false
+     "glow": false,
+     "cutout": true
     },
     {
      "type": "image",
@@ -907,7 +914,8 @@
      "y": "middle",
      "tint": "#b72d39",
      "flat": true,
-     "glow": false
+     "glow": false,
+     "cutout": true
     },
     {
      "type": "image",
@@ -939,7 +947,8 @@
      "tint": "#b7672d",
      "flat": true,
      "glow": false,
-     "caption": "Trossekaster"
+     "caption": "Trossekaster",
+     "cutout": true
     },
     {
      "type": "image",

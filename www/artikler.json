@@ -131,7 +131,8 @@
     "width": 664,
     "height": 1200,
     "alt": "Metningsklokka",
-    "caption": "Du fant metningsklokka!"
+    "caption": "Du fant metningsklokka!",
+    "cutout": true
    },
    "items": [
     {

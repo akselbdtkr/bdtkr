@@ -1063,7 +1063,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // the picture's own size and centre (its box on the screen is bigger when it is tilted)
     const w0 = src.offsetWidth, h0 = src.offsetHeight, cx0 = r0.left + r0.width / 2, cy0 = r0.top + r0.height / 2;
     const rot0 = parseFloat(getComputedStyle(from).rotate) || 0;
-    const ghost = h("img", { class: "ghost", src: src.currentSrc || src.src, alt: "", "aria-hidden": "true" });
+    const ghost = h("img", { class: `ghost${from.classList.contains("cutout") ? " cut" : ""}`, src: src.currentSrc || src.src, alt: "", "aria-hidden": "true" });
     const place = k => {
       const r1 = to.getBoundingClientRect(), w1 = to.offsetWidth || r1.width, h1 = to.offsetHeight || r1.height;
       const cx = cx0 + (r1.left + r1.width / 2 - cx0) * k, cy = cy0 + (r1.top + r1.height / 2 - cy0) * k;

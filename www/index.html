@@ -471,6 +471,13 @@ html:not(.refract) .finder .ripple,html:not(.refract) .finder .wake{display:none
 /* the pictures behind the viewer fade back, so the caption reads clearly */
 main .bleed,main .head-pic{transition:opacity .35s}
 body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
+/* pictures with a see-through background: no shadow, glow or frame */
+.bleed.cutout .pic{filter:none!important;box-shadow:none!important}
+.bleed.cutout .glow{display:none!important}
+.v-box.cut .v-img{filter:none;box-shadow:none}
+.finder img{filter:none}
+.ghost.cut{box-shadow:none}
+.finder .wake{display:none!important}
 </style>
 
 <div id="app" data-content="content.json">
