@@ -160,17 +160,6 @@
      "body": "Det bobler rundt dyptvannsbrygga på Fagerstrand. Studentene, som er godt i gang, og iført arbeidstøy, ser undrende på nyankommeren. Inne på kontoret sitter Lars, klar for å ta meg imot: “Vi tenkte at du skulle gå på havbunnen,” sier han. “Gå på havbunnen?” Spør jeg fortumlet. Lars sender meg med Trond for å få en kjapp opplæring."
     },
     {
-     "type": "image",
-     "src": "media/art-dyk-lars.webp",
-     "width": 1800,
-     "height": 1013,
-     "alt": "Lars William Wroldsen ved metningsklokka",
-     "size": "m",
-     "y": "bottom",
-     "tint": "#b7302d",
-     "caption": "Lars William Wroldsen, ved Norsk Yrkesdykkerskole, mener alvor om å sende vår utsendte ned på fjordbunnen. Foto: Aksel Gøytil Bødtker"
-    },
-    {
      "type": "text",
      "y": "top",
      "body": "I den store salen hvor metningsklokka står sitter et helt team klare ved kontrollstasjonen for å lede dykket. “Du skal ha på deg en varmtvannsdrakt, som varmes av varmtvann fra overflaten. Det er varmt og behagelig,” forteller Lars, og lener seg mot dykkerklokka: “Så skal du slippe å gå ned alene, du får med deg Guillermo i klokka, han er student her, og kjenner prossedyren.”"
@@ -180,6 +169,17 @@
      "y": "middle",
      "heading": "Nedsenkningen",
      "body": "I naborommet drar Guillermo og jeg på oss de store varmtdraktene, og presser føttene ned i støvlene. I salen åpnes luka til metningsklokka, og vi krabber inn."
+    },
+    {
+     "type": "image",
+     "src": "media/art-dyk-lars.webp",
+     "width": 1800,
+     "height": 1013,
+     "alt": "Lars William Wroldsen ved metningsklokka",
+     "size": "m",
+     "y": "top",
+     "tint": "#b7302d",
+     "caption": "Lars William Wroldsen, ved Norsk Yrkesdykkerskole, mener alvor om å sende vår utsendte ned på fjordbunnen. Foto: Aksel Gøytil Bødtker"
     },
     {
      "type": "text",
@@ -197,6 +197,17 @@
      "body": "Så begynner nedblåsningen. Før klokka senkes, skal den få det samme innvendige trykket som på bunnen. Guillermo skrur om nedblåsningsventilen. “Ok, nå er jeg litt nervøs,” sier jeg og holder meg for nesa. Meteret for lufttrykk viser: “2” meter. Jeg utligner, og kjenner etter – det går fint. “4” meter. “7” meter."
     },
     {
+     "type": "image",
+     "src": "media/art-dyk-kontrollbord.webp",
+     "width": 1800,
+     "height": 1800,
+     "alt": "Emre Buyukaydin og tre studenter kontrollerer dykket fra overflaten",
+     "size": "m",
+     "y": "bottom",
+     "tint": "#6b7b8a",
+     "caption": "Emre Buyukaydin og tre studenter kontrollerer dykket. Foto: Tone Urianstad Isaksen, NYD."
+    },
+    {
      "type": "text",
      "y": "bottom",
      "body": "“10” meter. “Alt ok,” spør Guillermo. “Ja,” svarer jeg. Deretter firer de klokka ned fra overflaten. Det grønne vannet dekker for de små vinduene i bunn av klokka. Kjettingen dunker mot taljen. Lyden resonerer nede i det lille tette kammeret."
@@ -212,15 +223,10 @@
      "body": "“Prøv igjen,” sier Guillermo. Til slutt får jeg den på. “Open floodvalve”. Guillermo vrir om ventilen, og fra rundt luka i bunn, starter vannet å piple inn. “Open bottom hatch.” Vi balanserer på hver vår side av gulvluka, så Guillermo kan dra den opp."
     },
     {
-     "type": "image",
-     "src": "media/art-dyk-kontrollbord.webp",
-     "width": 1800,
-     "height": 1800,
-     "alt": "Emre Buyukaydin og tre studenter kontrollerer dykket fra overflaten",
-     "size": "m",
-     "y": "middle",
-     "tint": "#6b7b8a",
-     "caption": "Emre Buyukaydin og tre studenter kontrollerer dykket. Foto: Tone Urianstad Isaksen, NYD."
+     "type": "text",
+     "y": "bottom",
+     "heading": "Månesteg",
+     "body": "Vi står med vann til knærne, og drar på oss maskene. Gjennom det store hullet i gulvet ser vi rett ut på havbunnen. “Nå kan du gå ut, Aksel,” sier Emre. Jeg setter meg ned over kanten. Guillermo sjekker at maska mi er tett, og dytter meg ut av hullet. Lett som en fjær treffer jeg bunnen."
     },
     {
      "type": "image",
@@ -229,37 +235,9 @@
      "height": 1800,
      "alt": "Jeg viser Emre at jeg vet hvilken ventil som gjør hva",
      "size": "m",
-     "y": "top",
+     "y": "middle",
      "tint": "#c8662d",
      "caption": "Jeg viser Emre at jeg vet hvilke ventil som gjør hva."
-    },
-    {
-     "type": "image",
-     "src": "media/art-dyk-ovenfra.webp",
-     "width": 1688,
-     "height": 1688,
-     "alt": "Dykkerklokka forsvinner ned i vannet",
-     "size": "m",
-     "y": "bottom",
-     "tint": "#3f8f4a",
-     "caption": "Dykkerklokka forsvinner ned i vannet. Foto: Aksel Gøytil Bødtker"
-    },
-    {
-     "type": "image",
-     "src": "media/art-dyk-under.webp",
-     "width": 1350,
-     "height": 1800,
-     "alt": "Under vann holder jeg meg fast med føttene",
-     "size": "m",
-     "y": "middle",
-     "tint": "#3f8f6a",
-     "caption": "Under vann lærer jeg meg å holde meg fast med føttene. Foto: Norsk Yrkesdykkerskole"
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "heading": "Månesteg",
-     "body": "Vi står med vann til knærne, og drar på oss maskene. Gjennom det store hullet i gulvet ser vi rett ut på havbunnen. “Nå kan du gå ut, Aksel,” sier Emre. Jeg setter meg ned over kanten. Guillermo sjekker at maska mi er tett, og dytter meg ut av hullet. Lett som en fjær treffer jeg bunnen."
     },
     {
      "type": "text",
@@ -282,6 +260,17 @@
      "body": "“Hva sa du?” Jeg prøver en gang med bare en hånd. Den vil ikke på. Så tar jeg tak med begge hender, og drar den over motstykket. “Nå sitter den!” Jeg lener meg fram i vannet, tar svømmetak mot bunn, og lar beina hjelpe meg når de treffer."
     },
     {
+     "type": "image",
+     "src": "media/art-dyk-ovenfra.webp",
+     "width": 1688,
+     "height": 1688,
+     "alt": "Dykkerklokka forsvinner ned i vannet",
+     "size": "m",
+     "y": "bottom",
+     "tint": "#3f8f4a",
+     "caption": "Dykkerklokka forsvinner ned i vannet. Foto: Aksel Gøytil Bødtker"
+    },
+    {
      "type": "text",
      "y": "middle",
      "body": "De store rørdelene flytter seg lett i vannet, og jeg stiller dem sammen med en justeringspinne. Fra en verktøykasse henter jeg bolter, skiver og muttere. En lang nålefisk holder meg med selskap, og svømmer gjennom et boltehull. Etterhvert lærer jeg meg å holde meg fast i podiet med føttene."
@@ -296,6 +285,17 @@
      "y": "top",
      "heading": "Tilbake til overflaten",
      "body": "Guillermo blir med ut for å skru sammen rørene. Når Emre ber ham komme tilbake til klokka, følger jeg med på hvordan han beveger seg i vannet. Han fører umbilicalen framfor seg, legger seg framover i vannet, og svømmer som om han er vektløs. “Har du strammet alle muterne, Aksel?” “Ja,” svarer jeg over sambandet. “Da kan du også gå tilbake til klokka.”"
+    },
+    {
+     "type": "image",
+     "src": "media/art-dyk-under.webp",
+     "width": 1350,
+     "height": 1800,
+     "alt": "Under vann holder jeg meg fast med føttene",
+     "size": "m",
+     "y": "top",
+     "tint": "#3f8f6a",
+     "caption": "Under vann lærer jeg meg å holde meg fast med føttene. Foto: Norsk Yrkesdykkerskole"
     },
     {
      "type": "text",
