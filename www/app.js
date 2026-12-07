@@ -787,6 +787,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // the space the picture may fill: the whole screen within the margins, beside the list on a wide screen
   function vArea() {
     if (phone()) {
+      // in the middle between the × and the strip of pictures (or the caption above it), measured where they stand:
+      // they are fixed to the window, which grows when Safari hides its toolbar
+      const xb = vX.getBoundingClientRect(), lb = vList.getBoundingClientRect();
+      if (xb.height && lb.height) {
+        const capTop = vCap.textContent ? vCap.getBoundingClientRect().top : Infinity;
+        const top = xb.bottom + 20, bottom = Math.min(lb.top, capTop) - 20;
+        return { x: 16, y: top, w: vw - 32, h: Math.max(80, bottom - top) };
+      }
       const top = 64, bottom = 96 + 76 + 24 + (vCap.textContent ? 28 : 0);   // × above; the caption, the strip of pictures and the arrows below
       return { x: 16, y: top, w: vw - 32, h: vh - top - bottom };
     }
