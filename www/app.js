@@ -158,7 +158,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // turns into a way back to the top
     downBtn.dataset.go = next ? next.id : phone() ? "top" : "loop";
     downBtn.textContent = phone() ? (next ? "↓" : "Til toppen ↑") : next ? `${next.title} ↓` : "Til starten ↓";
-    downBtn.classList.toggle("txt", phone() && !next);
+    downBtn.classList.toggle("wide", phone() && !next);
     downBtn.setAttribute("aria-label", next ? `Neste: ${next.title}` : phone() ? "Til toppen" : "Til starten");
     count.textContent = `${i + 1} av ${sections.length}`;
   }
@@ -206,7 +206,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const st = document.scrollingElement?.scrollTop, vv = window.visualViewport?.pageTop;
     dbgBox.textContent = `innlasting ${dbgLoads} (${dbgNav})  rom ${active}  vinduet ${innerHeight}  vh ${vh}\n` +
       `y ${Math.round(scrollY)}  scrollTop ${Math.round(st)}  vv ${Math.round(vv)}  maks ${Math.round(H - innerHeight)}\n` +
-      `sidehøyde ${H}  seksjoner med feil høyde: ${bad}\n` + dbgLines.join("\n");
+      `sidehøyde ${H}  seksjoner med feil høyde: ${bad}  bunnmarg ${document.documentElement.style.getPropertyValue("--pb") || "-"}  knapp ${Math.round(listBtn.getBoundingClientRect().top)}\n` + dbgLines.join("\n");
   }                   // where the copy of the opening page starts
   let lastResult = "Ingen rask bevegelse ennå";
   let g = null;                         // the scroll gesture in progress
@@ -247,7 +247,33 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const vhProbe = h("div", { "aria-hidden": "true", style: "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none" });
   document.body.append(vhProbe);
   const screenH = () => vhProbe.offsetHeight || window.innerHeight;
+  // on a phone the text and pictures in a room end a clear margin above the buttons at the bottom. Measured from
+  // where the buttons really are, with the browser's toolbar shown (the lowest they get), not worked out in CSS:
+  // Safari's bars made that guess wrong. The limit only ever moves up, so nothing shifts while the toolbar comes
+  // and goes.
+  const CLEAR = 90;
+  let btnLow = Infinity, btnW = 0;
+  function fitBottom() {
+    const R = document.documentElement.style;
+    if (!phone()) { R.removeProperty("--pb"); R.removeProperty("--avail"); btnLow = Infinity; return; }
+    const st = document.querySelector(".stage"), tr = st && st.querySelector(".track");
+    const b = listBtn.getBoundingClientRect();
+    if (!tr || !b.height) return;
+    if (btnW !== document.documentElement.clientWidth) { btnW = document.documentElement.clientWidth; btnLow = Infinity; }
+    const fromBottom = window.innerHeight - b.top;               // the buttons are fixed to the bottom of the window
+    btnLow = Math.min(btnLow, b.top, screenH() - fromBottom);   // ... and are highest when the toolbar is out
+    const limit = btnLow - CLEAR, pt = parseFloat(getComputedStyle(tr).paddingTop) || 0;
+    R.setProperty("--pb", `${Math.max(0, Math.round(st.offsetHeight - limit))}px`);
+    R.setProperty("--avail", `${Math.max(120, Math.round(limit - pt - 16))}px`);
+    // a text too tall for the room on a small phone gets wider, so it takes fewer lines
+    const room = limit - pt;
+    for (const t of document.querySelectorAll(".stage .track > .txt")) {
+      t.style.width = "";
+      for (const w of [76, 84]) { if (t.offsetHeight <= room) break; t.style.width = `${w}vw`; }
+    }
+  }
   function measure() {
+    fitBottom();
     vw = document.documentElement.clientWidth;
     vh = screenH();
     G = Math.max(16, vw * 0.05);
@@ -498,6 +524,13 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   listBtn.addEventListener("click", () => {
     if (phone()) {
       const open = !document.body.classList.contains("nav-open");
+      // the list grows out of the button and shrinks back into it
+      const r = listBtn.getBoundingClientRect();
+      index.style.setProperty("--ox", `${Math.round(r.left + r.width / 2)}px`);
+      index.style.setProperty("--oy", `${Math.round(r.top + r.height / 2)}px`);
+      const ox = r.left + r.width / 2, oy = r.top + r.height / 2, ir = index.getBoundingClientRect();
+      index.style.setProperty("--or", `${Math.ceil(Math.hypot(Math.max(ox - ir.left, ir.right - ox), Math.max(oy - ir.top, ir.bottom - oy)))}px`);
+      index.querySelectorAll("li").forEach((li, n) => li.style.setProperty("--i", n));
       document.body.classList.toggle("nav-open", open); listBtn.setAttribute("aria-expanded", open);
     } else showList();
   });
