@@ -73,7 +73,14 @@ function render(data) {
   const index = sectionList(sections, "index", site.home && { ...site.home, name: site.name });             // fixed on the left on a laptop
   const hero = h("header", { class: "hero", id: "top" },
     sectionList(sections, "index-flow", site.home && { ...site.home, name: site.name }),                    // the same list in the page flow on a phone
-    h("div", { class: "hero-col" },
+    site.gallery
+      // a page without an opening text: it opens on a scatter of pictures, each leading to its place in an article
+      ? h("div", { class: "hero-col hero-gallery" }, site.gallery.map(it => {
+          const f = picture({ ...it, caption: null, glow: false, eager: true }, `y-${it.y || "middle"}`);
+          f.dataset.gotoSec = it.goto.sec; f.dataset.gotoImg = it.goto.img;
+          return f;
+        }))
+      : h("div", { class: "hero-col" },
     picture({ ...site.portrait, size: "l", glow: true }),
     h("div", { class: "hero-text" },
       // the name, one word to a line, sized so the widest of them spans the column (see fitName)
@@ -1001,6 +1008,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   }, true);
   // from the gallery to the picture in its article: the room stands with that picture in the middle of the
   // screen, and the picture lights up once you are there
+  hero.addEventListener("click", ev => { const f = ev.target.closest("figure[data-goto-sec]"); if (f) goToPic(f.dataset.gotoSec, +f.dataset.gotoImg); });
   function goToPic(id, n) {
     const i = secs.findIndex(s => s.el.id === id); if (i < 0) return;
     const s = secs[i], fig = s.track.querySelector(`:scope > figure[data-img="${n}"]`);

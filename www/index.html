@@ -436,6 +436,16 @@ figure[style*="--tilt"]:hover .pic{transform:scale(1.03)}
 /* e-mail, phone and company number: one line across the column, the ends in line with the buttons below */
 .hero-contact .links.row{justify-content:space-between!important;flex-wrap:nowrap!important;gap:10px!important}
 @media (max-width:760px){.hero-contact .links.row{font-size:min(16px,4.1vw)}}
+/* a page that opens on pictures instead of text: all of them on the first screen, scattered a little */
+.hero .hero-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:3vw;
+  align-self:stretch;height:calc(100svh - 2 * var(--vm) - env(safe-area-inset-top,0px));padding:24px 0}
+.hero .hero-gallery .bleed{grid-row:auto;grid-column:auto;width:100%;height:100%;min-height:0;max-width:none;display:flex;align-items:center;justify-content:center;translate:var(--jx,0) var(--jy,0);cursor:pointer}
+.hero .hero-gallery .bleed .pic{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.hero .hero-gallery .bleed:hover .pic{transform:scale(1.03)}
+@media (max-width:760px){
+  .hero .hero-gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6vw 7vw;padding:12px 0 calc(var(--lift,48px) + 60px)}
+  .hero .hero-gallery .bleed{flex:none}
+}
 </style>
 
 <div id="app" data-content="content.json">

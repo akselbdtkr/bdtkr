@@ -2,156 +2,122 @@
  "site": {
   "name": "Aksel Gøytil Bødtker",
   "role": "Eventyrer, oppfinner og journalist",
-  "intro": [
-   "Jeg bruker nysgjerrighet og oppfinnsomhet til å inspirere andre – som journalist, redaktør og designer."
-  ],
-  "links": [
-   {
-    "label": "Til forsiden",
-    "href": "index.html"
-   },
-   {
-    "label": "Last ned CV",
-    "href": "CV_Aksel.pdf"
-   }
-  ],
-  "portrait": {
-   "src": "media/side-meg-dress.webp",
-   "width": 1440,
-   "height": 1800,
-   "alt": "Bilde av Aksel",
-   "tint": "#b7502d"
-  },
   "contact": {
    "email": "aksel@bdtkr.no",
    "phone": "+4745491420",
    "org": "926835998",
    "orgHref": "https://virksomhet.brreg.no/nb/oppslag/underenheter/926915118"
   },
-  "lead": "Artikler",
   "home": {
    "href": "index.html",
    "label": "Til forsiden"
   },
-  "titleLines": [
-   "Eventyrer,",
-   "journalist og",
-   "oppfinner"
+  "gallery": [
+   {
+    "type": "image",
+    "src": "media/art-dyk-lars.webp",
+    "width": 1800,
+    "height": 1013,
+    "alt": "Lars William Wroldsen ved metningsklokka",
+    "size": "m",
+    "y": "top",
+    "tint": "#b7302d",
+    "tilt": -2.5,
+    "goto": {
+     "sec": "dykking",
+     "img": 1
+    },
+    "jx": "-6%",
+    "jy": "4%"
+   },
+   {
+    "type": "image",
+    "src": "media/art-dyk-ovenfra.webp",
+    "width": 1688,
+    "height": 1688,
+    "alt": "Dykkerklokka forsvinner ned i vannet",
+    "size": "s",
+    "y": "bottom",
+    "tint": "#3f8f4a",
+    "tilt": 1.8,
+    "goto": {
+     "sec": "dykking",
+     "img": 4
+    },
+    "jx": "5%",
+    "jy": "-7%"
+   },
+   {
+    "type": "image",
+    "src": "media/art-dyk-skjerm.webp",
+    "width": 1800,
+    "height": 1440,
+    "alt": "Overflaten følger dykket på en skjerm",
+    "size": "l",
+    "y": "middle",
+    "tint": "#3f6f7a",
+    "tilt": -1,
+    "goto": {
+     "sec": "dykking",
+     "img": 0
+    },
+    "jx": "-3%",
+    "jy": "-2%"
+   },
+   {
+    "type": "image",
+    "src": "media/art-dyk-sjekk.webp",
+    "width": 1800,
+    "height": 1800,
+    "alt": "Jeg viser Emre at jeg vet hvilken ventil som gjør hva",
+    "size": "s",
+    "y": "top",
+    "tint": "#c8662d",
+    "tilt": 3,
+    "goto": {
+     "sec": "dykking",
+     "img": 3
+    },
+    "jx": "7%",
+    "jy": "6%"
+   },
+   {
+    "type": "image",
+    "src": "media/art-dyk-under.webp",
+    "width": 1350,
+    "height": 1800,
+    "alt": "Under vann holder jeg meg fast med føttene",
+    "size": "m",
+    "y": "bottom",
+    "tint": "#3f8f6a",
+    "tilt": -3.2,
+    "goto": {
+     "sec": "dykking",
+     "img": 5
+    },
+    "jx": "-5%",
+    "jy": "-5%"
+   },
+   {
+    "type": "image",
+    "src": "media/art-dyk-kontrollbord.webp",
+    "width": 1800,
+    "height": 1800,
+    "alt": "Emre Buyukaydin og tre studenter kontrollerer dykket fra overflaten",
+    "size": "m",
+    "y": "middle",
+    "tint": "#6b7b8a",
+    "tilt": 2.2,
+    "goto": {
+     "sec": "dykking",
+     "img": 2
+    },
+    "jx": "4%",
+    "jy": "3%"
+   }
   ]
  },
  "sections": [
-  {
-   "id": "bilder",
-   "kind": "Galleri",
-   "title": "Fra artiklene",
-   "role": "Et utvalg bilder",
-   "color": "#8f8471",
-   "items": [
-    {
-     "type": "image",
-     "src": "media/art-dyk-lars.webp",
-     "width": 1800,
-     "height": 1013,
-     "alt": "Lars William Wroldsen ved metningsklokka",
-     "size": "m",
-     "y": "top",
-     "tint": "#b7302d",
-     "tilt": -2.5,
-     "goto": {
-      "sec": "dykking",
-      "img": 1
-     },
-     "jx": "-6%",
-     "jy": "4%"
-    },
-    {
-     "type": "image",
-     "src": "media/art-dyk-ovenfra.webp",
-     "width": 1688,
-     "height": 1688,
-     "alt": "Dykkerklokka forsvinner ned i vannet",
-     "size": "s",
-     "y": "bottom",
-     "tint": "#3f8f4a",
-     "tilt": 1.8,
-     "goto": {
-      "sec": "dykking",
-      "img": 4
-     },
-     "jx": "5%",
-     "jy": "-7%"
-    },
-    {
-     "type": "image",
-     "src": "media/art-dyk-skjerm.webp",
-     "width": 1800,
-     "height": 1440,
-     "alt": "Overflaten følger dykket på en skjerm",
-     "size": "l",
-     "y": "middle",
-     "tint": "#3f6f7a",
-     "tilt": -1,
-     "goto": {
-      "sec": "dykking",
-      "img": 0
-     },
-     "jx": "-3%",
-     "jy": "-2%"
-    },
-    {
-     "type": "image",
-     "src": "media/art-dyk-sjekk.webp",
-     "width": 1800,
-     "height": 1800,
-     "alt": "Jeg viser Emre at jeg vet hvilken ventil som gjør hva",
-     "size": "s",
-     "y": "top",
-     "tint": "#c8662d",
-     "tilt": 3,
-     "goto": {
-      "sec": "dykking",
-      "img": 3
-     },
-     "jx": "7%",
-     "jy": "6%"
-    },
-    {
-     "type": "image",
-     "src": "media/art-dyk-under.webp",
-     "width": 1350,
-     "height": 1800,
-     "alt": "Under vann holder jeg meg fast med føttene",
-     "size": "m",
-     "y": "bottom",
-     "tint": "#3f8f6a",
-     "tilt": -3.2,
-     "goto": {
-      "sec": "dykking",
-      "img": 5
-     },
-     "jx": "-5%",
-     "jy": "-5%"
-    },
-    {
-     "type": "image",
-     "src": "media/art-dyk-kontrollbord.webp",
-     "width": 1800,
-     "height": 1800,
-     "alt": "Emre Buyukaydin og tre studenter kontrollerer dykket fra overflaten",
-     "size": "m",
-     "y": "middle",
-     "tint": "#6b7b8a",
-     "tilt": 2.2,
-     "goto": {
-      "sec": "dykking",
-      "img": 2
-     },
-     "jx": "4%",
-     "jy": "3%"
-    }
-   ],
-   "still": true
-  },
   {
    "id": "dykking",
    "kind": "Artikkel",
