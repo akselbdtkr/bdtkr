@@ -53,7 +53,7 @@ h1{font-size:clamp(36px,4vw,60px);line-height:1;letter-spacing:-.03em;margin:0;f
 .bleed.flat .pic{box-shadow:none}
 .bleed.cutout .pic{filter:drop-shadow(0 2px 3px var(--sh)) drop-shadow(0 8px 12px var(--sh)) drop-shadow(0 20px 28px var(--sh)) drop-shadow(0 40px 48px var(--sh))}
 /* the copy of the opening page after the contact part: a little taller than the screen, so you can scroll past its top */
-.hero.loop{min-height:calc(100svh + 60px)}
+.hero.loop{min-height:calc(100lvh + 120px)}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0}
 .links a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .lead{font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.01em;margin:6px 0 -6px;font-weight:600}
@@ -329,6 +329,14 @@ main .txt,main .head,main .meta-col,main figcaption{transition:opacity .35s}
   .v-glow{filter:blur(22px)}
 }
 
+/* phone: the buttons at the bottom stand clear of the strip where a tap makes Safari open its toolbar */
+@media (max-width:760px){
+  :root{--lift:calc(env(safe-area-inset-bottom,0px) + 48px)}
+  .list-btn,.foot{bottom:var(--lift)}
+  .v-nav{bottom:var(--lift)}
+  .v-list{bottom:calc(var(--lift) + 68px)}
+  .v-cap{bottom:calc(var(--lift) + 140px)}
+}
 /* phone: the list button's outline comes alive while scrolling: a thicker stretch, narrowing to the line at both ends, runs round it */
 .list-btn .ring{display:none}
 @media (max-width:760px){

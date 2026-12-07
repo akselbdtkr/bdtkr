@@ -175,7 +175,17 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   let vw = 0, vh = 0, G = 24, raf = 0, active = -2, frozen = false, last = 0, lastY = scrollY, hotDown = 0, hotUp = 0, spin = 0, load = 0;
   let anim = null, idle = 0;           // the running jump animation; the list's fade timer
   let markFor = -1, markTail = null;
-  let loopTop = 1e9;                   // where the copy of the opening page starts
+  let loopTop = 1e9;
+  // ---------- ?debug in the address: a small window that shows what moves the page (for testing on a phone) ----------
+  const DEBUG = /[?&]debug\b/.test(location.search);
+  const dbgLines = [];
+  const dbgBox = DEBUG ? h("pre", { style: "position:fixed;z-index:99;left:4px;top:calc(env(safe-area-inset-top,0px) + 4px);margin:0;padding:6px 8px;max-width:calc(100vw - 8px);font:10px/1.35 ui-monospace,monospace;background:rgba(255,255,255,.92);color:#000;border:1px solid #000;pointer-events:none;white-space:pre-wrap" }) : null;
+  if (dbgBox) document.body.append(dbgBox);
+  function dbg(msg) {
+    if (!DEBUG) return;
+    if (msg) { dbgLines.push(`${(performance.now() / 1000).toFixed(1)} ${msg}`); if (dbgLines.length > 12) dbgLines.shift(); }
+    dbgBox.textContent = `y ${Math.round(scrollY)}  vinduet ${innerHeight}  vh ${vh}  sløyfe ${Math.round(loopTop)}  rom ${active}\n` + dbgLines.join("\n");
+  }                   // where the copy of the opening page starts
   let lastResult = "Ingen rask bevegelse ennå";
   let g = null;                         // the scroll gesture in progress
   let tail = null;                      // after a jump: swallow the rest of the same stream
@@ -316,6 +326,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     else index.classList.remove("in-room");
     // at the start of a room the list shows; scrolling further in, it fades out of the way (a quick move of the
     // mouse over there brings it back); on the opening page and at the contact it stays
+    if (DEBUG) dbg();
     if (scrolled && !phone()) {
       scrolled = false;
       if (listHere(y, now)) showList();
@@ -375,9 +386,26 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   let scrolled = false;
   let syncing = false;
+  // reaching the copy of the opening page: continue from the real one at the top. With a finger this waits until
+  // the page has come to rest: Safari carries on its own glide from where it was if the page moves under it,
+  // and would throw you back and forth between the top and the bottom.
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  let touching = 0, settleT = 0;
+  const wrap = () => {
+    if (scrollY < loopTop - 1) return;
+    if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); }
+    tail = null; stopCoast(); dbg(`wrap ${Math.round(scrollY)}→${Math.round(scrollY - loopTop)}`);
+    syncing = true; scrollTo(0, scrollY - loopTop);
+  };
+  const settle = () => { clearTimeout(settleT); settleT = setTimeout(() => { if (!touching) wrap(); }, 180); };
+  addEventListener("touchstart", ev => { touching = ev.touches.length; }, { passive: true, capture: true });
+  addEventListener("touchend", ev => { touching = ev.touches.length; if (!touching) settle(); }, { passive: true, capture: true });
+  addEventListener("touchcancel", ev => { touching = ev.touches.length; if (!touching) settle(); }, { passive: true, capture: true });
+  let dbgY = scrollY;
   addEventListener("scroll", () => {
-    // reaching the copy of the opening page: continue from the real one at the top
-    if (scrollY >= loopTop - 1) { if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); } tail = null; scrollTo(0, scrollY - loopTop); }
+    if (DEBUG && Math.abs(scrollY - dbgY) > 250) dbg(`hopp ${Math.round(dbgY)}→${Math.round(scrollY)}`);
+    dbgY = scrollY;
+    if (scrollY >= loopTop - 1) { if (coarse) settle(); else wrap(); }
     if (syncing) { syncing = false; lastY = scrollY; kick(); return; }
     scrolled = true; kick();
   }, { passive: true });
@@ -385,12 +413,13 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   addEventListener("resize", () => {
     clearTimeout(rt);
     rt = setTimeout(() => {
-      // only a real change of size counts (turning the phone, a new window size), not a toolbar coming or going
-      if (document.documentElement.clientWidth === vw && screenH() === vh) return;
-      // keep your place: the same spot in the same room after the sizes change
+      // measured afresh on every change of size; the heights only change when the width or the small screen
+      // height changes (turning the phone, a new window), not when Safari's toolbar comes or goes
       const i = active, s = secs[i], u = s && s.L ? clamp((scrollY - s.top) / s.L, 0, 1) : null, y0 = scrollY;
+      const w0 = vw, h0 = vh;
       measure();
-      if (s) { syncing = true; scrollTo(0, s.top + (u != null ? u * s.L : Math.max(0, y0 - s.top))); }
+      dbg(`resize ${innerWidth}x${innerHeight} vh ${h0}→${vh}`);
+      if (s && (vw !== w0 || vh !== h0) && !touching) { syncing = true; scrollTo(0, s.top + (u != null ? u * s.L : Math.max(0, y0 - s.top))); dbg("keep place"); }
     }, 100);
   });
   const trackObserver = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 50); });
@@ -462,6 +491,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const finish = () => { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); kick(); done?.(); };
     if (reduceMotion || ms <= 0) { scrollTo(0, target); finish(); return; }
     const y0 = scrollY, d = target - y0, t0 = performance.now(), me = { target };
+    dbg(`hopp-animasjon ${Math.round(y0)}→${Math.round(target)}`);
     anim = me;
     const step = t => {
       if (anim !== me) return;
@@ -638,7 +668,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // the space the picture may fill: the whole screen within the margins, beside the list on a wide screen
   function vArea() {
     if (phone()) {
-      const top = 64, bottom = 96 + 76 + (vCap.textContent ? 28 : 0);   // × above; the caption, the strip of pictures and the arrows below
+      const top = 64, bottom = 96 + 76 + 24 + (vCap.textContent ? 28 : 0);   // × above; the caption, the strip of pictures and the arrows below
       return { x: 16, y: top, w: vw - 32, h: vh - top - bottom };
     }
     // centred on the screen: the same margin on both sides, wide enough to clear the pictures in the list
@@ -824,7 +854,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   let coastRaf = 0;
   const stopCoast = () => { cancelAnimationFrame(coastRaf); coastRaf = 0; };
   function coast(v) {
-    stopCoast();
+    stopCoast(); dbg(`glir ${v.toFixed(2)} px/ms`);
     let t0 = performance.now();
     const step = t => {
       const dt = Math.min(40, t - t0); t0 = t;
