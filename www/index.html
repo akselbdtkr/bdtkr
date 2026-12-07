@@ -211,6 +211,9 @@ body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;t
   /* in the rooms a finger's whole gesture is ours (the browser cannot take it over and cancel it),
      except along the right edge, which stays the phone's own scroll bar */
   .stage{touch-action:pan-y}
+  /* the room covers the whole screen also when Safari hides its toolbars (100lvh): otherwise the page showed
+     below it and the glow behind the pictures stopped in a hard edge */
+  .stage{height:100lvh}
   .edge{position:fixed;z-index:9;top:0;right:0;bottom:0;width:32px;touch-action:pan-y}
   /* keep the buttons clear of the right edge, where the phone's own scroll bar is */
   .foot{right:calc(var(--gr) + 18px)}
@@ -332,6 +335,14 @@ main .txt,main .head,main .meta-col,main figcaption{transition:opacity .35s}
   .v-glow{filter:blur(22px)}
 }
 
+/* laptop: the navigation (list, arrows, the room count) sits about 4 mm (15px) closer to the edges than the content */
+@media (min-width:761px){
+  :root{--nav-in:15px}
+  .index{left:max(8px,calc(var(--gl) - var(--nav-in)))}
+  .nav-btn.up{top:calc(env(safe-area-inset-top,0px) + max(8px,calc(var(--g) - var(--nav-in))));left:max(8px,calc(var(--gl) - var(--nav-in)))}
+  .foot{left:max(8px,calc(var(--gl) - var(--nav-in)));right:max(8px,calc(var(--gr) - var(--nav-in)));bottom:calc(env(safe-area-inset-bottom,0px) + max(8px,calc(var(--g) - var(--nav-in))))}
+  .list-btn{left:max(8px,calc(var(--gl) - var(--nav-in)));bottom:calc(env(safe-area-inset-bottom,0px) + max(8px,calc(var(--g) - var(--nav-in))))}
+}
 /* phone: the page has an end; no copy of the opening page to go round to */
 @media (max-width:760px){.hero.loop{display:none}}
 /* phone: the buttons at the bottom stand clear of the strip where a tap makes Safari open its toolbar */
