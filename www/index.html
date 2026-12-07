@@ -370,10 +370,10 @@ html.mdrag,html.mdrag *{user-select:none;-webkit-user-select:none}
 }
 /* phone: the list grows out of the "1 av 7" button and folds back into it; its lines follow one after another */
 @media (max-width:760px){
-  .index{transform:none;visibility:hidden;clip-path:circle(0px at var(--ox,48px) var(--oy,100%));transition:clip-path .45s cubic-bezier(.4,0,.6,1),visibility 0s .45s,opacity .35s,color .3s}
-  body.nav-open .index{visibility:visible;clip-path:circle(var(--or,160vmax) at var(--ox,48px) var(--oy,100%));transition:clip-path .6s cubic-bezier(.2,.7,.2,1),visibility 0s,opacity .35s,color .3s}
-  .index li{opacity:0;transform:translateY(14px);transition:opacity .2s,transform .2s}
-  body.nav-open .index li{opacity:1;transform:none;transition:opacity .4s calc(.12s + var(--i,0) * .05s),transform .55s cubic-bezier(.2,.7,.2,1) calc(.12s + var(--i,0) * .05s)}
+  .index{transform:none;visibility:hidden;clip-path:circle(0px at var(--ox,48px) var(--oy,100%));transition:clip-path .7s cubic-bezier(.4,0,.6,1),visibility 0s .7s,opacity .35s,color .3s}
+  body.nav-open .index{visibility:visible;clip-path:circle(var(--or,160vmax) at var(--ox,48px) var(--oy,100%));transition:clip-path 1.1s cubic-bezier(.25,.6,.25,1),visibility 0s,opacity .35s,color .3s}
+  .index li{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
+  body.nav-open .index li{opacity:1;transform:none;transition:opacity .6s calc(.3s + var(--i,0) * .09s),transform .8s cubic-bezier(.2,.7,.2,1) calc(.3s + var(--i,0) * .09s)}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.index,body.nav-open .index,.index li,body.nav-open .index li{transition:none}}
 /* phone: holding a title shows where it would take you */

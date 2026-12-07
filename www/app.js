@@ -578,6 +578,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     flow.style.transform = k ? `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(1 - .9 * k).toFixed(3)})` : "";
     flow.style.setProperty("--paper", Math.min(1, k * 8).toFixed(3));   // the white ground fades in as soon as the list starts to move
     flow.style.opacity = (k < .85 ? 1 : (1 - k) / .15).toFixed(3);   // fully visible until it is down by the button
+    // once it has gone into the button it is taken out altogether: Safari kept drawing its white ground, far down
+    // the page, as white boxes over the pictures in the rooms
+    flow.style.visibility = k >= 0.999 ? "hidden" : "";
     listBtn.classList.toggle("on", k > .6 || active >= 0);
     listBtn.classList.toggle("framed", k > .98);                 // the outline only once the list has shrunk all the way
   }
