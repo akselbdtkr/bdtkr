@@ -200,7 +200,12 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       dbgLines.push(`${(performance.now() / 1000).toFixed(1)} ${msg}`); if (dbgLines.length > 14) dbgLines.shift();
       try { sessionStorage.setItem("dbgLines", JSON.stringify(dbgLines)); } catch (e) {}
     }
-    dbgBox.textContent = `innlasting ${dbgLoads} (${dbgNav})  y ${Math.round(scrollY)}  vinduet ${innerHeight}  vh ${vh}  sløyfe ${Math.round(loopTop)}  rom ${active}\n` + dbgLines.join("\n");
+    const H = document.documentElement.scrollHeight;
+    const bad = secs.filter(s => s.L && Math.abs(s.el.offsetHeight - Math.round(vh + s.L)) > 2).length;
+    const st = document.scrollingElement?.scrollTop, vv = window.visualViewport?.pageTop;
+    dbgBox.textContent = `innlasting ${dbgLoads} (${dbgNav})  rom ${active}  vinduet ${innerHeight}  vh ${vh}\n` +
+      `y ${Math.round(scrollY)}  scrollTop ${Math.round(st)}  vv ${Math.round(vv)}  maks ${Math.round(H - innerHeight)}\n` +
+      `sidehøyde ${H}  seksjoner med feil høyde: ${bad}\n` + dbgLines.join("\n");
   }                   // where the copy of the opening page starts
   let lastResult = "Ingen rask bevegelse ennå";
   let g = null;                         // the scroll gesture in progress
@@ -208,6 +213,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
 
   const logUpdate = () => {};
   const nf = (n, d = 0) => n.toLocaleString("nb-NO", { minimumFractionDigits: d, maximumFractionDigits: d });
+
 
 
   // ---------- list sizes, as in bk2lå: widths spread by the images' shape, large on the opening page ----------
@@ -263,6 +269,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       s.track.style.setProperty("--endStart", `${s.endStart}px`);
     }
     document.documentElement.style.setProperty("--list-w", `${index.offsetWidth || 180}px`);   // content starts clear of the list
+    dbg(`måler: vh ${vh}, sidehøyde ${document.documentElement.scrollHeight}`);
     listK = -1;
     frame(performance.now());
   }
@@ -399,6 +406,20 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     }
     ringPath.setAttribute("d", `M${out.join("L")}L${inn.reverse().join("L")}Z`);
   }
+  // every scroll the page makes goes through here: never to a position that is not a number (the browser would
+  // take it as 0, the top) and never outside the page
+  const maxY = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+  function setY(y, why) {
+    if (!Number.isFinite(y)) { dbg(`ugyldig mål (${y}) fra ${why}`); return; }
+    const c = clamp(y, 0, maxY());
+    if (DEBUG && why !== "hopp-animasjon" && Math.abs(c - scrollY) > 400) dbg(`${why}: ${Math.round(scrollY)}→${Math.round(c)}`);
+    scrollTo(0, c);
+  }
+  function addY(d, why) {
+    if (!Number.isFinite(d)) { dbg(`ugyldig steg (${d}) fra ${why}`); return; }
+    if (DEBUG && Math.abs(d) > 400) dbg(`${why}: +${Math.round(d)}`);
+    scrollBy(0, d);
+  }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   let scrolled = false;
   let syncing = false;
@@ -411,7 +432,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (scrollY < loopTop - 1) return;
     if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); }
     tail = null; stopCoast(); dbg(`wrap ${Math.round(scrollY)}→${Math.round(scrollY - loopTop)}`);
-    syncing = true; scrollTo(0, scrollY - loopTop);
+    syncing = true; setY(scrollY - loopTop, "sløyfe");
   };
   const settle = () => { clearTimeout(settleT); settleT = setTimeout(() => { if (!touching) wrap(); }, 180); };
   addEventListener("touchstart", ev => { touching = ev.touches.length; }, { passive: true, capture: true });
@@ -419,7 +440,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   addEventListener("touchcancel", ev => { touching = ev.touches.length; if (!touching) settle(); }, { passive: true, capture: true });
   let dbgY = scrollY;
   addEventListener("scroll", () => {
-    if (DEBUG && Math.abs(scrollY - dbgY) > 250) dbg(`hopp ${Math.round(dbgY)}→${Math.round(scrollY)}`);
+    if (DEBUG && Math.abs(scrollY - dbgY) > 250) dbg(`hopp ${Math.round(dbgY)}→${Math.round(scrollY)}${drag ? " (under dra)" : coastRaf ? " (under gli)" : anim ? " (under hopp)" : ""}`);
+    if (DEBUG && (!Number.isFinite(scrollY) || scrollY < -80 || scrollY > maxY() + 80)) dbg(`utenfor siden: y ${scrollY}, maks ${maxY()}`);
     dbgY = scrollY;
     if (scrollY >= loopTop - 1) { if (coarse) settle(); else wrap(); }
     if (syncing) { syncing = false; lastY = scrollY; kick(); return; }
@@ -435,7 +457,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       const w0 = vw, h0 = vh;
       measure();
       dbg(`resize ${innerWidth}x${innerHeight} vh ${h0}→${vh}`);
-      if (s && (vw !== w0 || vh !== h0) && !touching) { syncing = true; scrollTo(0, s.top + (u != null ? u * s.L : Math.max(0, y0 - s.top))); dbg("keep place"); }
+      if (s && (vw !== w0 || vh !== h0) && !touching) { syncing = true; setY(s.top + (u != null ? u * s.L : Math.max(0, y0 - s.top)), "behold plass"); }
     }, 100);
   });
   const trackObserver = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 50); });
@@ -505,14 +527,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const d0 = dir || Math.sign(target - scrollY);
     if (d0) { setWaiting(d0); (d0 > 0 ? downBtn : upBtn).classList.add("pulse"); }
     const finish = () => { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); kick(); done?.(); };
-    if (reduceMotion || ms <= 0) { scrollTo(0, target); finish(); return; }
+    if (reduceMotion || ms <= 0) { setY(target, "hopp"); finish(); return; }
     const y0 = scrollY, d = target - y0, t0 = performance.now(), me = { target };
     dbg(`hopp-animasjon ${Math.round(y0)}→${Math.round(target)}`);
     anim = me;
     const step = t => {
       if (anim !== me) return;
       const k = Math.min(1, (t - t0) / ms);
-      scrollTo(0, y0 + d * curve(k));
+      setY(y0 + d * curve(k), "hopp-animasjon");
       if (k < 1) requestAnimationFrame(step); else finish();
     };
     requestAnimationFrame(step);
@@ -591,12 +613,12 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       if (target != null && Math.abs(target - scrollY) > 4) { animateTo(target, PROFILE.jumpMs, easeOut, null, me.dir); tail = { dir: me.dir, t, last: me.prev, start: me.prev, min: me.prev, rises: 0 }; }
       return;
     }
-    if (me.mode === "measure") scrollBy(0, me.acc);       // ended before it could be judged: just scroll it
+    if (me.mode === "measure") addY(me.acc, "hjul");       // ended before it could be judged: just scroll it
     report(me.speed, dur, how, false);
   }
   function toNormal(me) {                                  // slow start, or held on too long: scroll as usual
     clearWaiting();
-    scrollBy(0, me.acc); me.acc = 0;
+    addY(me.acc, "hjul"); me.acc = 0;
     me.mode = "normal";
   }
 
@@ -656,7 +678,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // sideways scrolling inside a room moves the frame: it is turned into ordinary scrolling, never a jump
     if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY) && active >= 0) {
       ev.preventDefault();
-      if (!anim) scrollBy(0, ev.deltaX * unit);
+      if (!anim) addY(ev.deltaX * unit, "hjul sidelengs");
       return;
     }
     const dy = ev.deltaY * unit;
@@ -876,7 +898,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     let t0 = performance.now();
     const step = t => {
       const dt = Math.min(40, t - t0); t0 = t;
-      scrollBy(0, v * dt);
+      addY(v * dt, "gli");
       v *= Math.pow(0.995, dt);
       coastRaf = Math.abs(v) > 0.03 ? requestAnimationFrame(step) : 0;
     };
@@ -908,6 +930,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       t0: ev.timeStamp, lt: ev.timeStamp, y0: scrollY, want: scrollY, v: 0, fv: 0, peak: 0, dist: 0, axis: null,
       sec: secs.findIndex(s => s.el.contains(st)) };
     dragMoved = false;
+    if (DEBUG && drag.touch) dbg(`finger ned, y ${Math.round(scrollY)}, rom ${drag.sec}`);
     st.setPointerCapture(ev.pointerId);
   });
   main.addEventListener("pointermove", ev => {
@@ -926,7 +949,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     want = clamp(want, 0, Math.max(0, document.documentElement.scrollHeight - innerHeight));
     const along = want - drag.want;
     drag.want = want; drag.dist = want - drag.y0;
-    scrollTo(0, want);
+    setY(want, "dra");
     const dt = Math.max(1, ev.timeStamp - drag.lt); drag.lt = ev.timeStamp;
     drag.v = clamp(drag.v * 0.6 + (along / dt) * 0.4, -8, 8);
     if (drag.touch) drag.fv = clamp(drag.fv * 0.5 + (-(drag.axis === "x" ? dx : dy) / dt) * 0.5, -8, 8);   // the finger's own speed, forwards positive
@@ -944,9 +967,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const dur = ev.timeStamp - me.t0, dir = Math.sign(me.dist);
     // a finger jumps on how fast it is moving when it lets go (a flick); the mouse on its top speed
     const still = ev.timeStamp - me.lt > 80;                // the finger stopped before lifting: no flick
-    const fast = me.touch
-      ? !still && Math.abs(me.fv) >= TOUCH_JUMP && Math.sign(me.fv) === dir && dur <= TOUCH_HOLD
-      : me.peak >= limitFor(dir) && dur <= PROFILE.holdMs;
+    // a finger never jumps between rooms: it glides on and stops (the arrows and the list jump)
+    const fast = !me.touch && me.peak >= limitFor(dir) && dur <= PROFILE.holdMs;
     const target = fast ? jumpFrom(me.y0, dir) : null;
     if (me.touch) dbg(`slipp: finger ${me.fv.toFixed(2)} px/ms, ${Math.round(dur)} ms${fast ? ", hopper" : ""}`);
     report(me.touch ? Math.abs(me.fv) : me.peak, dur, "slapp draget", target != null);
@@ -958,6 +980,10 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     stopCoast();
     if (anim) { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); kick(); }
   }, { passive: true, capture: true });
+  // While a finger drags in a room the page alone moves it. touch-action: none should keep Safari out, but an
+  // iPhone scrolled on as well (its toolbar came and went mid-drag): the two pulled against each other and the
+  // position jumped about. Cancelling the touch's movement stops Safari for certain; taps still go through.
+  main.addEventListener("touchmove", ev => { if (drag && drag.touch && ev.cancelable) ev.preventDefault(); }, { passive: false });
   main.addEventListener("pointerup", endDrag);
   main.addEventListener("pointercancel", endDrag);
   // a drag is not a click on what is under it
@@ -967,7 +993,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
 
   // open at the section named in the address
   const id = location.hash.slice(1);
-  if (id && document.getElementById(id)) scrollTo(0, posOf(id));
+  if (id && document.getElementById(id)) setY(posOf(id), "adresse");
   showList();
   dbg(`startet, y ${Math.round(scrollY)}`);
 }
