@@ -509,7 +509,10 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
    and the pictures there would change size as soon as you start to scroll */
 /* laptop: the portrait rests against the list, the text close beside it, some air on the right */
 @media (min-width:761px){
-  .hero{grid-template-columns:calc(var(--list-w,18vw) + clamp(40px,4vw,72px)) minmax(0,1fr);padding-right:calc(var(--gr) + clamp(24px,5vw,140px))}
+  .hero{grid-template-columns:calc(var(--list-w,18vw) + clamp(40px,4vw,72px)) minmax(0,1fr)}
+  /* the text keeps the width it had when the portrait stood in the middle: two thirds of the page, less the picture */
+  .hero:not(:has(.hero-gallery)) .hero-col{justify-self:start;
+    grid-template-columns:auto max(260px,calc((100vw - var(--gl) - var(--gr)) * 2 / 3 - clamp(260px,min(calc(100svh - 2 * var(--vm) - 120px),34vw),520px) * .8 - var(--u) * 6))}
 }
 </style>
 

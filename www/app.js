@@ -138,8 +138,23 @@ function render(data) {
     h1.style.fontSize = "";
     if (w) h1.style.setProperty("--nk", (100 / w).toFixed(5));
   };
-  requestAnimationFrame(fitName);
-  document.fonts?.ready.then(fitName);
+  // on a laptop the text beside the portrait is never taller than the picture: the name gets smaller if need be
+  const fitHero = () => {
+    const h1 = hero.querySelector("h1.name"), pic = hero.querySelector(".hero-col > .bleed .pic"), end = hero.querySelector(".hero-contact");
+    if (!h1 || !pic || !end) return;
+    h1.style.fontSize = "";
+    if (innerWidth <= 760) return;
+    for (let n = 0; n < 8; n++) {
+      const over = end.getBoundingClientRect().bottom - pic.getBoundingClientRect().bottom;
+      if (over <= 1) break;
+      const fs = parseFloat(getComputedStyle(h1).fontSize);
+      h1.style.fontSize = `${Math.max(24, fs - over / 2.6).toFixed(1)}px`;
+    }
+  };
+  const fitAll = () => { fitName(); fitHero(); };
+  requestAnimationFrame(fitAll);
+  document.fonts?.ready.then(fitAll);
+  addEventListener("resize", () => requestAnimationFrame(fitHero));
 
   const rooms = sections.map((s, i) => {
     const ink = s.ink || inkFor(s.color);
