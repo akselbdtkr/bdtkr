@@ -5,7 +5,9 @@
 //               contact: {email, phone, org?}, note? }
 //   sections: [{ id, kind, title, year, role, summary, links?, color, ink?,
 //                items: [ {type:"text", heading?, body?, links?, y}, {type:"image", src, width, height, alt,
-//                         size:"s"|"m"|"l", y, caption?, glow?, flat?} ] }]
+//                         size:"s"|"m"|"l", y, caption?, glow?, flat?},
+//                         {type:"video", src, poster, width, height, alt, size, y, caption?, tint?} ] }]
+//   a video stands still on its first frame with a round play button; it plays with sound, without controls or progress.
 //   flat = an image with a transparent background (logo, icon, drawing): no frame shadow, no colour glow.
 //   y = "top" | "middle" | "bottom": where the item sits in the room's height.
 //
@@ -89,6 +91,17 @@ function picture(item, cls = "") {
     deep && h("img", { class: "glow", src: item.src, alt: "", "aria-hidden": "true", loading: item.eager ? "eager" : "lazy", decoding: "async" }),
     h("img", { class: "pic", src: item.src, width: item.width, height: item.height, alt: item.alt || "", loading: item.eager ? "eager" : "lazy", decoding: "async" }),
     item.caption && h("figcaption", { class: item.caption.length > 70 ? "long" : null }, item.caption));
+}
+
+// a video: the still frame (poster) in the same frame as a picture, and a round play button like the other buttons
+function clip(item, cls = "") {
+  const btn = h("button", { class: "play", type: "button", "aria-label": `Spill av${item.alt ? `: ${item.alt}` : " video"}` });
+  btn.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.7-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg>`;
+  return h("figure", { class: `bleed vid ${item.width <= item.height ? "tall" : "wide"} ${item.glow === false || item.size === "s" ? "" : "deep"} ${cls}`.trim(), "--tint": item.tint, "--ar": (item.width / item.height).toFixed(4) },
+    item.glow !== false && item.size !== "s" && h("img", { class: "glow", src: item.poster, alt: "", "aria-hidden": "true", loading: "lazy", decoding: "async" }),
+    h("video", { class: "pic", src: item.src, poster: item.poster, width: item.width, height: item.height, preload: "none", playsinline: true, "webkit-playsinline": true, "aria-label": item.alt || null }),
+    btn,
+    item.caption && h("figcaption", {}, item.caption));
 }
 
 // ---------- the list of sections (the same on the opening page and in the rooms) ----------
@@ -208,6 +221,7 @@ function render(data) {
     const tag = (fig, it) => { fig.dataset.sec = i; fig.dataset.img = pics.indexOf(it); return fig; };   // which picture the viewer opens
     const items = s.items.map(it => it.type === "image"
       ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}`), it)
+      : it.type === "video" ? clip(it, `size-${it.size || "m"} y-${it.y || "middle"}`)
       : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links)));
     return h("section", { class: s.still ? "sec still" : "sec", id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
       h("div", { class: "stage" },
@@ -1160,6 +1174,35 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   vBox.addEventListener("pointercancel", ptEnd);
   // the finder opens in the viewer, as the last of the room's pictures
   for (const f of document.querySelectorAll(".finder")) f.addEventListener("click", () => { if (!viewer.open) vOpen(+f.dataset.sec, +f.dataset.img, f); });
+  // videos: a tap (not a drag) plays or pauses; one plays at a time, and it stops when it leaves the screen
+  const vids = [...main.querySelectorAll("figure.vid")];
+  const vStop = f => { const v = f.querySelector("video"); if (!v.paused) v.pause(); };
+  const vToggle = f => {
+    const v = f.querySelector("video");
+    if (v.paused) { vids.forEach(g => g !== f && vStop(g)); if (v.ended) v.currentTime = 0; v.play().catch(() => {}); }
+    else v.pause();
+  };
+  for (const f of vids) {
+    const v = f.querySelector("video");
+    v.addEventListener("play", () => f.classList.add("playing"));
+    v.addEventListener("pause", () => f.classList.remove("playing"));
+    v.addEventListener("ended", () => { f.classList.remove("playing"); v.currentTime = 0; v.load(); });   // back to the still frame
+    f.querySelector(".play").addEventListener("click", ev => { ev.stopPropagation(); vToggle(f); });
+  }
+  if (vids.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) vStop(e.target); }), { threshold: 0 });
+    vids.forEach(f => io.observe(f));
+  }
+  let downVid = null;
+  main.addEventListener("pointerdown", ev => {
+    const f = ev.target.closest("figure.vid");
+    downVid = f && !ev.target.closest("a, button") ? { f, x: ev.clientX, y: ev.clientY, t: ev.timeStamp } : null;
+  }, true);
+  main.addEventListener("pointerup", ev => {
+    const d = downVid; downVid = null;
+    if (!d || viewer.open || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8 || ev.timeStamp - d.t > 600) return;
+    vToggle(d.f);
+  }, true);
   // a click (not a drag) on a picture in a room opens it
   let downFig = null;
   main.addEventListener("pointerdown", ev => {

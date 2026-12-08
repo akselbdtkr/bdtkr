@@ -91,6 +91,28 @@
           "body": "De ensidiges tidsskrift kommer som abonnement: smale og gode utgivelser, trykt på kvitteringspapir og sendt hjem til leseren. Hvert brev er en unik utgave."
         },
         {
+          "type": "video",
+          "src": "media/def-video-1.mp4",
+          "poster": "media/def-video-1.webp",
+          "width": 720,
+          "height": 1280,
+          "alt": "Vi skriver personlige hilsener til de første abonnentene",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#b7672d"
+        },
+        {
+          "type": "video",
+          "src": "media/def-video-2.mp4",
+          "poster": "media/def-video-2.webp",
+          "width": 720,
+          "height": 1280,
+          "alt": "Kvitteringene trykkes og pakkes i konvolutter",
+          "size": "m",
+          "y": "top",
+          "tint": "#b7672d"
+        },
+        {
           "type": "image",
           "src": "media/def-utklipp-trikkememes.webp",
           "width": 1440,
@@ -177,6 +199,17 @@
           ]
         },
         {
+          "type": "video",
+          "src": "media/def-video-4.mp4",
+          "poster": "media/def-video-4.webp",
+          "width": 720,
+          "height": 1280,
+          "alt": "Faksen skrives ut på Schous bøker",
+          "size": "m",
+          "y": "middle",
+          "tint": "#b7502d"
+        },
+        {
           "type": "image",
           "src": "media/def-trikk-tskjorte.webp",
           "width": 1440,
@@ -198,6 +231,18 @@
               "href": "https://ensidige.org/butikk/"
             }
           ]
+        },
+        {
+          "type": "video",
+          "src": "media/def-video-3.mp4",
+          "poster": "media/def-video-3.webp",
+          "width": 720,
+          "height": 1280,
+          "alt": "Mannen med hatten, animert",
+          "size": "m",
+          "y": "middle",
+          "tint": "#6b6b6b",
+          "glow": false
         }
       ],
       "mark": {
