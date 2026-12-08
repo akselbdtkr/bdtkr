@@ -660,8 +660,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const step = now => {
       const t = ms ? Math.min(1, (now - t0) / ms) : 1;
       maskR = r0 + (r1 - r0) * curve(t);
-      index.style.setProperty("--mr", `${maskR.toFixed(1)}px`);
+      // the mask is written out in full each frame (Safari did not redraw it when only a variable in it changed),
+      // and the list fades in at the same time, so it moves even where the mask is not drawn
+      const ox = index.style.getPropertyValue("--ox") || "48px", oy = index.style.getPropertyValue("--oy") || "100%";
+      const m = `radial-gradient(circle at ${ox} ${oy},#000 ${Math.max(0, maskR - 60).toFixed(1)}px,transparent ${maskR.toFixed(1)}px)`;
+      index.style.webkitMaskImage = m; index.style.maskImage = m;
+      index.style.opacity = Math.min(1, maskR / Math.max(1, R * .35)).toFixed(3);
       if (t < 1) { maskAnim = requestAnimationFrame(step); return; }
+      index.style.webkitMaskImage = index.style.maskImage = index.style.opacity = "";
       if (open) index.classList.add("full"); else index.classList.remove("shown");
     };
     maskAnim = requestAnimationFrame(step);
@@ -675,7 +681,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   index.addEventListener("click", ev => { if (ev.target.closest("a")) { document.body.classList.remove("nav-open"); listBtn.setAttribute("aria-expanded", "false"); } });
   function foldList(y) {
     // the list under the portrait shrinks into the button bottom left, in step with the scroll
-    const start = flowTop + flowH - vh * 0.55, k0 = clamp((y - start) / (vh * 0.45), 0, 1), k = k0 * k0 * (3 - 2 * k0);
+    // it starts when the middle of the list passes the middle of the screen, and is in when its foot is near the top
+    const start = flowTop + flowH / 2 - vh / 2, end = flowTop + flowH - vh * 0.1;
+    const k0 = clamp((y - start) / Math.max(1, end - start), 0, 1), k = k0 * k0 * (3 - 2 * k0);
     const b = listBtn.getBoundingClientRect();                   // the button's bottom-left corner, where the list lands
     const top0 = flowTop - y, left0 = flowLeft;
     const dx = (b.left - left0) * k, dy = (b.bottom - (top0 + flowH)) * k;
@@ -684,6 +692,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // the white ground behind the list turns into the button: its box goes from the list's to the button's,
     // its corners round off bit by bit and its soft edges sharpen.
     // It is drawn inside the scaled list, so the box on the screen is turned back into the list's own units.
+    if (!k) for (const c of flow.children) c.style.webkitClipPath = c.style.clipPath = "";
     if (k) {
       const sc = 1 - .9 * k, fw = flow.offsetWidth, ox = left0 + dx, oy = top0 + flowH + dy;
       const L = (a, z) => a + (z - a) * k;
@@ -693,6 +702,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       st.setProperty("--pw", px(W / sc)); st.setProperty("--ph", px(H / sc));
       st.setProperty("--prr", px(Math.min(W, H) / 2 * Math.pow(k, 1.6) / sc));
       st.setProperty("--pfe", px(40 * Math.max(0, 1 - k * 1.6)));
+      // soft edges of a few pixels on the screen, and the lines are cut off just inside the box, never over its edge
+      const blur = 5 / sc, pl = (X - ox) / sc, pt = flowH + (Y - oy) / sc, pw = W / sc, ph = H / sc, rr = Math.min(W, H) / 2 * Math.pow(k, 1.6) / sc;
+      st.setProperty("--pbl", px(blur));
+      for (const c of flow.children) {
+        const cx = c.offsetLeft, cy = c.offsetTop, e = blur;
+        const clip = `inset(${px(pt - cy + e)} ${px(cx + c.offsetWidth - (pl + pw) + e)} ${px(cy + c.offsetHeight - (pt + ph) + e)} ${px(pl - cx + e)} round ${px(Math.max(0, rr - e))})`;
+        c.style.webkitClipPath = c.style.clipPath = clip;
+      }
     }
     flow.style.setProperty("--fo", (k < .7 ? 1 : Math.max(0, (1 - k) / .3)).toFixed(3));   // the lines fade as they reach the button; the ground stays and becomes it
     // once it has gone into the button it is taken out altogether: Safari kept drawing its white ground, far down
