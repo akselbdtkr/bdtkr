@@ -128,7 +128,7 @@ function render(data) {
       // the page links as buttons at the bottom, one at each side of the column
       site.links?.length && h("p", { class: "btns" }, site.links.map(l => h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label)),
         // on a phone the first down arrow lies here, in the page, on the same line as the links
-        h("button", { class: "nav-btn down round hero-down", type: "button", "data-go": "flow", "aria-label": "Til innholdslista" }, "↓")),
+        h("button", { class: "nav-btn down round hero-down", type: "button", "data-go": sections[0]?.id || "flow", "aria-label": sections[0] ? `Neste: ${sections[0].title}` : "Til innholdslista" }, "↓")),
       site.note && h("p", { class: "note" }, site.note))));
   // the name's size is a share of the column's width: measured once in the real font, so the widest line fits exactly
   const fitName = () => {
@@ -493,11 +493,10 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const hd = heroDown && phone() && heroDown.getBoundingClientRect();
     arrows.classList.toggle("hero-arrow", !!hd && hd.bottom > 0 && hd.top < vh);
     if (heroArrow) {
-      const toList = y < flowTop - G - 4;
-      downBtn.dataset.go = toList ? "flow" : sections[0].id;
+      downBtn.dataset.go = sections[0].id;   // straight on to the first room
       downBtn.textContent = "↓";
       downBtn.classList.add("round");
-      downBtn.setAttribute("aria-label", toList ? "Til innholdslista" : `Neste: ${sections[0].title}`);
+      downBtn.setAttribute("aria-label", `Neste: ${sections[0].title}`);
     }
     arrows.classList.toggle("hero", !!heroArrow);
     arrows.classList.toggle("on", now >= 0 || !!heroArrow);
@@ -512,7 +511,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       else if (!index.matches(":hover, :focus-within")) { clearTimeout(idle); index.classList.add("faded"); }
     }
     // the section colour is strong only at the very edge, so the navigation stays dark
-    if (phone()) foldList(y); else listBtn.classList.toggle("on", now >= 0);
+    if (phone()) foldList(now); else listBtn.classList.toggle("on", now >= 0);
     logUpdate(y, now);
     // the arrow in the direction you scroll gets a thicker outline when you scroll nearly fast enough to jump
     const v = anim ? 0 : (y - lastY) / dt;
@@ -697,45 +696,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     wasOpen = open;
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   index.addEventListener("click", ev => { if (ev.target.closest("a")) { document.body.classList.remove("nav-open"); listBtn.setAttribute("aria-expanded", "false"); } });
-  function foldList(y) {
-    // the list under the portrait shrinks into the button bottom left, in step with the scroll
-    // it starts when the middle of the list passes the middle of the screen, and is in when its foot is near the top
-    const start = flowTop + flowH / 2 - vh / 2, end = flowTop + flowH - vh * 0.1;
-    const k0 = clamp((y - start) / Math.max(1, end - start), 0, 1), k = k0 * k0 * (3 - 2 * k0);
-    const b = listBtn.getBoundingClientRect();                   // the button's bottom-left corner, where the list lands
-    const top0 = flowTop - y, left0 = flowLeft;
-    const dx = (b.left - left0) * k, dy = (b.bottom - (top0 + flowH)) * k;
-    flow.style.transform = k ? `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(1 - .9 * k).toFixed(3)})` : "";
-    flow.style.setProperty("--paper", Math.min(1, k * 8).toFixed(3));   // the white ground fades in as soon as the list starts to move
-    // the white ground behind the list turns into the button: its box goes from the list's to the button's,
-    // its corners round off bit by bit and its soft edges sharpen.
-    // It is drawn inside the scaled list, so the box on the screen is turned back into the list's own units.
-    if (!k) for (const c of flow.children) c.style.webkitClipPath = c.style.clipPath = "";
-    if (k) {
-      const sc = 1 - .9 * k, fw = flow.offsetWidth, ox = left0 + dx, oy = top0 + flowH + dy;
-      const L = (a, z) => a + (z - a) * k;
-      const X = L(left0 - 40, b.left), Y = L(top0 - 24, b.top), W = L(fw + 80, b.width), H = L(flowH + 72, b.height);
-      const st = flow.style, px = v => `${v.toFixed(1)}px`;
-      st.setProperty("--pl", px((X - ox) / sc)); st.setProperty("--pt", px(flowH + (Y - oy) / sc));
-      st.setProperty("--pw", px(W / sc)); st.setProperty("--ph", px(H / sc));
-      st.setProperty("--prr", px(Math.min(W, H) / 2 * Math.pow(k, 1.6) / sc));
-      st.setProperty("--pfe", px(40 * Math.max(0, 1 - k * 1.6)));
-      // soft edges of a few pixels on the screen, and the lines are cut off just inside the box, never over its edge
-      const blur = 5 / sc, pl = (X - ox) / sc, pt = flowH + (Y - oy) / sc, pw = W / sc, ph = H / sc, rr = Math.min(W, H) / 2 * Math.pow(k, 1.6) / sc;
-      st.setProperty("--pbl", px(blur));
-      for (const c of flow.children) {
-        const cx = c.offsetLeft, cy = c.offsetTop, e = blur;
-        const clip = `inset(${px(pt - cy + e)} ${px(cx + c.offsetWidth - (pl + pw) + e)} ${px(cy + c.offsetHeight - (pt + ph) + e)} ${px(pl - cx + e)} round ${px(Math.max(0, rr - e))})`;
-        c.style.webkitClipPath = c.style.clipPath = clip;
-      }
-    }
-    flow.style.setProperty("--fo", (k < .7 ? 1 : Math.max(0, (1 - k) / .3)).toFixed(3));   // the lines fade as they reach the button; the ground stays and becomes it
-    // once it has gone into the button it is taken out altogether: Safari kept drawing its white ground, far down
-    // the page, as white boxes over the pictures in the rooms
-    flow.style.visibility = k >= 0.999 ? "hidden" : "";
-    listBtn.classList.toggle("on", k > .6 || active >= 0);
-    listBtn.classList.toggle("framed", k > .98);                 // the outline only once the list has shrunk all the way
+  function foldList(now) {
+    // the list under the portrait stays in the page and scrolls away with it; the button bottom left
+    // comes in once you are inside the first room
+    const on = now >= 0;
+    listBtn.classList.toggle("on", on);
+    listBtn.classList.toggle("framed", on);
   }
+
 
   // ---------- jumps: links, buttons and fast scrolling ----------
   const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
