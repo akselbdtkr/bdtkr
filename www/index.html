@@ -514,6 +514,8 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
   .hero:not(:has(.hero-gallery)) .hero-col{justify-self:start;
     grid-template-columns:auto max(260px,calc((100vw - var(--gl) - var(--gr)) * 2 / 3 - clamp(260px,min(calc(100svh - 2 * var(--vm) - 120px),34vw),520px) * .8 - var(--u) * 6))}
 }
+/* phone: no list in the page itself; it is opened from the button */
+@media (max-width:760px){.hero .index-flow{display:none!important}.hero-col::after{display:none}}
 </style>
 
 <div id="app" data-content="content.json">
