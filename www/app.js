@@ -416,8 +416,25 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       for (const w of [76, 84]) { if (t.offsetHeight <= room) break; t.style.width = `${w}vw`; }
     }
   }
+  let listShift = 0;   // how far the list has moved in from its place (a phone on its side)
   function measure() {
     fitBottom();
+    // on a wide screen the list stands at the left, the middle of the height: it is made smaller if the screen is
+    // too low for it (a phone on its side)
+    // on a wide screen the list stands at the left. On a low screen (a phone on its side) it moves in, to the
+    // right of the arrow at the top and the room number at the bottom, so it has the whole height; and is made
+    // smaller if it still does not fit
+    index.style.setProperty("--ls", "1"); index.style.top = ""; index.style.left = ""; listShift = 0;
+    if (innerWidth > 760) {
+      const ih = index.offsetHeight, lowScreen = innerHeight <= 500;
+      if (lowScreen) {
+        const ub = upBtn.getBoundingClientRect(), lb = listBtn.getBoundingClientRect(), x0 = index.getBoundingClientRect().left;
+        const left = Math.round(Math.max(ub.right, lb.width ? lb.right : 0) + 14);
+        index.style.left = `${left}px`; listShift = left - x0;
+      }
+      const room = innerHeight - (lowScreen ? 24 : 120);
+      if (ih > room) { index.style.setProperty("--ls", (room / ih).toFixed(3)); if (lowScreen) index.style.top = `${Math.round(innerHeight / 2)}px`; }
+    } else index.style.removeProperty("--ls");
     vw = document.documentElement.clientWidth;
     vh = screenH();
     G = Math.max(16, vw * 0.05);
@@ -447,6 +464,20 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       }
     }
     loopTop = phone() ? 1e9 : loop.offsetTop;   // no going round on a phone: the copy is hidden there
+    // a caption too near the top of the screen goes under its picture (if there is room for it there)
+    for (const s of secs) {
+      const sr = s.track.parentElement.getBoundingClientRect();   // the stage
+      for (const f of s.track.querySelectorAll(":scope > figure")) {
+        const c = f.querySelector("figcaption"), pic = f.querySelector(".pic"); if (!c || !pic) continue;
+        f.classList.remove("cap-below"); f.style.height = "";
+        const r = pic.getBoundingClientRect(), top = r.top - sr.top, bottom = sr.bottom - r.bottom, ch = c.offsetHeight;
+        if (top >= ch + 10 + 60) continue;                       // room enough above
+        f.classList.add("cap-below");
+        // no room under it either (a low screen): the picture gives up a little of its height for the caption
+        const short = ch + 18 + 60 - bottom;
+        if (short > 0 && f.offsetHeight - short > f.offsetHeight * .6) f.style.height = `${Math.round(f.offsetHeight - short)}px`;
+      }
+    }
     if (flow) { flow.style.transform = ""; const r = flow.getBoundingClientRect(); flowTop = r.top + scrollY; flowH = r.height; flowLeft = r.left; }
     if (active >= 0) setArrows(active);
     for (const s of secs) {
@@ -458,7 +489,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       s.track.style.setProperty("--solidL", `${s.solidL}px`);
       s.track.style.setProperty("--endStart", `${s.endStart}px`);
     }
-    document.documentElement.style.setProperty("--list-w", `${index.offsetWidth || 180}px`);   // content starts clear of the list
+    document.documentElement.style.setProperty("--list-w", `${Math.round((index.offsetWidth || 180) * (parseFloat(index.style.getPropertyValue("--ls")) || 1) + listShift)}px`);   // content starts clear of the list
     dbg(`måler: vh ${vh}, sidehøyde ${document.documentElement.scrollHeight}`);
     listK = -1;
     frame(performance.now());
