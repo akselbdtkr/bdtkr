@@ -17,6 +17,48 @@ const app = document.getElementById("app");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+// ---------- a small touch you can feel (or hear) ----------
+// Android: the phone vibrates briefly. iPhone: Safari has no vibration for web pages, so it gets a soft, low
+// "tock" instead (quiet, and silent when the phone is on silent), plus the click Safari gives a switch being
+// flipped, where it allows it (only straight after a tap). Never more than one every 120 ms.
+const haptic = (() => {
+  const canVibrate = typeof navigator.vibrate === "function";
+  let ctx = null, last = 0, sw = null;
+  const unlock = () => {
+    if (canVibrate || ctx) return;
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume?.(); } catch (e) { ctx = null; }
+  };
+  addEventListener("touchend", unlock, { passive: true, capture: true });
+  addEventListener("click", unlock, { capture: true });
+  const tock = strength => {
+    if (!ctx || ctx.state !== "running") return;
+    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.045);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12 * strength, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.07);
+  };
+  const flip = () => {
+    if (!sw) {
+      const l = document.createElement("label"), i = document.createElement("input");
+      i.type = "checkbox"; i.setAttribute("switch", ""); i.tabIndex = -1; l.setAttribute("aria-hidden", "true");
+      l.style.cssText = "position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+      l.append(i); document.body.append(l); sw = l;
+    }
+    sw.click();
+  };
+  const touch = matchMedia("(pointer: coarse)");   // phones and tablets only
+  return (kind = "tick") => {
+    if (!touch.matches) return;
+    const now = performance.now();
+    if (now - last < 120) return;
+    last = now;
+    if (canVibrate) { try { navigator.vibrate(kind === "land" ? 14 : 8); } catch (e) {} return; }
+    try { flip(); } catch (e) {}
+    tock(kind === "land" ? 1 : 0.7);
+  };
+})();
+
 // ---------- tiny DOM helper: text always goes in as text, never as markup ----------
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -319,7 +361,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       if (!phone() || ev.touches.length > 1) return;
       const t = ev.touches[0];
       held = { th, i, hm, x0: t.clientX, y0: t.clientY, on: false, fx: 0 };
-      held.timer = setTimeout(() => { if (!held || held.th !== th) return; held.on = true; th.classList.add("held"); place(held.x0); }, HOLD_MS);
+      held.timer = setTimeout(() => { if (!held || held.th !== th) return; held.on = true; th.classList.add("held"); place(held.x0); haptic(); }, HOLD_MS);
     }, { passive: true });
     th.addEventListener("touchmove", ev => {
       if (!held || held.th !== th) return;
@@ -429,8 +471,13 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   function frame(t) {
     raf = 0;
     const dt = last ? Math.min(64, t - last) : 16; last = t;
-    const y = scrollY;
+    const y = scrollY, yPrev = lastY;
     let moving = false, now = -1;
+    // landing in a room by scrolling: its picture strip has just come to rest at the top of the screen
+    if (!frozen && !anim && yPrev !== y) for (const s of secs) {
+      const end = s.top + (s.L || 0);
+      if ((yPrev < s.top && y >= s.top) || (yPrev > end && y <= end)) { haptic("land"); break; }
+    }
     secs.forEach((s, i) => {
       // The frame always stands where the scroll position says, worked out afresh every frame: no remembered
       // offset that could drift. Only during a jump does it stay put, and a jump lands exactly where the
@@ -717,7 +764,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     clearWaiting();
     const d0 = dir || Math.sign(target - scrollY);
     if (d0) { setWaiting(d0); (d0 > 0 ? downBtn : upBtn).classList.add("pulse"); }
-    const finish = () => { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); kick(); done?.(); };
+    const finish = () => { anim = null; frozen = false; arrows.classList.remove("jumping"); clearWaiting(); kick(); haptic("land"); done?.(); };
     if (reduceMotion || ms <= 0) { setY(target, "hopp"); finish(); return; }
     const y0 = scrollY, d = target - y0, t0 = performance.now(), me = { target };
     dbg(`hopp-animasjon ${Math.round(y0)}→${Math.round(target)}`);
@@ -950,6 +997,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     vList.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
   function vOpen(k, i, fig) {
+    haptic();
     viewer.open = true; viewer.sec = k;
     const s = sections[k];
     vEl.style.setProperty("--vc", s.color);
