@@ -504,7 +504,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // phone: a short thicker stretch of the list button's outline runs round it while the page moves, as if loading
     if (phone()) {
       const dy = Math.abs(y - lastY);
-      spin = (spin + dy * 0.6 + (load > 0.02 ? dt * 0.12 : 0)) % 360;
+      spin = (spin + dy * 0.3 + (load > 0.02 ? dt * 0.05 : 0)) % 360;   // slow and calm
       load = dy > 0.5 ? Math.min(1, load + dt / 120) : load * Math.pow(0.9, dt / 16);
       if (load < 0.01) load = 0; else moving = true;
       drawRing(spin / 360, load);
@@ -539,7 +539,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       s -= a0;
       const t = Math.PI / 2 + s / r; return [r + r * Math.cos(t), r + r * Math.sin(t), Math.cos(t), Math.sin(t)];
     };
-    const L = Math.min(P * 0.3, 70), N = 36, max = 1 + 3 * k, s0 = f * P - L / 2, out = [], inn = [];
+    const L = Math.min(P * 0.3, 70), N = 36, max = 1 + 1.8 * k, s0 = f * P - L / 2, out = [], inn = [];
     for (let j = 0; j <= N; j++) {
       const u = j / N, w = (1 + (max - 1) * Math.sin(Math.PI * u) ** 2) / 2, [x, y, nx, ny] = at(s0 + u * L);
       out.push(`${(x + .5 + nx * w).toFixed(2)},${(y + .5 + ny * w).toFixed(2)}`);
