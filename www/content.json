@@ -242,7 +242,9 @@
           "size": "m",
           "y": "middle",
           "tint": "#6b6b6b",
-          "glow": false
+          "glow": false,
+          "cutout": true,
+          "ink": true
         }
       ],
       "mark": {

@@ -565,7 +565,11 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 .bleed.vid .play{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer;transition:opacity .25s,scale .2s}
 .bleed.vid:hover .play{scale:1.06}
 .bleed.vid.playing .play{opacity:0;pointer-events:none}
-@media (prefers-color-scheme:dark){.bleed.vid .play{background:rgba(17,17,17,.8)}}
+/* a video on white paper: no frame of shadow; in dark mode the paper turns dark and the drawing light */
+.bleed.vid.cutout .pic{background:transparent}
+.bleed.vid.ink .pic{mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.bleed.vid .play{background:rgba(17,17,17,.8)}
+  :root:root:root .bleed.vid.ink .pic{filter:invert(.937)!important;mix-blend-mode:normal}}
 </style>
 
 <div id="app" data-content="content.json">

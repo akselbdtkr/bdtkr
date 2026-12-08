@@ -97,8 +97,8 @@ function picture(item, cls = "") {
 function clip(item, cls = "") {
   const btn = h("button", { class: "play", type: "button", "aria-label": `Spill av${item.alt ? `: ${item.alt}` : " video"}` });
   btn.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L9.9 6.1a.6.6 0 0 0-.9.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-  return h("figure", { class: `bleed vid ${item.width <= item.height ? "tall" : "wide"} ${item.glow === false || item.size === "s" ? "" : "deep"} ${cls}`.trim(), "--tint": item.tint, "--ar": (item.width / item.height).toFixed(4) },
-    item.glow !== false && item.size !== "s" && h("img", { class: "glow", src: item.poster, alt: "", "aria-hidden": "true", loading: "lazy", decoding: "async" }),
+  return h("figure", { class: `bleed vid ${item.width <= item.height ? "tall" : "wide"} ${item.glow === false || item.size === "s" || item.cutout ? "" : "deep"} ${item.cutout ? "cutout" : ""} ${item.ink ? "ink" : ""} ${cls}`.trim(), "--tint": item.tint, "--ar": (item.width / item.height).toFixed(4) },
+    item.glow !== false && item.size !== "s" && !item.cutout && h("img", { class: "glow", src: item.poster, alt: "", "aria-hidden": "true", loading: "lazy", decoding: "async" }),
     h("video", { class: "pic", src: item.src, poster: item.poster, width: item.width, height: item.height, preload: "none", playsinline: true, "webkit-playsinline": true, "aria-label": item.alt || null }),
     btn,
     item.caption && h("figcaption", {}, item.caption));
