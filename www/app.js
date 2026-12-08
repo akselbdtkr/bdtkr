@@ -182,7 +182,8 @@ function render(data) {
   const arrows = h("div", { class: "arrows" },
     h("button", { class: "nav-btn up", type: "button", "data-go": "top", "aria-label": "Til forsiden" }, "↑"),
     h("div", { class: "foot" },
-
+      // on a phone, at the very top, the links sit on the same line as the first down arrow
+      site.links?.length && h("p", { class: "foot-btns" }, site.links.map(l => h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label))),
       h("button", { class: "nav-btn down", type: "button", "data-go": sections[0]?.id || "loop" }, "")));
 
   // behind the list: a stronger copy of the room's colour, fading in when the list's labels show
@@ -209,6 +210,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     downBtn.dataset.go = next ? next.id : phone() ? "top" : "loop";
     downBtn.textContent = phone() ? (next ? "↓" : "Til toppen ↑") : next ? `${next.title} ↓` : "Til starten ↓";
     downBtn.classList.toggle("wide", phone() && !next);
+    downBtn.classList.toggle("round", downBtn.textContent === "↓");
     downBtn.setAttribute("aria-label", next ? `Neste: ${next.title}` : phone() ? "Til toppen" : "Til starten");
     count.textContent = `${i + 1} av ${sections.length}`;
   }
@@ -471,10 +473,12 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     downBtn.classList.toggle("early", now >= 0 && y - secs[now].top < vw && !anim);
     // on a phone the down arrow is there from the start: first to the list, then on into the first room
     const heroArrow = phone() && now < 0 && secs.length && y < secs[0].top;
+    arrows.classList.toggle("at-top", phone() && y < 24);
     if (heroArrow) {
       const toList = y < flowTop - G - 4;
       downBtn.dataset.go = toList ? "flow" : sections[0].id;
       downBtn.textContent = "↓";
+      downBtn.classList.add("round");
       downBtn.setAttribute("aria-label", toList ? "Til innholdslista" : `Neste: ${sections[0].title}`);
     }
     arrows.classList.toggle("hero", !!heroArrow);
