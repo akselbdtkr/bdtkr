@@ -559,6 +559,13 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 }
 /* a caption that would come too near the top of the screen stands under its picture instead */
 .bleed.cap-below figcaption{bottom:auto;top:calc(100% + 18px)}
+/* a video: the still frame with a round play button like the other buttons; no controls, no progress */
+.bleed.vid .pic{aspect-ratio:var(--ar);object-fit:cover;background:#000}
+.bleed.vid{cursor:pointer}
+.bleed.vid .play{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink);cursor:pointer;transition:opacity .25s,scale .2s}
+.bleed.vid:hover .play{scale:1.06}
+.bleed.vid.playing .play{opacity:0;pointer-events:none}
+@media (prefers-color-scheme:dark){.bleed.vid .play{background:rgba(17,17,17,.8)}}
 </style>
 
 <div id="app" data-content="content.json">
