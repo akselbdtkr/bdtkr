@@ -643,13 +643,35 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       index.style.setProperty("--ox", `${Math.round(r.left + r.width / 2)}px`);
       index.style.setProperty("--oy", `${Math.round(r.top + r.height / 2)}px`);
       const ox = r.left + r.width / 2, oy = r.top + r.height / 2, ir = index.getBoundingClientRect();
-      index.style.setProperty("--or", `${Math.ceil(Math.hypot(Math.max(ox - ir.left, ir.right - ox), Math.max(oy - ir.top, ir.bottom - oy)))}px`);
-      // the button's own box inside the list: the list shrinks into it, its corners rounding into the button's
-      for (const [k, v] of [["--it", r.top - ir.top], ["--ir", ir.right - r.right], ["--ib", ir.bottom - r.bottom], ["--il", r.left - ir.left], ["--rr", r.height / 2]]) index.style.setProperty(k, `${Math.round(v)}px`);
+      index.style.setProperty("--or", `${Math.ceil(Math.hypot(Math.max(ox - ir.left, ir.right - ox), Math.max(oy - ir.top, ir.bottom - oy)) + 60)}px`);
       index.querySelectorAll("li").forEach((li, n) => li.style.setProperty("--i", n));
       document.body.classList.toggle("nav-open", open); listBtn.setAttribute("aria-expanded", open);
     } else showList();
   });
+  // on a phone the list opens as a circle with soft edges growing out of the button, and closes back into it.
+  // Driven frame by frame from here, whatever closes or opens the list (it follows body.nav-open).
+  let maskAnim = 0, maskR = 0;
+  function runMask(open) {
+    cancelAnimationFrame(maskAnim);
+    const R = parseFloat(index.style.getPropertyValue("--or")) || Math.hypot(vw, vh) + 60;
+    const r0 = maskR, r1 = open ? R : 0, ms = reduceMotion ? 0 : open ? 1100 : 700, t0 = performance.now();
+    const curve = open ? (t => 1 - Math.pow(1 - t, 3)) : ease;
+    index.classList.remove("full"); index.classList.add("shown");
+    const step = now => {
+      const t = ms ? Math.min(1, (now - t0) / ms) : 1;
+      maskR = r0 + (r1 - r0) * curve(t);
+      index.style.setProperty("--mr", `${maskR.toFixed(1)}px`);
+      if (t < 1) { maskAnim = requestAnimationFrame(step); return; }
+      if (open) index.classList.add("full"); else index.classList.remove("shown");
+    };
+    maskAnim = requestAnimationFrame(step);
+  }
+  let wasOpen = false;
+  new MutationObserver(() => {
+    const open = document.body.classList.contains("nav-open");
+    if (open !== wasOpen && phone()) runMask(open);
+    wasOpen = open;
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   index.addEventListener("click", ev => { if (ev.target.closest("a")) { document.body.classList.remove("nav-open"); listBtn.setAttribute("aria-expanded", "false"); } });
   function foldList(y) {
     // the list under the portrait shrinks into the button bottom left, in step with the scroll
@@ -659,7 +681,21 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const dx = (b.left - left0) * k, dy = (b.bottom - (top0 + flowH)) * k;
     flow.style.transform = k ? `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(1 - .9 * k).toFixed(3)})` : "";
     flow.style.setProperty("--paper", Math.min(1, k * 8).toFixed(3));   // the white ground fades in as soon as the list starts to move
-    flow.style.opacity = (k < .85 ? 1 : (1 - k) / .15).toFixed(3);   // fully visible until it is down by the button
+    // the white ground behind the list turns into the button: its box goes from the list's to the button's,
+    // its corners round off bit by bit, its soft edges sharpen and the button's outline comes in at the end.
+    // It is drawn inside the scaled list, so the box on the screen is turned back into the list's own units.
+    if (k) {
+      const sc = 1 - .9 * k, fw = flow.offsetWidth, ox = left0 + dx, oy = top0 + flowH + dy;
+      const L = (a, z) => a + (z - a) * k;
+      const X = L(left0 - 40, b.left), Y = L(top0 - 24, b.top), W = L(fw + 80, b.width), H = L(flowH + 72, b.height);
+      const st = flow.style, px = v => `${v.toFixed(1)}px`;
+      st.setProperty("--pl", px((X - ox) / sc)); st.setProperty("--pt", px(flowH + (Y - oy) / sc));
+      st.setProperty("--pw", px(W / sc)); st.setProperty("--ph", px(H / sc));
+      st.setProperty("--prr", px(Math.min(W, H) / 2 * Math.pow(k, 1.6) / sc));
+      st.setProperty("--pfe", px(40 * Math.max(0, 1 - k * 1.6)));
+      st.setProperty("--pbw", px(1 / sc)); st.setProperty("--pba", Math.max(0, (k - .7) / .3).toFixed(3));
+    }
+    flow.style.setProperty("--fo", (k < .7 ? 1 : Math.max(0, (1 - k) / .3)).toFixed(3));   // the lines fade as they reach the button; the ground stays and becomes it
     // once it has gone into the button it is taken out altogether: Safari kept drawing its white ground, far down
     // the page, as white boxes over the pictures in the rooms
     flow.style.visibility = k >= 0.999 ? "hidden" : "";

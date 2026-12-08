@@ -380,8 +380,12 @@ html.mdrag,html.mdrag *{user-select:none;-webkit-user-select:none}
 }
 /* phone: the list grows out of the "1 av 7" button and folds back into it; its lines follow one after another */
 @media (max-width:760px){
-  .index{transform:none;visibility:hidden;clip-path:inset(var(--it,calc(100% - 92px)) var(--ir,calc(100% - 93px)) var(--ib,48px) var(--il,20px) round var(--rr,22px));transition:clip-path .7s cubic-bezier(.4,0,.6,1),visibility 0s .7s,opacity .35s,color .3s}
-  body.nav-open .index{visibility:visible;clip-path:inset(0 0 0 0 round 0);transition:clip-path 1.1s cubic-bezier(.25,.6,.25,1),visibility 0s,opacity .35s,color .3s}
+  /* the round opening with soft edges is drawn from app.js, frame by frame (Safari would not animate the clip-path) */
+  .index{transform:none;visibility:hidden;transition:opacity .35s,color .3s;
+    -webkit-mask-image:radial-gradient(circle at var(--ox,48px) var(--oy,100%),#000 calc(var(--mr,0px) - var(--mf,60px)),transparent var(--mr,0px));
+    mask-image:radial-gradient(circle at var(--ox,48px) var(--oy,100%),#000 calc(var(--mr,0px) - var(--mf,60px)),transparent var(--mr,0px))}
+  .index.shown{visibility:visible}
+  .index.full{-webkit-mask-image:none;mask-image:none}
   .index li{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
   body.nav-open .index li{opacity:1;transform:none;transition:opacity .6s calc(.3s + var(--i,0) * .09s),transform .8s cubic-bezier(.2,.7,.2,1) calc(.3s + var(--i,0) * .09s)}
 }
@@ -488,6 +492,14 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
   .hero .nav-btn.down.hero-down{display:grid!important;flex:none;position:relative;right:auto;bottom:auto;margin-left:auto;border-color:currentColor}
   .arrows.hero-arrow .nav-btn.down{opacity:0;pointer-events:none}
 }
+/* phone: the ground behind the folding list becomes the list button (box, corners and outline set from app.js) */
+@media (max-width:760px){
+  .index-flow::before{inset:auto;left:var(--pl,-40px);top:var(--pt,-24px);width:var(--pw,calc(100% + 80px));height:var(--ph,calc(100% + 72px));
+    border-radius:var(--prr,0);box-sizing:border-box;border:var(--pbw,1px) solid color-mix(in srgb,currentColor calc(var(--pba,0) * 100%),transparent);
+    --fv:linear-gradient(to bottom,transparent,#000 var(--pfe,40px),#000 calc(100% - var(--pfe,40px)),transparent);
+    --fh:linear-gradient(to right,transparent,#000 var(--pfe,40px),#000 calc(100% - var(--pfe,40px)),transparent)}
+}
+@media (max-width:760px){.index-flow > *{opacity:var(--fo,1)}}
 </style>
 
 <div id="app" data-content="artikler.json">
