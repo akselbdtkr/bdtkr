@@ -126,7 +126,9 @@ function render(data) {
           ? h("a", { ...linkAttrs(site.contact.orgHref), class: "org", "aria-label": `Organisasjonsnummer ${site.contact.org} i Brønnøysundregistrene` }, site.contact.org)
           : h("span", { class: "org" }, site.contact.org))),
       // the page links as buttons at the bottom, one at each side of the column
-      site.links?.length && h("p", { class: "btns" }, site.links.map(l => h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label))),
+      site.links?.length && h("p", { class: "btns" }, site.links.map(l => h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label)),
+        // on a phone the first down arrow lies here, in the page, on the same line as the links
+        h("button", { class: "nav-btn down round hero-down", type: "button", "data-go": "flow", "aria-label": "Til innholdslista" }, "↓")),
       site.note && h("p", { class: "note" }, site.note))));
   // the name's size is a share of the column's width: measured once in the real font, so the widest line fits exactly
   const fitName = () => {
@@ -182,8 +184,6 @@ function render(data) {
   const arrows = h("div", { class: "arrows" },
     h("button", { class: "nav-btn up", type: "button", "data-go": "top", "aria-label": "Til forsiden" }, "↑"),
     h("div", { class: "foot" },
-      // on a phone, at the very top, the links sit on the same line as the first down arrow
-      site.links?.length && h("p", { class: "foot-btns" }, site.links.map(l => h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label))),
       h("button", { class: "nav-btn down", type: "button", "data-go": sections[0]?.id || "loop" }, "")));
 
   // behind the list: a stronger copy of the room's colour, fading in when the list's labels show
@@ -197,6 +197,7 @@ function render(data) {
 // ---------- motion ----------
 function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections }) {
   const main = rooms[0].parentElement;
+  const heroDown = hero.querySelector(".hero-down");
   const upBtn = arrows.querySelector(".up"), downBtn = arrows.querySelector(".down"), count = listBtn.querySelector(".lb-t"), listLabel = count;
   const phone = () => vw <= 760;
   const flow = hero.querySelector(".index-flow");
@@ -473,7 +474,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     downBtn.classList.toggle("early", now >= 0 && y - secs[now].top < vw && !anim);
     // on a phone the down arrow is there from the start: first to the list, then on into the first room
     const heroArrow = phone() && now < 0 && secs.length && y < secs[0].top;
-    arrows.classList.toggle("at-top", phone() && y < 24);
+    // while the arrow in the page is on the screen, the fixed one waits; it fades in once that one has gone
+    const hd = heroDown && phone() && heroDown.getBoundingClientRect();
+    arrows.classList.toggle("hero-arrow", !!hd && hd.bottom > 0 && hd.top < vh);
     if (heroArrow) {
       const toList = y < flowTop - G - 4;
       downBtn.dataset.go = toList ? "flow" : sections[0].id;
@@ -641,6 +644,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       index.style.setProperty("--oy", `${Math.round(r.top + r.height / 2)}px`);
       const ox = r.left + r.width / 2, oy = r.top + r.height / 2, ir = index.getBoundingClientRect();
       index.style.setProperty("--or", `${Math.ceil(Math.hypot(Math.max(ox - ir.left, ir.right - ox), Math.max(oy - ir.top, ir.bottom - oy)))}px`);
+      // the button's own box inside the list: the list shrinks into it, its corners rounding into the button's
+      for (const [k, v] of [["--it", r.top - ir.top], ["--ir", ir.right - r.right], ["--ib", ir.bottom - r.bottom], ["--il", r.left - ir.left], ["--rr", r.height / 2]]) index.style.setProperty(k, `${Math.round(v)}px`);
       index.querySelectorAll("li").forEach((li, n) => li.style.setProperty("--i", n));
       document.body.classList.toggle("nav-open", open); listBtn.setAttribute("aria-expanded", open);
     } else showList();
