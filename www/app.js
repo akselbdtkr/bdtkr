@@ -657,6 +657,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const r0 = maskR, r1 = open ? R : 0, ms = reduceMotion ? 0 : open ? 750 : 700, t0 = performance.now();
     const curve = open ? (t => 1 - Math.pow(1 - t, 3)) : ease;
     index.classList.remove("full"); index.classList.add("shown");
+    // while it moves the list is not a scrolling box: Safari on the iPhone draws a scrolling box in a layer of its
+    // own and leaves out the mask (and the clip-path before it) there, so the list just appeared
+    index.style.overflow = "hidden";
     const step = now => {
       const t = ms ? Math.min(1, (now - t0) / ms) : 1;
       maskR = r0 + (r1 - r0) * curve(t);
@@ -667,7 +670,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       index.style.webkitMaskImage = m; index.style.maskImage = m;
       index.style.opacity = Math.min(1, maskR / Math.max(1, R * .35)).toFixed(3);
       if (t < 1) { maskAnim = requestAnimationFrame(step); return; }
-      index.style.webkitMaskImage = index.style.maskImage = index.style.opacity = "";
+      index.style.webkitMaskImage = index.style.maskImage = index.style.opacity = ""; index.style.overflow = "";
       if (open) index.classList.add("full"); else index.classList.remove("shown");
     };
     maskAnim = requestAnimationFrame(step);
