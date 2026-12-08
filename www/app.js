@@ -94,13 +94,20 @@ function picture(item, cls = "") {
 }
 
 // a video: the still frame (poster) in the same frame as a picture, and a round play button like the other buttons
+// the sound button on a video that plays by itself: a speaker, struck through while it is silent
+function snd() {
+  const b = h("button", { class: "snd", type: "button", "aria-label": "Slå på lyden" });
+  b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>`;
+  return b;
+}
 function clip(item, cls = "") {
   const btn = h("button", { class: "play", type: "button", "aria-label": `Spill av${item.alt ? `: ${item.alt}` : " video"}` });
   btn.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L9.9 6.1a.6.6 0 0 0-.9.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-  return h("figure", { class: `bleed vid ${item.width <= item.height ? "tall" : "wide"} ${item.glow === false || item.size === "s" || item.cutout ? "" : "deep"} ${item.cutout ? "cutout" : ""} ${item.ink ? "ink" : ""} ${cls}`.trim(), "--tint": item.tint, "--ar": (item.width / item.height).toFixed(4) },
+  return h("figure", { class: `bleed vid ${item.width <= item.height ? "tall" : "wide"} ${item.glow === false || item.size === "s" || item.cutout ? "" : "deep"} ${item.cutout ? "cutout" : ""} ${item.ink ? "ink" : ""} ${item.auto ? "auto" : ""} ${cls}`.trim(), "--tint": item.tint, "--ar": (item.width / item.height).toFixed(4) },
     item.glow !== false && item.size !== "s" && !item.cutout && h("img", { class: "glow", src: item.poster, alt: "", "aria-hidden": "true", loading: "lazy", decoding: "async" }),
     h("video", { class: "pic", src: item.src, poster: item.poster, width: item.width, height: item.height, preload: "none", playsinline: true, "webkit-playsinline": true, "aria-label": item.alt || null }),
     btn,
+    item.auto && snd(),
     item.caption && h("figcaption", {}, item.caption));
 }
 
@@ -1182,15 +1189,32 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (v.paused) { vids.forEach(g => g !== f && vStop(g)); if (v.ended) v.currentTime = 0; v.play().catch(() => {}); }
     else v.pause();
   };
+  // a video that plays by itself: silent and on a loop while it is on screen; a tap brings the sound, another tap takes it away
+  const autos = vids.filter(f => f.classList.contains("auto"));
+  const quiet = f => { const v = f.querySelector("video"); v.muted = true; f.classList.remove("loud"); f.querySelector(".snd").setAttribute("aria-label", "Slå på lyden"); };
+  const vSound = f => {
+    const v = f.querySelector("video");
+    if (v.muted) { vids.forEach(g => g !== f && (g.classList.contains("auto") ? quiet(g) : vStop(g))); v.muted = false; f.classList.add("loud"); f.querySelector(".snd").setAttribute("aria-label", "Slå av lyden"); if (v.paused) v.play().catch(() => {}); }
+    else quiet(f);
+  };
+  for (const f of autos) {
+    const v = f.querySelector("video");
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.setAttribute("muted", ""); v.preload = "metadata";
+    f.querySelector(".snd").addEventListener("click", ev => { ev.stopPropagation(); vSound(f); });
+  }
   for (const f of vids) {
     const v = f.querySelector("video");
     v.addEventListener("play", () => f.classList.add("playing"));
     v.addEventListener("pause", () => f.classList.remove("playing"));
     v.addEventListener("ended", () => { f.classList.remove("playing"); v.currentTime = 0; v.load(); });   // back to the still frame
-    f.querySelector(".play").addEventListener("click", ev => { ev.stopPropagation(); vToggle(f); });
+    f.querySelector(".play").addEventListener("click", ev => { ev.stopPropagation(); f.classList.contains("auto") ? vSound(f) : vToggle(f); });
   }
   if (vids.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) vStop(e.target); }), { threshold: 0 });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      const f = e.target, auto = f.classList.contains("auto");
+      if (!e.isIntersecting) { vStop(f); if (auto) quiet(f); }
+      else if (auto && e.intersectionRatio >= .5) f.querySelector("video").play().catch(() => {});
+    }), { threshold: [0, .5] });
     vids.forEach(f => io.observe(f));
   }
   let downVid = null;
@@ -1201,7 +1225,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   main.addEventListener("pointerup", ev => {
     const d = downVid; downVid = null;
     if (!d || viewer.open || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8 || ev.timeStamp - d.t > 600) return;
-    vToggle(d.f);
+    d.f.classList.contains("auto") ? vSound(d.f) : vToggle(d.f);
   }, true);
   // a click (not a drag) on a picture in a room opens it
   let downFig = null;
