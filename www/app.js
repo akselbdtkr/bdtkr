@@ -654,7 +654,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   function runMask(open) {
     cancelAnimationFrame(maskAnim);
     const R = parseFloat(index.style.getPropertyValue("--or")) || Math.hypot(vw, vh) + 60;
-    const r0 = maskR, r1 = open ? R : 0, ms = reduceMotion ? 0 : open ? 1100 : 700, t0 = performance.now();
+    const r0 = maskR, r1 = open ? R : 0, ms = reduceMotion ? 0 : open ? 750 : 700, t0 = performance.now();
     const curve = open ? (t => 1 - Math.pow(1 - t, 3)) : ease;
     index.classList.remove("full"); index.classList.add("shown");
     const step = now => {
@@ -682,7 +682,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     flow.style.transform = k ? `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(1 - .9 * k).toFixed(3)})` : "";
     flow.style.setProperty("--paper", Math.min(1, k * 8).toFixed(3));   // the white ground fades in as soon as the list starts to move
     // the white ground behind the list turns into the button: its box goes from the list's to the button's,
-    // its corners round off bit by bit, its soft edges sharpen and the button's outline comes in at the end.
+    // its corners round off bit by bit and its soft edges sharpen.
     // It is drawn inside the scaled list, so the box on the screen is turned back into the list's own units.
     if (k) {
       const sc = 1 - .9 * k, fw = flow.offsetWidth, ox = left0 + dx, oy = top0 + flowH + dy;
@@ -693,7 +693,6 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       st.setProperty("--pw", px(W / sc)); st.setProperty("--ph", px(H / sc));
       st.setProperty("--prr", px(Math.min(W, H) / 2 * Math.pow(k, 1.6) / sc));
       st.setProperty("--pfe", px(40 * Math.max(0, 1 - k * 1.6)));
-      st.setProperty("--pbw", px(1 / sc)); st.setProperty("--pba", Math.max(0, (k - .7) / .3).toFixed(3));
     }
     flow.style.setProperty("--fo", (k < .7 ? 1 : Math.max(0, (1 - k) / .3)).toFixed(3));   // the lines fade as they reach the button; the ground stays and becomes it
     // once it has gone into the button it is taken out altogether: Safari kept drawing its white ground, far down

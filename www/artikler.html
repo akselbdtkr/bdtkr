@@ -387,7 +387,7 @@ html.mdrag,html.mdrag *{user-select:none;-webkit-user-select:none}
   .index.shown{visibility:visible}
   .index.full{-webkit-mask-image:none;mask-image:none}
   .index li{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
-  body.nav-open .index li{opacity:1;transform:none;transition:opacity .6s calc(.3s + var(--i,0) * .09s),transform .8s cubic-bezier(.2,.7,.2,1) calc(.3s + var(--i,0) * .09s)}
+  body.nav-open .index li{opacity:1;transform:none;transition:opacity .6s calc(.2s + var(--i,0) * .06s),transform .7s cubic-bezier(.2,.7,.2,1) calc(.2s + var(--i,0) * .06s)}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.index,body.nav-open .index,.index li,body.nav-open .index li{transition:none}}
 /* phone: holding a title shows where it would take you */
@@ -495,7 +495,7 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 /* phone: the ground behind the folding list becomes the list button (box, corners and outline set from app.js) */
 @media (max-width:760px){
   .index-flow::before{inset:auto;left:var(--pl,-40px);top:var(--pt,-24px);width:var(--pw,calc(100% + 80px));height:var(--ph,calc(100% + 72px));
-    border-radius:var(--prr,0);box-sizing:border-box;border:var(--pbw,1px) solid color-mix(in srgb,currentColor calc(var(--pba,0) * 100%),transparent);
+    border-radius:var(--prr,0);box-sizing:border-box;
     --fv:linear-gradient(to bottom,transparent,#000 var(--pfe,40px),#000 calc(100% - var(--pfe,40px)),transparent);
     --fh:linear-gradient(to right,transparent,#000 var(--pfe,40px),#000 calc(100% - var(--pfe,40px)),transparent)}
 }
