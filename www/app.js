@@ -504,7 +504,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // phone: a short thicker stretch of the list button's outline runs round it while the page moves, as if loading
     if (phone()) {
       const dy = Math.abs(y - lastY);
-      spin = (spin + dy * 0.3 + (load > 0.02 ? dt * 0.05 : 0)) % 360;   // slow and calm
+      spin = (spin + dy * 0.2 + (load > 0.02 ? dt * 0.03 : 0)) % 360;   // slow and calm
       load = dy > 0.5 ? Math.min(1, load + dt / 120) : load * Math.pow(0.9, dt / 16);
       if (load < 0.01) load = 0; else moving = true;
       drawRing(spin / 360, load);
