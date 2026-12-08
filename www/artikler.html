@@ -536,7 +536,10 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
   .index-flow::before{background:var(--bg)}
 }
 @media (prefers-color-scheme:dark) and (max-width:760px){
-  .index{background:linear-gradient(to right,color-mix(in srgb,var(--mark,#888) 14%,rgba(17,17,17,.97)) 0,color-mix(in srgb,var(--mark,#888) 10%,rgba(17,17,17,.95)) 55%,color-mix(in srgb,var(--mark,#888) 5%,rgba(17,17,17,.85)) 78%,rgba(17,17,17,0) 100%)}
+  /* behind the open list the pictures dim, so no bright picture shows through the fade as a light edge */
+  body.nav-open main .bleed,body.nav-open main .head-pic{opacity:.22}
+
+  .index{background:linear-gradient(to right,color-mix(in srgb,var(--mark,#888) 14%,rgba(17,17,17,.97)) 0,color-mix(in srgb,var(--mark,#888) 10%,rgba(17,17,17,.96)) 60%,color-mix(in srgb,var(--mark,#888) 5%,rgba(17,17,17,.9)) 80%,rgba(17,17,17,0) 100%)}
   .list-btn{background:transparent}
   .list-btn.framed{background:rgba(17,17,17,.8)}
 }

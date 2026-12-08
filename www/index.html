@@ -536,7 +536,10 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
   .index-flow::before{background:var(--bg)}
 }
 @media (prefers-color-scheme:dark) and (max-width:760px){
-  .index{background:linear-gradient(to right,color-mix(in srgb,var(--mark,#888) 14%,rgba(17,17,17,.97)) 0,color-mix(in srgb,var(--mark,#888) 10%,rgba(17,17,17,.95)) 55%,color-mix(in srgb,var(--mark,#888) 5%,rgba(17,17,17,.85)) 78%,rgba(17,17,17,0) 100%)}
+  /* behind the open list the pictures dim, so no bright picture shows through the fade as a light edge */
+  body.nav-open main .bleed,body.nav-open main .head-pic{opacity:.22}
+
+  .index{background:linear-gradient(to right,color-mix(in srgb,var(--mark,#888) 14%,rgba(17,17,17,.97)) 0,color-mix(in srgb,var(--mark,#888) 10%,rgba(17,17,17,.96)) 60%,color-mix(in srgb,var(--mark,#888) 5%,rgba(17,17,17,.9)) 80%,rgba(17,17,17,0) 100%)}
   .list-btn{background:transparent}
   .list-btn.framed{background:rgba(17,17,17,.8)}
 }
@@ -709,11 +712,11 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 <section id="kart"><h2>Kart</h2>
 <p>Linjekart og turistkart</p>
 <p>Jeg er veldig glad i kart. For Signalen lagde jeg et linjekart for buss og båt rundt Nesodden.</p>
+<figure><img src="media/kart-signalen-skisse-farger.webp" alt="Signalen" width="834" height="834" loading="lazy"><figcaption>Signalen</figcaption></figure>
 <figure><img src="media/kart-signalen-kart-2.webp" alt="Linjekart" width="1273" height="1800" loading="lazy"><figcaption>Linjekart for Nesodden og Indre Oslofjord</figcaption></figure>
 <h3>Turistkart</h3>
 <p>Her er skisser til et detaljert turistkart for Nesodden.</p>
 <figure><img src="media/kart-hellvik-skisse-farger.webp" alt="Hellvik" width="1030" height="1030" loading="lazy"><figcaption>Hellvik</figcaption></figure>
-<figure><img src="media/kart-signalen-skisse-farger.webp" alt="Signalen" width="834" height="834" loading="lazy"><figcaption>Signalen</figcaption></figure>
 <figure><img src="media/kart-varden-skisse-farger.webp" alt="Varden" width="1635" height="1635" loading="lazy"><figcaption>Varden</figcaption></figure>
 <figure><img src="media/kart-tangen-skisse-farger.webp" alt="Tangen" width="1065" height="1065" loading="lazy"><figcaption>Tangen</figcaption></figure>
 </section>
