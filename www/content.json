@@ -51,39 +51,57 @@
         ],
         [
           "Artikler",
-          "50+"
+          "50+",
+          null,
+          "journalist"
         ],
         [
           "Aviser og tidsskrift",
-          "7"
+          "7",
+          null,
+          "journalist"
         ],
         [
           "Portrettintervjuer",
-          "10+"
+          "10+",
+          null,
+          "journalist"
         ],
         [
           "Artikler i Signalen",
-          "30"
+          "30",
+          null,
+          "signalen"
         ],
         [
           "Opplag, Signalen",
-          "4000–6000"
+          "4000–6000",
+          null,
+          "signalen"
         ],
         [
           "Bidragsytere i Signalen",
-          "4 → 15+"
+          "4 → 15+",
+          null,
+          "signalen"
         ],
         [
           "Abonnenter på De ensidige per lansering 12. des",
-          "38"
+          "38",
+          null,
+          "def"
         ],
         [
           "Kortfilmer",
-          "4"
+          "4",
+          null,
+          "film"
         ],
         [
           "Somevideoer",
-          "50+"
+          "50+",
+          null,
+          "film"
         ],
         [
           "CV",

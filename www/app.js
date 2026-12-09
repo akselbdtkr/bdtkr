@@ -99,9 +99,11 @@ const artList = list => list?.length ? h("div", { class: "art-links" }, list.map
 const specGrid = it => h("dl", { class: "spec-grid" },
   it.title && h("div", { class: "spec-head" }, h("dt", {}, it.label || "Fakta"), h("dd", {}, it.title)),
   // a row marked "wide" spans both columns; so does a half row left alone at the end
-  it.rows.map(([k, v, w], n, all) => {
+  // a row can name a section ("go"): the cell then links there
+  it.rows.map(([k, v, w, go], n, all) => {
     const half = all.filter(r => r[2] !== "wide"), lone = half.length % 2 && all[n] === half[half.length - 1];   // the last of an odd number of half rows
-    return h("div", { class: w === "wide" || lone ? "wide" : null }, h("dt", {}, k), h("dd", {}, v?.href ? h("a", { ...linkAttrs(v.href), class: "spec-link" }, v.label) : v));
+    return h("div", { class: w === "wide" || lone ? "wide" : null }, h("dt", {}, k), h("dd", {}, v?.href ? h("a", { ...linkAttrs(v.href), class: "spec-link" }, v.label)
+      : go ? h("a", { href: `#${go}`, class: "spec-go", "aria-label": `${k}: ${v}. Gå til seksjonen` }, v, h("span", { class: "go-arr", "aria-hidden": "true" }, "→")) : v));
   }));
 // an infobox can carry links to articles: they stand above the grid (under pictures and text they come last)
 const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` }, artList(it.articles), specGrid(it));
@@ -146,7 +148,11 @@ function openStats() {
       x);
     const close = () => closeStats();
     x.addEventListener("click", close);
-    statsEl.addEventListener("click", ev => { if (ev.target.classList.contains("v-veil") || ev.target.classList.contains("s-wrap")) close(); });
+    statsEl.addEventListener("click", ev => {
+      if (ev.target.classList.contains("v-veil") || ev.target.classList.contains("s-wrap")) close();
+      // a cell that names a section: let the page go there (the link's own click does that) and get out of the way without flying back
+      else if (ev.target.closest(".spec-go")) closeStats(true);
+    });
     statsEl.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); close(); } });
     document.body.append(statsEl);
   }
@@ -210,14 +216,14 @@ const statsOr = l => {
   if (l.href === "#statistikk") { a.setAttribute("role", "button"); a.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); openStats(); }); }
   return a;
 };
-function closeStats() {
+function closeStats(quick) {
   if (!statsEl || !statsEl.classList.contains("on")) return;
   statsEl.classList.remove("on");
   document.body.classList.remove("viewing", "stats-open");
   const r = statsFig?.querySelector(".pic")?.getBoundingClientRect();
   const onScreen = r && r.bottom > 0 && r.top < innerHeight;
-  const an = onScreen && flyFrom(statsEl.querySelector(".s-box"), r, true);
-  const done = () => { statsEl.hidden = true; statsEl.getAnimations({ subtree: true }).forEach(a => a.cancel()); statsFig?.focus({ preventScroll: true }); };
+  const an = !quick && onScreen && flyFrom(statsEl.querySelector(".s-box"), r, true);
+  const done = () => { statsEl.hidden = true; statsEl.getAnimations({ subtree: true }).forEach(a => a.cancel()); if (!quick) statsFig?.focus({ preventScroll: true }); };
   if (an) an.finished.then(done, done); else setTimeout(done, 300);
 }
 function picture(item, cls = "") {

@@ -627,6 +627,13 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 .spec-grid dt{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.65;line-height:1.3}
 .spec-grid dd{margin:2px 0 0;font-size:15px;font-weight:500;line-height:1.3}
 .spec-grid .spec-head dd{font-size:17px;font-weight:700}
+.spec-grid>div{position:relative}
+.spec-go{color:inherit;text-decoration:none}
+.spec-grid>div:has(.spec-go) dt{padding-right:18px}
+.spec-go::after{content:"";position:absolute;inset:0}
+.spec-go .go-arr{position:absolute;right:10px;top:6px;font-size:13px;opacity:.45;transition:opacity .2s,translate .2s}
+@media (hover:hover){.spec-grid>div:has(.spec-go):hover{background:color-mix(in srgb,currentColor 7%,transparent)}.spec-grid>div:has(.spec-go):hover .go-arr{opacity:1;translate:3px 0}}
+.spec-go:focus-visible{outline:none}.spec-grid>div:has(.spec-go:focus-visible){outline:2px solid currentColor;outline-offset:-3px}
 .spec-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.spec-link:hover{text-decoration-thickness:2px}
 @media (prefers-color-scheme:dark){.art-link{background:rgba(17,17,17,.8)}}
 /* a video: the still frame with a round play button like the other buttons; no controls, no progress */
