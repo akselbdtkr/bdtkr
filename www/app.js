@@ -129,7 +129,7 @@ const flyFrom = (box, src, back) => {
   return box.animate(back ? k.reverse() : k, { duration: back ? 360 : 420, easing: "cubic-bezier(.2,.7,.2,1)", fill: back ? "forwards" : "none" });
 };
 // after a cell of the statistics has taken you to a section, a back arrow stands where the list button was: it brings the numbers back
-let backBtn = null, backSec = null;
+let backBtn = null, backSec = null, backTop = 0;   // backTop: how far the numbers were scrolled when a cell led away
 function showBack(id) {
   backSec = id;
   if (!backBtn) {
@@ -164,7 +164,7 @@ function openStats(from) {
     statsEl.addEventListener("click", ev => {
       if (ev.target.classList.contains("v-veil") || ev.target.classList.contains("s-wrap")) close();
       // a cell that names a section: let the page go there (the link's own click does that) and get out of the way without flying back
-      else if (ev.target.closest(".spec-go[href^='#']")) { closeStats(true); showBack(ev.target.closest(".spec-go").getAttribute("href").slice(1)); }
+      else if (ev.target.closest(".spec-go[href^='#']")) { backTop = statsEl.querySelector(".s-wrap").scrollTop; closeStats(true); showBack(ev.target.closest(".spec-go").getAttribute("href").slice(1)); }
     });
     statsEl.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); close(); } });
     document.body.append(statsEl);
@@ -173,11 +173,12 @@ function openStats(from) {
   document.body.classList.remove("from-stats");
   haptic();
   statsEl.hidden = false;
-  statsEl.querySelector(".s-wrap").scrollTop = 0;
+  const back = !!from;   // coming back by the back arrow: the same view of the numbers as you left
+  statsEl.querySelector(".s-wrap").scrollTop = back ? backTop : 0;
   document.body.classList.add("viewing", "stats-open");
   const boxEl = statsEl.querySelector(".s-box"), boxR = boxEl.getBoundingClientRect();
   flyFrom(boxEl, from || statsFig?.querySelector(".pic")?.getBoundingClientRect());
-  flyValues(boxR);
+  if (!back) flyValues(boxR);
   requestAnimationFrame(() => statsEl.classList.add("on"));
   statsEl.querySelector(".v-x").focus({ preventScroll: true });
 }
