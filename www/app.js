@@ -128,7 +128,17 @@ const flyFrom = (box, src, back) => {
   const k = [{ transform: `translate(${src.left - to.left}px,${src.top - to.top}px) scale(${src.width / to.width},${src.height / to.height})` }, { transform: "none" }];
   return box.animate(back ? k.reverse() : k, { duration: back ? 360 : 420, easing: "cubic-bezier(.2,.7,.2,1)", fill: back ? "forwards" : "none" });
 };
-function openStats() {
+// after a cell of the statistics has taken you to a section, a back arrow stands where the list button was: it brings the numbers back
+let backBtn = null;
+function showBack() {
+  if (!backBtn) {
+    backBtn = h("button", { class: "back-btn", type: "button", "aria-label": "Tilbake til statistikken", title: "Tilbake til statistikken" }, "←");
+    backBtn.addEventListener("click", () => openStats(backBtn.getBoundingClientRect()));
+    document.body.append(backBtn);
+  }
+  document.body.classList.add("from-stats");
+}
+function openStats(from) {
   const site = DATA_SITE, st = site.stats, pt = site.portrait;
   if (!statsEl) {
     const x = h("button", { class: "v-x", type: "button", "aria-label": "Lukk" });
@@ -153,18 +163,19 @@ function openStats() {
     statsEl.addEventListener("click", ev => {
       if (ev.target.classList.contains("v-veil") || ev.target.classList.contains("s-wrap")) close();
       // a cell that names a section: let the page go there (the link's own click does that) and get out of the way without flying back
-      else if (ev.target.closest(".spec-go")) closeStats(true);
+      else if (ev.target.closest(".spec-go[href^='#']")) { closeStats(true); showBack(); }
     });
     statsEl.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); close(); } });
     document.body.append(statsEl);
   }
   if (statsEl.classList.contains("on")) return;
+  document.body.classList.remove("from-stats");
   haptic();
   statsEl.hidden = false;
   statsEl.querySelector(".s-wrap").scrollTop = 0;
   document.body.classList.add("viewing", "stats-open");
   const boxEl = statsEl.querySelector(".s-box"), boxR = boxEl.getBoundingClientRect();
-  flyFrom(boxEl, statsFig?.querySelector(".pic")?.getBoundingClientRect());
+  flyFrom(boxEl, from || statsFig?.querySelector(".pic")?.getBoundingClientRect());
   flyValues(boxR);
   requestAnimationFrame(() => statsEl.classList.add("on"));
   statsEl.querySelector(".v-x").focus({ preventScroll: true });
