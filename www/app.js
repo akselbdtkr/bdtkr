@@ -96,14 +96,16 @@ const artLink = l => {
 };
 const artList = list => list?.length ? h("div", { class: "art-links" }, list.map(artLink)) : null;
 // facts in a grid with thin lines, like the title block at the foot of an architect's drawing
+// a cell that is a link carries a black arrow, down and to the right, in its bottom right corner
+const goArrow = () => { const a = h("span", { class: "go-arr", "aria-hidden": "true" }); a.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8M12 5.5V12H5.5"/></svg>'; return a; };
 const specGrid = it => h("dl", { class: "spec-grid" },
   it.title && h("div", { class: "spec-head" }, h("dt", {}, it.label || "Fakta"), h("dd", {}, it.title)),
   // a row marked "wide" spans both columns; so does a half row left alone at the end
   // a row can name a section ("go"): the cell then links there
   it.rows.map(([k, v, w, go], n, all) => {
     const half = all.filter(r => r[2] !== "wide"), lone = half.length % 2 && all[n] === half[half.length - 1];   // the last of an odd number of half rows
-    return h("div", { class: w === "wide" || lone ? "wide" : null }, h("dt", {}, k), h("dd", {}, v?.href ? h("a", { ...linkAttrs(v.href), class: "spec-link" }, v.label)
-      : go ? h("a", { href: `#${go}`, class: "spec-go", "aria-label": `${k}: ${v}. Gå til seksjonen` }, v, h("span", { class: "go-arr", "aria-hidden": "true" }, "→")) : v));
+    return h("div", { class: w === "wide" || lone ? "wide" : null }, h("dt", {}, k), h("dd", {}, v?.href ? h("a", { ...linkAttrs(v.href), class: "spec-go" }, v.label, goArrow())
+      : go ? h("a", { href: `#${go}`, class: "spec-go", "aria-label": `${k}: ${v}. Gå til seksjonen` }, v, goArrow()) : v));
   }));
 // an infobox can carry links to articles: they stand above the grid (under pictures and text they come last)
 const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` }, artList(it.articles), specGrid(it));
