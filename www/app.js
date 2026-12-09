@@ -108,7 +108,11 @@ function statsPortrait(fig) {
   fig.classList.add("stats-pic");
   fig.setAttribute("role", "button"); fig.tabIndex = 0;
   fig.setAttribute("aria-label", "Vis tallene"); fig.setAttribute("aria-haspopup", "dialog");
-  fig.append(h("span", { class: "stats-btn", "aria-hidden": "true" }, "Vis statistikk"));
+  // a small round button with an expand mark, like the other round buttons
+  const mark = h("span", { class: "stats-btn", "aria-hidden": "true" });
+  mark.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/></svg>`;
+  fig.append(mark);
+  fig.title = "Vis statistikk";
   fig.addEventListener("click", ev => { if (!ev.target.closest("a")) openStats(); });
   fig.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openStats(); } });
   return fig;

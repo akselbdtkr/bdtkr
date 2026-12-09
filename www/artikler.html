@@ -565,10 +565,8 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 .bleed.cap-below figcaption{bottom:auto;top:calc(100% + 18px)}
 /* the portrait opens like a picture in the viewer, with the numbers beside it */
 .stats-pic{cursor:zoom-in}
-.stats-pic .stats-btn{position:absolute;z-index:2;left:50%;bottom:16px;translate:-50% 6px;display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border:1px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink);font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,translate .3s cubic-bezier(.2,.7,.2,1)}
-.stats-pic:hover .stats-btn,.stats-pic:focus-visible .stats-btn{opacity:1;translate:-50% 0}
-/* on a touch screen there is no hovering: the label stays */
-@media (hover:none){.stats-pic .stats-btn{opacity:1;translate:-50% 0}}
+.stats-pic .stats-btn{position:absolute;z-index:2;right:12px;bottom:12px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:999px;color:var(--ink);transition:scale .2s}
+.stats-pic:hover .stats-btn,.stats-pic:focus-visible .stats-btn{scale:1.08}
 body.stats-open .hero{opacity:0;pointer-events:none}
 .s-lines{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
 .s-wrap>.s-lines{position:absolute}
@@ -601,7 +599,9 @@ body.stats-open .hero{opacity:0;pointer-events:none}
   .s-wrap{align-items:start;padding-top:24px}
   .s-box{height:calc(100svh - 48px);position:sticky;top:0}
 }
-@media (prefers-color-scheme:dark){.stats-pic .stats-btn{background:rgba(17,17,17,.8)}}
+/* buttons lying over a picture or a video: see-through and blurred, lighter in light mode, darker in dark mode */
+.bleed.vid .play,.bleed.vid .snd,.stats-pic .stats-btn{background:rgba(255,255,255,.3)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (prefers-color-scheme:dark){.bleed.vid .play,.bleed.vid .snd,.stats-pic .stats-btn{background:rgba(17,17,17,.3)!important}}
 /* a link to an article: a long button with round ends, a small picture inside the frame on the left, the title and an arrow */
 .art-links{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .art-link{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px 6px 6px;border:1px solid currentColor;border-radius:999px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.85);transition:background-color .2s,color .2s}
@@ -639,7 +639,7 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 /* a video on white paper: no frame of shadow; in dark mode the paper turns dark and the drawing light */
 .bleed.vid.cutout .pic{background:transparent}
 :root:root .bleed.vid.ink .pic{mix-blend-mode:multiply;filter:brightness(1.02)!important}
-@media (prefers-color-scheme:dark){.bleed.vid .play,.bleed.vid .snd{background:rgba(17,17,17,.8)}
+@media (prefers-color-scheme:dark){
   :root:root:root .bleed.vid.ink .pic{filter:invert(.937)!important;mix-blend-mode:normal}}
 </style>
 
