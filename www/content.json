@@ -90,12 +90,14 @@
           "20+"
         ],
         [
-          "Oppdrag",
-          "Betalte klippeoppdrag"
+          "Roller i film",
+          "PA, CA, foto, regi og klipp",
+          "wide"
         ],
         [
-          "Roller i film",
-          "PA, CA, foto, regi og klipp"
+          "Tilgjengelig for",
+          "Journalistikk, portrettintervjuer, redaksjonelt arbeid, grafisk design, merkevare, illustrasjon, kart, foto, film, klipp og somevideoer",
+          "wide"
         ]
       ]
     }
@@ -914,10 +916,6 @@
             [
               "Opptaksdager",
               "20+"
-            ],
-            [
-              "Oppdrag",
-              "Betalte klippeoppdrag"
             ],
             [
               "Roller",
