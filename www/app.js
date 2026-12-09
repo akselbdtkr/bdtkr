@@ -129,8 +129,9 @@ const flyFrom = (box, src, back) => {
   return box.animate(back ? k.reverse() : k, { duration: back ? 360 : 420, easing: "cubic-bezier(.2,.7,.2,1)", fill: back ? "forwards" : "none" });
 };
 // after a cell of the statistics has taken you to a section, a back arrow stands where the list button was: it brings the numbers back
-let backBtn = null;
-function showBack() {
+let backBtn = null, backSec = null;
+function showBack(id) {
+  backSec = id;
   if (!backBtn) {
     backBtn = h("button", { class: "back-btn", type: "button", "aria-label": "Tilbake til statistikken", title: "Tilbake til statistikken" }, "←");
     backBtn.addEventListener("click", () => openStats(backBtn.getBoundingClientRect()));
@@ -163,7 +164,7 @@ function openStats(from) {
     statsEl.addEventListener("click", ev => {
       if (ev.target.classList.contains("v-veil") || ev.target.classList.contains("s-wrap")) close();
       // a cell that names a section: let the page go there (the link's own click does that) and get out of the way without flying back
-      else if (ev.target.closest(".spec-go[href^='#']")) { closeStats(true); showBack(); }
+      else if (ev.target.closest(".spec-go[href^='#']")) { closeStats(true); showBack(ev.target.closest(".spec-go").getAttribute("href").slice(1)); }
     });
     statsEl.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); close(); } });
     document.body.append(statsEl);
@@ -770,6 +771,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     }
     // the section colour is strong only at the very edge, so the navigation stays dark
     if (phone()) foldList(now); else listBtn.classList.toggle("on", now >= 0);
+    // the way back to the statistics holds only in the section a cell of them led to; elsewhere the list button is back
+    if (backSec && document.body.classList.contains("from-stats") && !document.body.classList.contains("viewing") && !anim && sections[now]?.id !== backSec) { document.body.classList.remove("from-stats"); backSec = null; }
     logUpdate(y, now);
     // the arrow in the direction you scroll gets a thicker outline when you scroll nearly fast enough to jump
     const v = anim ? 0 : (y - lastY) / dt;
