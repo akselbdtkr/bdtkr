@@ -565,8 +565,6 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 .bleed.cap-below figcaption{bottom:auto;top:calc(100% + 18px)}
 /* the portrait opens like a picture in the viewer, with the numbers beside it */
 .stats-pic{cursor:zoom-in}
-.stats-pic .stats-btn{position:absolute;z-index:2;right:12px;bottom:12px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:999px;color:var(--ink);transition:scale .2s}
-.stats-pic:hover .stats-btn,.stats-pic:focus-visible .stats-btn{scale:1.08}
 body.stats-open .hero{opacity:0;pointer-events:none}
 .s-lines{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
 .s-wrap>.s-lines{position:absolute}
@@ -605,8 +603,8 @@ body.stats-open .hero{opacity:0;pointer-events:none}
   .s-box{height:calc(100svh - 48px);position:sticky;top:0}
 }
 /* buttons lying over a picture or a video: see-through and blurred, lighter in light mode, darker in dark mode */
-.bleed.vid .play,.bleed.vid .snd,.stats-pic .stats-btn{background:rgba(255,255,255,.3)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-@media (prefers-color-scheme:dark){.bleed.vid .play,.bleed.vid .snd,.stats-pic .stats-btn{background:rgba(17,17,17,.3)!important}}
+.bleed.vid .play,.bleed.vid .snd{background:rgba(255,255,255,.3)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (prefers-color-scheme:dark){.bleed.vid .play,.bleed.vid .snd{background:rgba(17,17,17,.3)!important}}
 /* a link to an article: a long button with round ends, a small picture inside the frame on the left, the title and an arrow */
 .art-links{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .specs .art-links{margin:0 0 14px}
