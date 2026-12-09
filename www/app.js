@@ -155,8 +155,6 @@ function openStats(from) {
     statsEl = h("div", { class: "stats-view", role: "dialog", "aria-modal": "true", "aria-labelledby": "stats-t", hidden: "", "--vc": pt.tint, "--tint": pt.tint },
       h("div", { class: "v-veil" }),
       h("div", { class: "s-wrap" },
-        // the lines live in the scrolling layer, so they stay with the values when the page of numbers scrolls
-        (() => { const v = document.createElementNS("http://www.w3.org/2000/svg", "svg"); v.setAttribute("class", "s-lines"); v.setAttribute("aria-hidden", "true"); return v; })(),
         h("div", { class: "s-box", "--ar": (pt.width / pt.height).toFixed(4) },
           h("img", { class: "v-glow", src: pt.src, alt: "", "aria-hidden": "true" }),
           h("img", { class: "v-img", src: pt.src, alt: pt.alt || "", draggable: "false" })),
@@ -191,11 +189,9 @@ function openStats(from) {
   requestAnimationFrame(() => statsEl.classList.add("on"));
   statsEl.querySelector(".v-x").focus({ preventScroll: true });
 }
-// the values come out from around the picture to their places, each drawing a thin line behind it from the picture; the lines fade
+// the values come out from around the picture to their places
 function flyValues(box) {
-  const grids = statsEl.querySelector(".s-grids"), svg = statsEl.querySelector(".s-lines"), wrap = statsEl.querySelector(".s-wrap");
-  svg.replaceChildren();
-  svg.style.height = `${wrap.scrollHeight}px`;   // the page of numbers is opened at its top, so screen and layer agree
+  const grids = statsEl.querySelector(".s-grids");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   grids.classList.add("assembling");
   const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
@@ -206,32 +202,17 @@ function flyValues(box) {
     return [cx + dx * t, cy + dy * t];
   };
   const cells = [...grids.querySelectorAll("dl > div")];
-  const NS = "http://www.w3.org/2000/svg";
   let left = cells.length;
   cells.forEach((cell, i) => {
     const r = cell.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
     const [ox, oy] = edge(tx, ty);
-    const line = document.createElementNS(NS, "line");
-    line.setAttribute("x1", ox); line.setAttribute("y1", oy); line.setAttribute("x2", ox); line.setAttribute("y2", oy);
-    svg.append(line);
     const an = cell.animate([
       { transform: `translate(${ox - tx}px,${oy - ty}px) scale(.35)`, opacity: 0 },
       { opacity: 1, offset: .25 },
       { transform: "none", opacity: 1 }],
       { duration: 720, delay: 260 + i * 35, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
-    const follow = () => {
-      if (an.playState !== "running" && an.playState !== "pending" && an.playState !== "paused") return;
-      const q = cell.getBoundingClientRect();
-      if (an.currentTime > 260 + i * 35) { line.setAttribute("x2", Math.min(Math.max(ox, q.left), q.right)); line.setAttribute("y2", Math.min(Math.max(oy, q.top), q.bottom)); }
-      requestAnimationFrame(follow);
-    };
-    requestAnimationFrame(follow);
-    an.finished.then(() => {
-      line.setAttribute("x2", Math.min(Math.max(ox, r.left), r.right)); line.setAttribute("y2", Math.min(Math.max(oy, r.top), r.bottom));
-      line.classList.add("gone");
-      setTimeout(() => line.remove(), 900);
-      if (--left === 0) grids.classList.remove("assembling");
-    }, () => line.remove());
+    const done = () => { if (--left === 0) grids.classList.remove("assembling"); };
+    an.finished.then(done, done);
   });
 }
 // a page link to «#statistikk» opens the statistics, as the portrait does
