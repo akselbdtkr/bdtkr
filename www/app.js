@@ -101,7 +101,7 @@ const specGrid = it => h("dl", { class: "spec-grid" },
   // a row marked "wide" spans both columns; so does a half row left alone at the end
   it.rows.map(([k, v, w], n, all) => {
     const half = all.filter(r => r[2] !== "wide"), lone = half.length % 2 && all[n] === half[half.length - 1];   // the last of an odd number of half rows
-    return h("div", { class: w === "wide" || lone ? "wide" : null }, h("dt", {}, k), h("dd", {}, v));
+    return h("div", { class: w === "wide" || lone ? "wide" : null }, h("dt", {}, k), h("dd", {}, v?.href ? h("a", { ...linkAttrs(v.href), class: "spec-link" }, v.label) : v));
   }));
 // an infobox can carry links to articles: they stand above the grid (under pictures and text they come last)
 const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` }, artList(it.articles), specGrid(it));
