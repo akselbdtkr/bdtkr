@@ -41,6 +41,20 @@
       "title": "I tall",
       "groups": [
         {
+          "title": "På tur",
+          "label": "Eventyr",
+          "rows": [
+            [
+              "Lengste haiketur",
+              "Oslo – Tromsø"
+            ],
+            [
+              "Lengste gåtur",
+              "Bulgaria på tvers"
+            ]
+          ]
+        },
+        {
           "title": "Skriving",
           "label": "Journalistikk",
           "rows": [
