@@ -96,10 +96,117 @@ const artLink = l => {
 };
 const artList = list => list?.length ? h("div", { class: "art-links" }, list.map(artLink)) : null;
 // facts in a grid with thin lines, like the title block at the foot of an architect's drawing
-const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` },
-  h("dl", { class: "spec-grid" },
-    it.title && h("div", { class: "spec-head" }, h("dt", {}, it.label || "Fakta"), h("dd", {}, it.title)),
-    it.rows.map(([k, v], n) => h("div", { class: n === it.rows.length - 1 && it.rows.length % 2 ? "wide" : null }, h("dt", {}, k), h("dd", {}, v)))));
+const specGrid = it => h("dl", { class: "spec-grid" },
+  it.title && h("div", { class: "spec-head" }, h("dt", {}, it.label || "Fakta"), h("dd", {}, it.title)),
+  it.rows.map(([k, v], n) => h("div", { class: n === it.rows.length - 1 && it.rows.length % 2 ? "wide" : null }, h("dt", {}, k), h("dd", {}, v))));
+const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` }, specGrid(it));
+// the portrait opens like a picture in the viewer, only with my numbers beside it instead of a caption:
+// the same grids as in the rooms, gathered in one place
+let statsEl = null, statsFig = null, DATA_SITE = null;
+function statsPortrait(fig) {
+  statsFig = fig;
+  fig.classList.add("stats-pic");
+  fig.setAttribute("role", "button"); fig.tabIndex = 0;
+  fig.setAttribute("aria-label", "Vis tallene"); fig.setAttribute("aria-haspopup", "dialog");
+  fig.append(h("span", { class: "stats-btn", "aria-hidden": "true" }, "Vis statistikk"));
+  fig.addEventListener("click", ev => { if (!ev.target.closest("a")) openStats(); });
+  fig.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openStats(); } });
+  return fig;
+}
+const flyFrom = (box, src, back) => {
+  const to = box.getBoundingClientRect();
+  if (!src || !src.width || !to.width) return null;
+  const k = [{ transform: `translate(${src.left - to.left}px,${src.top - to.top}px) scale(${src.width / to.width},${src.height / to.height})` }, { transform: "none" }];
+  return box.animate(back ? k.reverse() : k, { duration: back ? 360 : 420, easing: "cubic-bezier(.2,.7,.2,1)", fill: back ? "forwards" : "none" });
+};
+function openStats() {
+  const site = DATA_SITE, st = site.stats, pt = site.portrait;
+  if (!statsEl) {
+    const x = h("button", { class: "v-x", type: "button", "aria-label": "Lukk" });
+    x.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1L13 13M13 1L1 13"/></svg>';
+    statsEl = h("div", { class: "stats-view", role: "dialog", "aria-modal": "true", "aria-labelledby": "stats-t", hidden: "", "--vc": pt.tint, "--tint": pt.tint },
+      h("div", { class: "v-veil" }),
+      h("div", { class: "s-wrap" },
+        // the lines live in the scrolling layer, so they stay with the values when the page of numbers scrolls
+        (() => { const v = document.createElementNS("http://www.w3.org/2000/svg", "svg"); v.setAttribute("class", "s-lines"); v.setAttribute("aria-hidden", "true"); return v; })(),
+        h("div", { class: "s-box", "--ar": (pt.width / pt.height).toFixed(4) },
+          h("img", { class: "v-glow", src: pt.src, alt: "", "aria-hidden": "true" }),
+          h("img", { class: "v-img", src: pt.src, alt: pt.alt || "", draggable: "false" })),
+        h("div", { class: "s-panel" },
+          h("h2", { id: "stats-t" }, st.title || "I tall"),
+          st.lead && h("p", { class: "s-lead" }, st.lead),
+          h("div", { class: "s-grids" }, st.groups.map(g => specGrid({ ...g, label: g.label || "" }))))),
+      x);
+    const close = () => closeStats();
+    x.addEventListener("click", close);
+    statsEl.addEventListener("click", ev => { if (ev.target.classList.contains("v-veil") || ev.target.classList.contains("s-wrap")) close(); });
+    statsEl.addEventListener("keydown", ev => { if (ev.key === "Escape") { ev.preventDefault(); close(); } });
+    document.body.append(statsEl);
+  }
+  if (statsEl.classList.contains("on")) return;
+  haptic();
+  statsEl.hidden = false;
+  statsEl.querySelector(".s-wrap").scrollTop = 0;
+  document.body.classList.add("viewing", "stats-open");
+  const boxEl = statsEl.querySelector(".s-box"), boxR = boxEl.getBoundingClientRect();
+  flyFrom(boxEl, statsFig?.querySelector(".pic")?.getBoundingClientRect());
+  flyValues(boxR);
+  requestAnimationFrame(() => statsEl.classList.add("on"));
+  statsEl.querySelector(".v-x").focus({ preventScroll: true });
+}
+// the values come out from around the picture to their places, each drawing a thin line behind it from the picture; the lines fade
+function flyValues(box) {
+  const grids = statsEl.querySelector(".s-grids"), svg = statsEl.querySelector(".s-lines"), wrap = statsEl.querySelector(".s-wrap");
+  svg.replaceChildren();
+  svg.style.height = `${wrap.scrollHeight}px`;   // the page of numbers is opened at its top, so screen and layer agree
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  grids.classList.add("assembling");
+  const cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+  // where a ray from the middle of the picture towards (x, y) leaves the picture
+  const edge = (x, y) => {
+    const dx = x - cx, dy = y - cy;
+    const t = Math.min(dx ? box.width / 2 / Math.abs(dx) : Infinity, dy ? box.height / 2 / Math.abs(dy) : Infinity);
+    return [cx + dx * t, cy + dy * t];
+  };
+  const cells = [...grids.querySelectorAll("dl > div")];
+  const NS = "http://www.w3.org/2000/svg";
+  let left = cells.length;
+  cells.forEach((cell, i) => {
+    const r = cell.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    const [ox, oy] = edge(tx, ty);
+    const line = document.createElementNS(NS, "line");
+    line.setAttribute("x1", ox); line.setAttribute("y1", oy); line.setAttribute("x2", ox); line.setAttribute("y2", oy);
+    svg.append(line);
+    const an = cell.animate([
+      { transform: `translate(${ox - tx}px,${oy - ty}px) scale(.35)`, opacity: 0 },
+      { opacity: 1, offset: .25 },
+      { transform: "none", opacity: 1 }],
+      { duration: 720, delay: 260 + i * 35, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+    const follow = () => {
+      if (an.playState !== "running" && an.playState !== "pending" && an.playState !== "paused") return;
+      const q = cell.getBoundingClientRect();
+      if (an.currentTime > 260 + i * 35) { line.setAttribute("x2", Math.min(Math.max(ox, q.left), q.right)); line.setAttribute("y2", Math.min(Math.max(oy, q.top), q.bottom)); }
+      requestAnimationFrame(follow);
+    };
+    requestAnimationFrame(follow);
+    an.finished.then(() => {
+      line.setAttribute("x2", Math.min(Math.max(ox, r.left), r.right)); line.setAttribute("y2", Math.min(Math.max(oy, r.top), r.bottom));
+      line.classList.add("gone");
+      setTimeout(() => line.remove(), 900);
+      if (--left === 0) grids.classList.remove("assembling");
+    }, () => line.remove());
+  });
+}
+function closeStats() {
+  if (!statsEl || !statsEl.classList.contains("on")) return;
+  statsEl.classList.remove("on");
+  document.body.classList.remove("viewing", "stats-open");
+  const r = statsFig?.querySelector(".pic")?.getBoundingClientRect();
+  const onScreen = r && r.bottom > 0 && r.top < innerHeight;
+  const an = onScreen && flyFrom(statsEl.querySelector(".s-box"), r, true);
+  const done = () => { statsEl.hidden = true; statsEl.getAnimations({ subtree: true }).forEach(a => a.cancel()); statsFig?.focus({ preventScroll: true }); };
+  if (an) an.finished.then(done, done); else setTimeout(done, 300);
+}
 function picture(item, cls = "") {
   const deep = !item.flat && item.glow !== false && item.size !== "s";
   return h("figure", { class: `bleed ${item.width && item.height && item.width <= item.height ? "tall" : "wide"} ${deep ? "deep" : ""} ${item.flat ? "flat" : ""} ${item.cutout ? "cutout" : ""} ${cls}`.trim(), "--tint": item.tint, "--tilt": item.tilt != null ? `${item.tilt}deg` : null, "--jx": item.jx, "--jy": item.jy, "--ar": item.width && item.height ? (item.width / item.height).toFixed(4) : null },
@@ -154,6 +261,7 @@ function svgWake() {
 }
 function render(data) {
   const { site, sections } = data;
+  DATA_SITE = site;
   // SVG filters: the water around the diving bell and the glass of the buttons bend what lies under them
   // (browsers that can filter what is behind an element with an SVG filter; others show the rings and a blur only)
   if (!document.getElementById("fx")) document.body.insertAdjacentHTML("afterbegin", `<svg id="fx" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -185,7 +293,7 @@ function render(data) {
           return f;
         }))
       : h("div", { class: "hero-col" },
-    picture({ ...site.portrait, size: "l", glow: true }),
+    site.stats ? statsPortrait(picture({ ...site.portrait, size: "l", glow: true })) : picture({ ...site.portrait, size: "l", glow: true }),
     h("div", { class: "hero-text" },
       // the name, one word to a line, sized so the widest of them spans the column (see fitName)
       // the title, one line to a line (the name where no title is given), sized so the widest line spans the column

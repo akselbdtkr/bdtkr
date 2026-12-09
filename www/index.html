@@ -563,6 +563,45 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 }
 /* a caption that would come too near the top of the screen stands under its picture instead */
 .bleed.cap-below figcaption{bottom:auto;top:calc(100% + 18px)}
+/* the portrait opens like a picture in the viewer, with the numbers beside it */
+.stats-pic{cursor:zoom-in}
+.stats-pic .stats-btn{position:absolute;z-index:2;left:50%;bottom:16px;translate:-50% 6px;display:inline-flex;align-items:center;min-height:40px;padding:8px 18px;border:1px solid var(--ink);border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink);font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,translate .3s cubic-bezier(.2,.7,.2,1)}
+.stats-pic:hover .stats-btn,.stats-pic:focus-visible .stats-btn{opacity:1;translate:-50% 0}
+/* on a touch screen there is no hovering: the label stays */
+@media (hover:none){.stats-pic .stats-btn{opacity:1;translate:-50% 0}}
+body.stats-open .hero{opacity:0;pointer-events:none}
+.s-lines{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.s-wrap>.s-lines{position:absolute}
+.s-lines line{stroke:var(--ink);stroke-width:1;opacity:.55;transition:opacity .8s ease}
+.s-lines line.gone{opacity:0}
+.s-grids dl{transition:border-color .5s}
+.s-grids.assembling dl{border-color:transparent}
+.stats-view{position:fixed;inset:0;z-index:40;color:var(--ink);overscroll-behavior:contain}
+.stats-view[hidden]{display:none}
+.stats-view.on .v-veil{opacity:1}
+.stats-view .v-veil{cursor:zoom-out}
+.stats-view .v-x{z-index:3}
+.stats-view .v-img{cursor:default;height:100%}
+.stats-view.on .v-x{opacity:1}
+.s-wrap{position:absolute;inset:0;display:grid;grid-template-columns:auto minmax(0,40rem);align-items:center;justify-content:center;gap:clamp(24px,5vw,72px);padding:clamp(64px,9svh,96px) var(--gr) clamp(32px,7svh,72px) var(--gl);overflow:auto;cursor:zoom-out}
+.s-box{position:relative;height:min(78svh,calc((100vw - var(--gl) - var(--gr)) * .4 / var(--ar)));aspect-ratio:var(--ar);transform-origin:0 0;cursor:default}
+.s-panel{cursor:default;max-height:100%;position:relative;z-index:3}
+.s-panel h2,.s-lead{opacity:0;transition:opacity .4s .15s}
+.stats-view.on .s-panel h2,.stats-view.on .s-lead{opacity:1}
+.stats-view:not(.on) .s-grids{opacity:0;transition:opacity .25s}
+.s-panel h2{font-size:clamp(28px,3.4vw,44px);line-height:1;margin:0 0 18px;font-weight:700;letter-spacing:-.01em}
+.s-lead{margin:-6px 0 18px;font-size:16px}
+.s-grids{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:16px;align-items:start}
+@media (max-width:760px){
+  .s-wrap{grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;padding:calc(env(safe-area-inset-top,0px) + 80px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 40px) var(--gl)}
+  .s-box{height:auto;width:min(72vw,46svh * var(--ar));justify-self:center}
+  .s-grids{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:761px) and (max-height:500px){
+  .s-wrap{align-items:start;padding-top:24px}
+  .s-box{height:calc(100svh - 48px);position:sticky;top:0}
+}
+@media (prefers-color-scheme:dark){.stats-pic .stats-btn{background:rgba(17,17,17,.8)}}
 /* a link to an article: a long button with round ends, a small picture inside the frame on the left, the title and an arrow */
 .art-links{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .art-link{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px 6px 6px;border:1px solid currentColor;border-radius:999px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.85);transition:background-color .2s,color .2s}
@@ -615,6 +654,7 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 <p><a href="artikler.html">Artikler</a> · <a href="CV_Aksel.pdf">Last ned CV</a></p>
 <nav><ul><li><a href="#def">De ensidiges forlag</a></li><li><a href="#signalen">Signalen</a></li><li><a href="#dbs">Den Beste Sykkel</a></li><li><a href="#journalist">Journalistikk</a></li><li><a href="#film">Film</a></li><li><a href="#design">Illustrasjon og design</a></li><li><a href="#kart">Kart</a></li></ul></nav>
 <figure><img src="media/side-meg-dress.webp" alt="Bilde av Aksel" width="1440" height="1800" loading="lazy"></figure>
+<section><h2>I tall</h2><h3>Skriving</h3><dl><dt>Artikler</dt><dd>50+</dd><dt>Aviser og tidsskrift</dt><dd>7</dd><dt>Portrettintervjuer</dt><dd>10+</dd></dl><h3>Signalen</h3><dl><dt>Opplag</dt><dd>4000–6000</dd><dt>Bidragsytere</dt><dd>4 → 15+</dd><dt>Artikler jeg har skrevet</dt><dd>30</dd></dl><h3>De ensidiges forlag</h3><dl><dt>Abonnenter per lansering 12. des</dt><dd>38</dd><dt>Utgis</dt><dd>Annenhver uke</dd></dl><h3>Film</h3><dl><dt>Kortfilmer</dt><dd>4</dd><dt>Somevideoer</dt><dd>50+</dd><dt>Opptaksdager</dt><dd>20+</dd><dt>Oppdrag</dt><dd>Betalte klippeoppdrag</dd><dt>Roller</dt><dd>PA, CA, foto, regi og klipp</dd></dl></section>
 </header>
 <main>
 <section id="def"><h2>De ensidiges forlag</h2>
@@ -708,7 +748,7 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 <p>Journalist siden 2021. Jeg har jobbet i Akershus Amtstidene og skrevet for Ballade, Kysten, Glåmdalen og Avisa Hordaland. Nå skriver jeg også for Signalen og De ensidige.</p>
 <p><a href="artikler.html#dykking">På reise til fjordbunnen</a></p>
 <figure><img src="media/bilder-amta-1.webp" alt="Bilde for Amta" width="1440" height="1440" loading="lazy"></figure>
-<dl><dt>Fakta</dt><dd>Journalistikk</dd><dt>Aviser og tidsskrift jeg har levert til</dt><dd>7</dd><dt>Portrettintervjuer</dt><dd>10+</dd></dl>
+<dl><dt>Fakta</dt><dd>Journalistikk</dd><dt>Artikler</dt><dd>50+</dd><dt>Aviser og tidsskrift jeg har levert til</dt><dd>7</dd><dt>Portrettintervjuer</dt><dd>10+</dd></dl>
 <figure><img src="media/bilder-amta-2.webp" alt="Bilde for Amta" width="1440" height="1440" loading="lazy"></figure>
 <figure><img src="media/bilder-amta-3.webp" alt="Bilde for Amta" width="1440" height="1440" loading="lazy"></figure>
 </section>
