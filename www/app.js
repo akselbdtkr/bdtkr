@@ -456,6 +456,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     nav, thumbs: [...nav.querySelectorAll(".thumb")], marks: [...nav.querySelectorAll(".pm")], links: [...nav.querySelectorAll("a:not(.home-mark)")],
   }));
   let vw = 0, vh = 0, G = 24, raf = 0, active = -2, frozen = false, last = 0, lastY = scrollY, hotDown = 0, hotUp = 0, spin = 0, spinDir = 1, load = 0;
+  let quietList = false;   // the list was used to go to another room: it keeps away until you scroll on or call it back
   let anim = null, idle = 0;           // the running jump animation; the list's fade timer
   let markFor = -1, markTail = null;
   let loopTop = 1e9;
@@ -767,7 +768,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (scrolled && !phone()) {
       scrolled = false;
       // two steps: first only the room you are in stays in the list (the others fade), then the whole list goes
-      if (listHere(y, now)) { showList(); index.classList.toggle("focus", now >= 0 && !!secs[now] && y - secs[now].top >= vh * 0.2); }
+      if (quietList && !anim && !listHere(y, now)) quietList = false;   // once you have scrolled on from where you landed, as usual
+      if (quietList) clearTimeout(idle);   // held as it is: the entry while jumping, faded once landed
+      else if (listHere(y, now)) { showList(); index.classList.toggle("focus", now >= 0 && !!secs[now] && y - secs[now].top >= vh * 0.2); }
       else if (!index.matches(":hover, :focus-within")) { clearTimeout(idle); index.classList.add("faded"); }
     }
     // the section colour is strong only at the very edge, so the navigation stays dark
@@ -894,7 +897,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // ---------- inside the rooms the list fades when you scroll, and after 5 s; a quick mouse movement brings it back ----------
   // where the list stays: outside the rooms, and in the first stretch of each room
   // on a wide screen the list stays at the start of a room until the room's first text has nearly reached it
-  const listRight = () => Math.max(0, ...[...index.querySelectorAll("a")].map(a => a.getBoundingClientRect().right));
+  const listRight = () => Math.max(0, ...[...index.querySelectorAll(index.classList.contains("focus") ? 'a[aria-current="true"] > *' : "a")].map(a => a.getBoundingClientRect().right));
   const listHere = (y, now) => now < 0 || !secs[now] || y - secs[now].top < vh * 0.2 ||
     (!phone() && (() => { const hd = secs[now].el.querySelector(".head"); return !!hd && hd.getBoundingClientRect().left > listRight() + 24; })());
   function showList() {
@@ -913,7 +916,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const v = dt > 0 && dt < 100 ? Math.hypot(ev.movementX, ev.movementY) / dt : 0;
     if (!index.classList.contains("faded") || v < 1.2 || drag) return;
     const r = index.getBoundingClientRect();
-    if (ev.clientX < r.right + 80 && ev.clientY > r.top - 80 && ev.clientY < r.bottom + 80) showList();
+    if (ev.clientX < r.right + 80 && ev.clientY > r.top - 80 && ev.clientY < r.bottom + 80) { quietList = false; showList(); }
   });
   // the button bottom left: on a phone it opens the list from the side; on a laptop it brings the list back
   listBtn.addEventListener("click", () => {
@@ -927,7 +930,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       index.style.setProperty("--or", `${Math.ceil(Math.hypot(Math.max(ox - ir.left, ir.right - ox), Math.max(oy - ir.top, ir.bottom - oy)) + 60)}px`);
       index.querySelectorAll("li").forEach((li, n) => li.style.setProperty("--i", n));
       document.body.classList.toggle("nav-open", open); listBtn.setAttribute("aria-expanded", open);
-    } else showList();
+    } else { quietList = false; showList(); }
   });
   // on a phone the list opens as a circle with soft edges growing out of the button, and closes back into it.
   // Driven frame by frame from here, whatever closes or opens the list (it follows body.nav-open).
@@ -962,7 +965,18 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (open !== wasOpen && phone()) runMask(open);
     wasOpen = open;
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  index.addEventListener("click", ev => { if (ev.target.closest("a")) { document.body.classList.remove("nav-open"); listBtn.setAttribute("aria-expanded", "false"); } });
+  index.addEventListener("click", ev => {
+    const a = ev.target.closest("a"); if (!a) return;
+    document.body.classList.remove("nav-open"); listBtn.setAttribute("aria-expanded", "false");
+    // wide screen: off to another room, the list fades and stays away there (the room you are in: it stays)
+    const id = (a.getAttribute("href") || "").slice(1);
+    if (!phone() && id && secs.some(s => s.el.id === id) && id !== secs[active]?.el.id) {
+      // only the room's entry stays while the page goes there, so you see the marker move; a moment after landing the list fades
+      quietList = true; a.blur(); clearTimeout(idle); index.classList.add("focus");
+      const settle = () => { if (!quietList) return; if (anim) { setTimeout(settle, 100); return; } setTimeout(() => { if (quietList) index.classList.add("faded"); }, 700); };
+      setTimeout(settle, 100);
+    }
+  });
   function foldList(now) {
     // the list under the portrait stays in the page and scrolls away with it; the button bottom left
     // comes in once you are inside the first room
