@@ -155,6 +155,8 @@ h1{font-size:clamp(36px,4vw,60px);line-height:1;letter-spacing:-.03em;margin:0;f
 .index{position:fixed;z-index:5;left:var(--gl);top:calc(env(safe-area-inset-top,0px) + var(--g) + 64px);color:var(--ink);transition:opacity .35s,color .3s}
 /* laptop: the list sits in the vertical middle of the screen */
 @media (min-width:761px){.index{top:50%;transform:translateY(-50%) scale(var(--ls,1));transform-origin:0 50%}}
+/* wide screen: the list slides a little to the left as it fades, out of the way of the room's first text */
+@media (min-width:761px){html .index{transition:opacity .35s,color .3s,translate .45s cubic-bezier(.2,.7,.2,1)}.index.faded{translate:-24px 0}}
 .index.faded{opacity:0;pointer-events:none}
 .index.faded *{pointer-events:none!important}
 .index-bg{position:fixed;z-index:4;left:0;top:0;bottom:0;width:calc(var(--gl) + var(--list-w,18vw) + 72px);pointer-events:none;opacity:0;transform:translateX(-40px);transition:opacity .45s ease,transform .45s ease;

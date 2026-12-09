@@ -892,7 +892,10 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
 
   // ---------- inside the rooms the list fades when you scroll, and after 5 s; a quick mouse movement brings it back ----------
   // where the list stays: outside the rooms, and in the first stretch of each room
-  const listHere = (y, now) => now < 0 || !secs[now] || y - secs[now].top < vh * 0.2;
+  // on a wide screen the list stays at the start of a room until the room's first text has nearly reached it
+  const listRight = () => Math.max(0, ...[...index.querySelectorAll("a")].map(a => a.getBoundingClientRect().right));
+  const listHere = (y, now) => now < 0 || !secs[now] || y - secs[now].top < vh * 0.2 ||
+    (!phone() && (() => { const hd = secs[now].el.querySelector(".head"); return !!hd && hd.getBoundingClientRect().left > listRight() + 24; })());
   function showList() {
     if (phone()) return;
     index.classList.remove("faded");
