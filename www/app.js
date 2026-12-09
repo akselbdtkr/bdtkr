@@ -129,12 +129,20 @@ const flyFrom = (box, src, back) => {
   return box.animate(back ? k.reverse() : k, { duration: back ? 360 : 420, easing: "cubic-bezier(.2,.7,.2,1)", fill: back ? "forwards" : "none" });
 };
 // after a cell of the statistics has taken you to a section, a back arrow stands where the list button was: it brings the numbers back
+// the live outline of a round button: a path in an svg laid over its border
+const ringOn = btn => {
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "ring"); svg.setAttribute("aria-hidden", "true"); svg.append(path); btn.append(svg);
+  return path;
+};
+let backRing = null;
 let backBtn = null, backSec = null, backTop = 0;   // backTop: how far the numbers were scrolled when a cell led away
 function showBack(id) {
   backSec = id;
   if (!backBtn) {
     backBtn = h("button", { class: "back-btn", type: "button", "aria-label": "Tilbake til statistikken", title: "Tilbake til statistikken" }, "←");
     backBtn.addEventListener("click", () => openStats(backBtn.getBoundingClientRect()));
+    backRing = ringOn(backBtn);
     document.body.append(backBtn);
   }
   document.body.classList.add("from-stats");
@@ -177,7 +185,7 @@ function openStats(from) {
   statsEl.querySelector(".s-wrap").scrollTop = back ? backTop : 0;
   document.body.classList.add("viewing", "stats-open");
   const boxEl = statsEl.querySelector(".s-box"), boxR = boxEl.getBoundingClientRect();
-  flyFrom(boxEl, from || statsFig?.querySelector(".pic")?.getBoundingClientRect());
+  // the picture is simply there when the numbers open (no flight from the portrait: it disturbed)
   if (!back) flyValues(boxR);
   requestAnimationFrame(() => statsEl.classList.add("on"));
   statsEl.querySelector(".v-x").focus({ preventScroll: true });
@@ -465,7 +473,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const lists = [index, hero.querySelector(".index-flow")].map(nav => ({
     nav, thumbs: [...nav.querySelectorAll(".thumb")], marks: [...nav.querySelectorAll(".pm")], links: [...nav.querySelectorAll("a")],
   }));
-  let vw = 0, vh = 0, G = 24, raf = 0, active = -2, frozen = false, last = 0, lastY = scrollY, hotDown = 0, hotUp = 0, spin = 0, load = 0;
+  let vw = 0, vh = 0, G = 24, raf = 0, active = -2, frozen = false, last = 0, lastY = scrollY, hotDown = 0, hotUp = 0, spin = 0, spinDir = 1, load = 0;
   let anim = null, idle = 0;           // the running jump animation; the list's fade timer
   let markFor = -1, markTail = null;
   let loopTop = 1e9;
@@ -574,6 +582,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const vhProbe = h("div", { "aria-hidden": "true", style: "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none" });
   document.body.append(vhProbe);
   const screenH = () => vhProbe.offsetHeight || window.innerHeight;
+  // the safe areas: its height is the bottom one now, its width the top one (a phone with a notch or an island has a home bar too)
+  const safeProbe = h("div", { "aria-hidden": "true", style: "position:fixed;top:0;left:0;width:env(safe-area-inset-top,0px);height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none" });
+  document.body.append(safeProbe);
   // on a phone the text and pictures in a room end about a centimetre above the buttons at the bottom, measured
   // with Safari's toolbar hidden (the room is then the whole screen, 100lvh). The buttons are fixed to the bottom
   // of the window, so their distance from it is the same whether the toolbar is out or not.
@@ -585,7 +596,11 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const st = document.querySelector(".stage"), tr = st && st.querySelector(".track");
     const b = listBtn.getBoundingClientRect();
     if (!tr || !b.height) return;
-    const fromBottom = window.innerHeight - b.top;               // the top of the buttons, from the bottom of the window
+    // the top of the buttons, from the bottom of the window. Safari gives the phone's bottom safe area (the strip of the
+    // home bar, about 34 px) only while its toolbar is hidden, and the buttons then rise by as much: measured as if
+    // that strip were always there, so the pictures and text keep one size when the toolbar comes and goes
+    const safe = safeProbe.getBoundingClientRect(), safeB = safe.height, notch = safe.width > 0;
+    const fromBottom = window.innerHeight - b.top - safeB + (notch ? Math.max(safeB, 34) : safeB);
     const pb = Math.max(0, Math.round(fromBottom + CLEAR)), limit = st.offsetHeight - pb;
     const pt = parseFloat(getComputedStyle(tr).paddingTop) || 0;
     R.setProperty("--pb", `${pb}px`);
@@ -777,13 +792,17 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     logUpdate(y, now);
     // the arrow in the direction you scroll gets a thicker outline when you scroll nearly fast enough to jump
     const v = anim ? 0 : (y - lastY) / dt;
-    // phone: a short thicker stretch of the list button's outline runs round it while the page moves, as if loading
-    if (phone()) {
-      const dy = Math.abs(y - lastY);
-      spin = (spin + dy * 0.2 + (load > 0.02 ? dt * 0.03 : 0)) % 360;   // slow and calm
+    // phone: a short thicker stretch of the list button's outline runs round it while the page moves, as if loading;
+    // the back arrow to the statistics has it too, on every screen. Clockwise going on, anticlockwise going back
+    const backOn = backRing && document.body.classList.contains("from-stats");
+    if (phone() || backOn) {
+      const d = y - lastY, dy = Math.abs(d);
+      if (dy > 0.5) spinDir = Math.sign(d);
+      spin = (((spin + d * 0.2 + (load > 0.02 ? spinDir * dt * 0.03 : 0)) % 360) + 360) % 360;   // slow and calm
       load = dy > 0.5 ? Math.min(1, load + dt / 120) : load * Math.pow(0.9, dt / 16);
       if (load < 0.01) load = 0; else moving = true;
-      drawRing(spin / 360, load);
+      if (phone()) drawRing(listBtn, ringPath, spin / 360, load);
+      if (backRing) drawRing(backBtn, backRing, spin / 360, backOn ? load : 0);
     }
     lastY = y;
     const heat = (h0, want) => { const h1 = want > h0 ? h0 + (want - h0) * 0.5 : h0 * Math.pow(0.9, dt / 16); return h1 < 0.01 ? 0 : h1; };
@@ -797,13 +816,10 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (moving) raf = requestAnimationFrame(frame); else last = 0;
   }
   // the stretch is drawn as one shape whose thickness swells in the middle and narrows to the outline at both ends
-  const ringPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  const ringSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  ringSvg.setAttribute("class", "ring"); ringSvg.setAttribute("aria-hidden", "true"); ringSvg.append(ringPath);
-  listBtn.append(ringSvg);
-  function drawRing(f, k) {
+  const ringPath = ringOn(listBtn);
+  function drawRing(btn, ringPath, f, k) {
     if (k <= 0) { ringPath.removeAttribute("d"); return; }
-    const W = listBtn.offsetWidth - 1, H = listBtn.offsetHeight - 1, r = H / 2, a0 = W - 2 * r, P = 2 * a0 + 2 * Math.PI * r;
+    const W = btn.offsetWidth - 1, H = btn.offsetHeight - 1, r = H / 2, a0 = W - 2 * r, P = 2 * a0 + 2 * Math.PI * r;
     // a point on the outline (the middle of the 1 px border) and its outward normal, at distance s along it
     const at = s => {
       s = ((s % P) + P) % P;
