@@ -338,6 +338,16 @@ main .txt,main .head,main .meta-col,main figcaption{transition:opacity .35s}
 .v-nav{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);display:flex;align-items:center;gap:18px;opacity:0;transition:opacity .35s}
 .v-nav .nav-btn{width:48px;height:48px;padding:0;display:grid;place-items:center;font-size:20px;border:1px solid currentColor;border-radius:999px;background:rgba(255,255,255,.85);cursor:pointer}
 .v-count{font-size:14px;font-weight:400;min-width:5.5em;text-align:center}
+/* a video in the viewer: the still picture until played; the play button stands between the arrows, where the count was */
+.v-vid{display:none;position:relative;z-index:1;width:100%;height:100%;object-fit:contain;box-shadow:0 28px 60px -24px color-mix(in srgb,var(--tint,#888) 70%,transparent),0 6px 18px -8px rgba(0,0,0,.25)}
+.viewer.is-vid .v-img{display:none}
+.viewer.is-vid .v-vid{display:block}
+.v-nav .v-play{display:none}
+.viewer.is-vid .v-nav .v-play{display:grid}
+.viewer.is-vid .v-count{display:none}
+.v-box.cut .v-vid{box-shadow:none}
+:root:root .v-box.ink .v-vid{mix-blend-mode:multiply;filter:brightness(1.02)}
+@media (prefers-color-scheme:dark){:root:root .v-box.ink .v-vid{filter:invert(.937);mix-blend-mode:normal}}
 .v-x{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);right:var(--gr);width:48px;height:48px;padding:0;display:grid;place-items:center;border:1px solid currentColor;border-radius:999px;background:rgba(255,255,255,.85);cursor:pointer;opacity:0;transition:opacity .35s;color:inherit}
 .v-x svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;fill:none}
 html.mdrag,html.mdrag *{user-select:none;-webkit-user-select:none}
@@ -599,6 +609,14 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 @media (max-width:760px){
   .s-wrap{grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;padding:calc(env(safe-area-inset-top,0px) + 80px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 40px) var(--gl)}
   .s-box{height:auto;width:min(72vw,46svh * var(--ar));justify-self:center}
+}
+/* a phone on its side: the viewer's picture fills the height; its caption and the arrows stand at the right, the arrows at the bottom */
+@media (min-width:761px) and (max-height:500px){
+  .v-nav{left:auto;right:var(--gr);transform:none;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);gap:12px}
+  .v-cap{left:auto;right:var(--gr);width:200px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px + 48px + 14px);text-align:center;font-size:14px}
+  .v-count{min-width:4.5em}
+  /* the navigation of the page much nearer the edges, in the corners (clear of the notch, which is in the middle of the side) */
+  :root{--nav-in:calc(var(--gl) / 2 + 8px)}
 }
 @media (min-width:761px) and (max-height:500px){
   .s-wrap{align-items:start;padding-top:24px}

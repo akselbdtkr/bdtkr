@@ -371,11 +371,11 @@ function render(data) {
     // only a lying or square picture goes above the text, never an upright one
     const flatOrSquare = x => x.type === "image" && x.width >= x.height;
     const headIm = !s.mark && !s.still && (s.items.find(x => flatOrSquare(x) && !x.flat) || s.items.find(flatOrSquare));
-    const pics = s.items.filter(x => x.type === "image");
+    const pics = s.items.filter(x => x.type === "image" || x.type === "video");
     const tag = (fig, it) => { fig.dataset.sec = i; fig.dataset.img = pics.indexOf(it); return fig; };   // which picture the viewer opens
     const items = s.items.map(it => it.type === "image"
       ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}`), it)
-      : it.type === "video" ? clip(it, `size-${it.size || "m"} y-${it.y || "middle"}`)
+      : it.type === "video" ? tag(clip(it, `size-${it.size || "m"} y-${it.y || "middle"}`), it)
       : it.type === "specs" ? specs(it)
       : it.type === "article" ? h("div", { class: `txt art y-${it.y || "middle"}` }, artLink(it))
       : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links), artList(it.articles)));
@@ -1174,11 +1174,21 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const vNext = h("button", { class: "nav-btn v-next", type: "button", "aria-label": "Neste bilde" }, "→");
   const vX = h("button", { class: "v-x", type: "button", "aria-label": "Lukk bildevisningen" });
   vX.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1L13 13M13 1L1 13"/></svg>';
-  const vBox = h("div", { class: "v-box" }, vGlow, vImg);
+  const vVid = h("video", { class: "v-vid", playsinline: true, "webkit-playsinline": true, preload: "metadata" });
+  const vPlay = h("button", { class: "nav-btn v-play", type: "button", "aria-label": "Spill av" });
+  const playIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L9.9 6.1a.6.6 0 0 0-.9.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const pauseIcon = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  vPlay.innerHTML = playIcon;
+  const vPlayShow = on => { vPlay.innerHTML = on ? pauseIcon : playIcon; vPlay.setAttribute("aria-label", on ? "Pause" : "Spill av"); };
+  vVid.addEventListener("play", () => vPlayShow(true));
+  vVid.addEventListener("pause", () => vPlayShow(false));
+  vVid.addEventListener("ended", () => { vPlayShow(false); vVid.currentTime = 0; });
+  vPlay.addEventListener("click", ev => { ev.stopPropagation(); if (vVid.paused) { vVid.muted = false; vVid.play().catch(() => {}); } else vVid.pause(); });
+  const vBox = h("div", { class: "v-box" }, vGlow, vImg, vVid);
   const vEl = h("div", { class: "viewer", role: "dialog", "aria-modal": "true", "aria-label": "Bildevisning", hidden: "" },
-    h("div", { class: "v-veil" }), vList, vBox, vCap, h("div", { class: "v-nav" }, vPrev, vCount, vNext), vX);
+    h("div", { class: "v-veil" }), vList, vBox, vCap, h("div", { class: "v-nav" }, vPrev, vCount, vPlay, vNext), vX);
   document.body.append(vEl);
-  const picsOf = k => [...sections[k].items.filter(x => x.type === "image"), ...(sections[k].finder ? [{ ...sections[k].finder, alt: sections[k].finder.caption || sections[k].finder.alt, cutout: true }] : [])];
+  const picsOf = k => [...sections[k].items.filter(x => x.type === "image" || x.type === "video"), ...(sections[k].finder ? [{ ...sections[k].finder, alt: sections[k].finder.caption || sections[k].finder.alt, cutout: true }] : [])];
   // the browser's address bar: the room's colour while the viewer is open (as the see-through layer looks,
   // 42 % of it over white), otherwise white
   const themeMeta = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color", content: "#ffffff" }));
@@ -1204,10 +1214,12 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // centred on the screen: the same margin on both sides, wide enough to clear the pictures in the list
     const right = Math.max(vList.getBoundingClientRect().left, ...[...vList.children].map(b => b.getBoundingClientRect().right));
     const m = Math.max(72, right + 40), mv = 100;
+    // a phone on its side: the picture has the whole height within the margins; its caption and the arrows stand to its right
     if (vh <= 500) {
-      const G = 16, below = vCap.textContent ? vCap.getBoundingClientRect().top : vPrev.getBoundingClientRect().top;
-      const top = G + (parseFloat(getComputedStyle(vX).top) || 16) - 16;   // the margin at the top, below the notch if any
-      return { x: m, y: top, w: vw - 2 * m, h: Math.max(80, below - G - top) };
+      const G = 16, nav = vEl.querySelector(".v-nav").getBoundingClientRect(), xr = vX.getBoundingClientRect();
+      const right = Math.min(nav.left, vCap.textContent ? vCap.getBoundingClientRect().left : Infinity, xr.left) - 24;
+      const top = G, bottom = nav.bottom;   // down to the foot of the arrows (above the home bar)
+      return { x: m, y: top, w: Math.max(80, right - m), h: Math.max(80, bottom - top) };
     }
     // and never down onto the caption: at least the margin between them
     const capTop = vCap.textContent ? vCap.getBoundingClientRect().top - 24 : Infinity;
@@ -1228,7 +1240,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   function vShow(i, dir = 0) {
     const ps = picsOf(viewer.sec); viewer.i = (i + ps.length) % ps.length;
     const it = ps[viewer.i];
-    vImg.src = vGlow.src = it.src; vImg.alt = it.alt || "";
+    // a video: shown still at its first picture, played with the button between the arrows
+    const isVid = it.type === "video";
+    viewer.vid = isVid;
+    if (!vVid.paused) vVid.pause();
+    vEl.classList.toggle("is-vid", isVid);
+    vBox.classList.toggle("ink", !!it.ink);
+    if (isVid) { vVid.src = it.src; vVid.poster = it.poster || ""; vVid.setAttribute("aria-label", it.alt || "Video"); vGlow.src = it.poster || ""; vImg.removeAttribute("src"); vImg.alt = ""; vPlayShow(false); }
+    else { vVid.removeAttribute("src"); vVid.load(); vImg.src = vGlow.src = it.src; vImg.alt = it.alt || ""; }
     vEl.style.setProperty("--tint", it.tint || sections[viewer.sec].color);
     vCap.textContent = it.caption || "";
     vBox.classList.toggle("cut", !!it.cutout);   // a cut-out picture: no frame of shadow around it
@@ -1246,7 +1265,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     vEl.style.setProperty("--vc", s.color);
     themeMeta.content = veilColour(s.color);
     vList.replaceChildren(...picsOf(k).map((it, n) => h("button", { type: "button", class: "v-th", "aria-label": `Bilde ${n + 1}${it.alt ? `: ${it.alt}` : ""}` },
-      h("img", { src: it.src, alt: "", loading: "lazy", decoding: "async", draggable: "false" }))));
+      h("img", { src: it.type === "video" ? it.poster : it.src, alt: "", loading: "lazy", decoding: "async", draggable: "false" }))));
     vSize();
     vEl.hidden = false;
     document.body.classList.add("viewing");
@@ -1262,6 +1281,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   }
   function vClose() {
     if (!viewer.open) return;
+    if (!vVid.paused) vVid.pause();
     viewer.open = false;
     themeMeta.content = "#ffffff";
     zReset();
@@ -1313,6 +1333,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     vDot.style.top = `${clamp((vh / 2 - top) / hh, 0, 1) * 100}%`;
   }
   function zoomAt(px, py, ns, ease) {
+    if (viewer.vid) return;   // a video is not zoomed
     const r = viewer.r; if (!r) return;
     ns = clamp(ns, 1, ZMAX);
     const cx = r.x + r.w / 2, cy = r.y + r.h / 2, k = ns / zm.s;
@@ -1398,7 +1419,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     v.addEventListener("play", () => f.classList.add("playing"));
     v.addEventListener("pause", () => f.classList.remove("playing"));
     v.addEventListener("ended", () => { f.classList.remove("playing"); v.currentTime = 0; v.load(); });   // back to the still frame
-    f.querySelector(".play").addEventListener("click", ev => { ev.stopPropagation(); f.classList.contains("auto") ? vSound(f) : vToggle(f); });
+    // a tap or click on the button goes through the taps on the video below (so two of them open the viewer); the keyboard comes here
+    f.querySelector(".play").addEventListener("click", ev => { ev.stopPropagation(); if (ev.detail === 0) f.classList.contains("auto") ? vSound(f) : vidOpen(f); });
   }
   if (vids.length && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -1408,20 +1430,27 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     }), { threshold: [0, .5] });
     vids.forEach(f => io.observe(f));
   }
-  let downVid = null;
+  let downVid = null, vidTap = null;
+  const vidOpen = f => { vStop(f); vOpen(+f.dataset.sec, +f.dataset.img, f); vVid.muted = false; vVid.play().catch(() => {}); };
   main.addEventListener("pointerdown", ev => {
     const f = ev.target.closest("figure.vid");
-    downVid = f && !ev.target.closest("a, button") ? { f, x: ev.clientX, y: ev.clientY, t: ev.timeStamp } : null;
+    downVid = f && !ev.target.closest("a, button:not(.play)") ? { f, x: ev.clientX, y: ev.clientY, t: ev.timeStamp } : null;
   }, true);
   main.addEventListener("pointerup", ev => {
     const d = downVid; downVid = null;
     if (!d || viewer.open || Math.hypot(ev.clientX - d.x, ev.clientY - d.y) > 8 || ev.timeStamp - d.t > 600) return;
-    d.f.classList.contains("auto") ? vSound(d.f) : vToggle(d.f);
+    // a video that does not play by itself opens in the viewer and plays there
+    if (!d.f.classList.contains("auto")) { vidOpen(d.f); return; }
+    // one that plays by itself: a tap gives it sound, a second tap at once (taking the sound back) opens it in the viewer
+    const twice = vidTap && vidTap.f === d.f && ev.timeStamp - vidTap.t < 380;
+    vidTap = twice ? null : { f: d.f, t: ev.timeStamp };
+    vSound(d.f);
+    if (twice) vidOpen(d.f);
   }, true);
   // a click (not a drag) on a picture in a room opens it
   let downFig = null;
   main.addEventListener("pointerdown", ev => {
-    const f = ev.target.closest("figure[data-img]");
+    const f = ev.target.closest("figure[data-img]:not(.vid)");
     downFig = f && !ev.target.closest("a, button") ? { f, x: ev.clientX, y: ev.clientY, t: ev.timeStamp } : null;
   }, true);
   main.addEventListener("pointerup", ev => {
