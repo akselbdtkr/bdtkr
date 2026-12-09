@@ -98,8 +98,11 @@ const artList = list => list?.length ? h("div", { class: "art-links" }, list.map
 // facts in a grid with thin lines, like the title block at the foot of an architect's drawing
 const specGrid = it => h("dl", { class: "spec-grid" },
   it.title && h("div", { class: "spec-head" }, h("dt", {}, it.label || "Fakta"), h("dd", {}, it.title)),
-  // a row marked "wide" spans both columns; so does a last row left alone
-  it.rows.map(([k, v, w], n) => h("div", { class: w === "wide" || (n === it.rows.length - 1 && it.rows.filter(r => r[2] !== "wide").length % 2) ? "wide" : null }, h("dt", {}, k), h("dd", {}, v))));
+  // a row marked "wide" spans both columns; so does a half row left alone at the end
+  it.rows.map(([k, v, w], n, all) => {
+    const half = all.filter(r => r[2] !== "wide"), lone = half.length % 2 && all[n] === half[half.length - 1];   // the last of an odd number of half rows
+    return h("div", { class: w === "wide" || lone ? "wide" : null }, h("dt", {}, k), h("dd", {}, v));
+  }));
 // an infobox can carry links to articles: they stand above the grid (under pictures and text they come last)
 const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` }, artList(it.articles), specGrid(it));
 // the portrait opens like a picture in the viewer, only with my numbers beside it instead of a caption:
