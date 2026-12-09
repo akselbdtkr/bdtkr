@@ -99,9 +99,8 @@ const artList = list => list?.length ? h("div", { class: "art-links" }, list.map
 const specGrid = it => h("dl", { class: "spec-grid" },
   it.title && h("div", { class: "spec-head" }, h("dt", {}, it.label || "Fakta"), h("dd", {}, it.title)),
   it.rows.map(([k, v], n) => h("div", { class: n === it.rows.length - 1 && it.rows.length % 2 ? "wide" : null }, h("dt", {}, k), h("dd", {}, v))));
-// an infobox can carry links to articles: above the grid (articlesFirst) or under it
-const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` },
-  it.articlesFirst && artList(it.articles), specGrid(it), !it.articlesFirst && artList(it.articles));
+// an infobox can carry links to articles: they stand above the grid (under pictures and text they come last)
+const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` }, artList(it.articles), specGrid(it));
 // the portrait opens like a picture in the viewer, only with my numbers beside it instead of a caption:
 // the same grids as in the rooms, gathered in one place
 let statsEl = null, statsFig = null, DATA_SITE = null;
