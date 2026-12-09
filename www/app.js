@@ -185,7 +185,8 @@ function openStats(from) {
   statsEl.querySelector(".s-wrap").scrollTop = back ? backTop : 0;
   document.body.classList.add("viewing", "stats-open");
   const boxEl = statsEl.querySelector(".s-box"), boxR = boxEl.getBoundingClientRect();
-  // the picture is simply there when the numbers open (no flight from the portrait: it disturbed)
+  // from the opening page the picture comes from the portrait; by the back arrow it is simply there
+  if (!back) flyFrom(boxEl, statsFig?.querySelector(".pic")?.getBoundingClientRect());
   if (!back) flyValues(boxR);
   requestAnimationFrame(() => statsEl.classList.add("on"));
   statsEl.querySelector(".v-x").focus({ preventScroll: true });
@@ -762,6 +763,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     }
     // the down arrow appears once you have scrolled a screen width into the room
     downBtn.classList.toggle("early", now >= 0 && y - secs[now].top < vw && !anim);
+    // reached from the statistics: the back arrow is the way out, so the up arrow keeps away at the start of the room too
+    upBtn.classList.toggle("early", document.body.classList.contains("from-stats") && (anim || (now >= 0 && y - secs[now].top < vw)));
     // on a phone the down arrow is there from the start: first to the list, then on into the first room
     const heroArrow = phone() && now < 0 && secs.length && y < secs[0].top;
     // while the arrow in the page is on the screen, the fixed one waits; it fades in once that one has gone
@@ -1031,7 +1034,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (a) {
       e.preventDefault();
       const id = a.getAttribute("href").slice(1), i = secs.findIndex(s => s.el.id === id);
-      if (i >= 0 && pick.i === i && pick.fx != null && lists[0].nav.contains(a)) {
+      // from a cell of the statistics you always land at the start of the room
+      if (i >= 0 && a.classList.contains("spec-go")) { secs[i].e = 0; secs[i].prevTarget = null; }
+      else if (i >= 0 && pick.i === i && pick.fx != null && lists[0].nav.contains(a)) {
         // the marker shows the middle of the screen: put that spot of the room in the middle
         const s = secs[i];
         s.e = s.travel ? clamp((pick.fx * (s.travel + vw) - vw / 2) / s.travel, 0, 1) : 0;
@@ -1199,7 +1204,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // centred on the screen: the same margin on both sides, wide enough to clear the pictures in the list
     const right = Math.max(vList.getBoundingClientRect().left, ...[...vList.children].map(b => b.getBoundingClientRect().right));
     const m = Math.max(72, right + 40), mv = 100;
-    return { x: m, y: mv, w: vw - 2 * m, h: vh - 2 * mv };
+    if (vh <= 500) {
+      const G = 16, below = vCap.textContent ? vCap.getBoundingClientRect().top : vPrev.getBoundingClientRect().top;
+      const top = G + (parseFloat(getComputedStyle(vX).top) || 16) - 16;   // the margin at the top, below the notch if any
+      return { x: m, y: top, w: vw - 2 * m, h: Math.max(80, below - G - top) };
+    }
+    // and never down onto the caption: at least the margin between them
+    const capTop = vCap.textContent ? vCap.getBoundingClientRect().top - 24 : Infinity;
+    return { x: m, y: mv, w: vw - 2 * m, h: Math.min(vh - mv, capTop) - mv };
   }
   // the pictures in the list share the height so they all fit under each other, as the sections do
   function vSize() {
