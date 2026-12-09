@@ -59,6 +59,33 @@
           "tint": "#b7672d"
         },
         {
+          "type": "specs",
+          "y": "bottom",
+          "title": "De ensidiges forlag",
+          "rows": [
+            [
+              "Oppstart",
+              "6. nov 2026"
+            ],
+            [
+              "Utgis",
+              "Annenhver uke"
+            ],
+            [
+              "Abonnenter",
+              "37 per 6. des 2026"
+            ],
+            [
+              "Artikler jeg har skrevet",
+              "2"
+            ],
+            [
+              "Utsalg",
+              "Schous Bøker"
+            ]
+          ]
+        },
+        {
           "type": "text",
           "y": "bottom",
           "heading": "Ideen",
@@ -275,6 +302,33 @@
           "size": "l",
           "y": "middle",
           "tint": "#b72d39"
+        },
+        {
+          "type": "specs",
+          "y": "bottom",
+          "title": "Signalen",
+          "rows": [
+            [
+              "Starta",
+              "1. feb 2025"
+            ],
+            [
+              "Relansering",
+              "27. mars 2026"
+            ],
+            [
+              "Opplag",
+              "4000–6000"
+            ],
+            [
+              "Utgis",
+              "Kvartalsvis"
+            ],
+            [
+              "Artikler jeg har skrevet",
+              "30"
+            ]
+          ]
         },
         {
           "type": "image",
@@ -699,8 +753,15 @@
       "year": "2021–",
       "role": "Journalist",
       "color": "#c12715",
-      "summary": "Journalist siden 2021. Jeg har jobbet i Akershus Amtstidene og skrevet for Ballade, Kysten, Glåmdalen og Avisa Hordaland.",
+      "summary": "Journalist siden 2021. Jeg har jobbet i Akershus Amtstidene og skrevet for Ballade, Kysten, Glåmdalen og Avisa Hordaland. Nå skriver jeg også for Signalen og De ensidige.",
       "items": [
+        {
+          "type": "article",
+          "y": "bottom",
+          "href": "artikler.html#dykking",
+          "title": "På reise til fjordbunnen",
+          "img": "media/art-dyk-lars.webp"
+        },
         {
           "type": "image",
           "src": "media/bilder-amta-1.webp",
@@ -712,6 +773,21 @@
           "tint": "#2d67b7"
         },
         {
+          "type": "specs",
+          "y": "bottom",
+          "title": "Journalistikk",
+          "rows": [
+            [
+              "Aviser og tidsskrift jeg har levert til",
+              "7"
+            ],
+            [
+              "Portrettintervjuer",
+              "10+"
+            ]
+          ]
+        },
+        {
           "type": "image",
           "src": "media/bilder-amta-2.webp",
           "width": 1440,
@@ -720,21 +796,6 @@
           "size": "m",
           "y": "middle",
           "tint": "#b7502d"
-        },
-        {
-          "type": "text",
-          "y": "bottom",
-          "heading": "Mine saker",
-          "links": [
-            {
-              "label": "Akershus Amtstidene",
-              "href": "https://www.amta.no/sok?keyword=aksel+g%C3%B8ytil+b%C3%B8dtker"
-            },
-            {
-              "label": "Ballade",
-              "href": "https://www.ballade.no/?s=aksel+g%C3%B8ytil+b%C3%B8dtker"
-            }
-          ]
         },
         {
           "type": "image",
@@ -766,6 +827,33 @@
           "size": "l",
           "y": "middle",
           "tint": "#b7672d"
+        },
+        {
+          "type": "specs",
+          "y": "bottom",
+          "title": "Film",
+          "rows": [
+            [
+              "Kortfilmer",
+              "4"
+            ],
+            [
+              "Somevideoer",
+              "50+"
+            ],
+            [
+              "Opptaksdager",
+              "20+"
+            ],
+            [
+              "Oppdrag",
+              "Betalte klippeoppdrag"
+            ],
+            [
+              "Roller",
+              "PA, CA, foto, regi og klipp"
+            ]
+          ]
         },
         {
           "type": "text",
@@ -802,17 +890,6 @@
           "caption": "Legender i Fagernes"
         },
         {
-          "type": "image",
-          "src": "media/film-vb-fagernes2.webp",
-          "width": 1800,
-          "height": 1013,
-          "alt": "Fortellinger fra banen",
-          "size": "l",
-          "y": "top",
-          "tint": "#b7502d",
-          "caption": "Fortellinger fra banen"
-        },
-        {
           "type": "text",
           "y": "middle",
           "heading": "Dronning Ingrids Plass 1",
@@ -837,26 +914,6 @@
           "size": "m",
           "y": "bottom",
           "tint": "#672db7"
-        },
-        {
-          "type": "image",
-          "src": "media/film-dip3.webp",
-          "width": 1800,
-          "height": 1013,
-          "alt": "Dronning Ingrids Plass 1",
-          "size": "l",
-          "y": "middle",
-          "tint": "#2d50b7"
-        },
-        {
-          "type": "image",
-          "src": "media/film-dip4.webp",
-          "width": 1800,
-          "height": 1013,
-          "alt": "Dronning Ingrids Plass 1",
-          "size": "m",
-          "y": "bottom",
-          "tint": "#2d50b7"
         },
         {
           "type": "text",
@@ -887,17 +944,6 @@
         },
         {
           "type": "image",
-          "src": "media/film-p1110230.webp",
-          "width": 1000,
-          "height": 563,
-          "alt": "Ivo Ek ved Filmkunstskolen i Kabelvåg",
-          "size": "m",
-          "y": "top",
-          "tint": "#2d67b7",
-          "caption": "Ivo Ek ved Filmkunstskolen i Kabelvåg"
-        },
-        {
-          "type": "image",
           "src": "media/film-seilkameratene.webp",
           "width": 1000,
           "height": 667,
@@ -906,17 +952,6 @@
           "y": "bottom",
           "tint": "#b7672d",
           "caption": "Seilkameratene vender hjem"
-        },
-        {
-          "type": "image",
-          "src": "media/film-sequence-05-00-00-00-01-still001.webp",
-          "width": 1000,
-          "height": 527,
-          "alt": "Behind the Wall Panels",
-          "size": "m",
-          "y": "middle",
-          "tint": "#b77e2d",
-          "caption": "Behind the Wall Panels"
         }
       ]
     },

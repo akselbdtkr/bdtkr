@@ -85,6 +85,21 @@ const period = y => !y ? "" : String(y).replace(/\s*[-–]\s*/g, "–").replace(
 // only links to other sites open in a new tab; mail, phone and pages of this site open where you are
 const linkAttrs = href => /^https?:/.test(href) ? { href, target: "_blank", rel: "noopener" } : { href };
 const linkList = links => links?.length ? h("p", { class: "links" }, links.map(l => h("a", linkAttrs(l.href), l.label))) : null;
+// a link to an article, like a long button: a small picture inside the frame on the left, the title, an arrow on the right; it opens in a new tab
+const artLink = l => {
+  const arrow = h("span", { class: "art-arrow", "aria-hidden": "true" });
+  arrow.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+  return h("a", { class: "art-link", href: l.href, target: "_blank", rel: "noopener" },
+    l.img && h("img", { class: "art-pic", src: l.img, alt: "", loading: "lazy", decoding: "async", draggable: "false" }),
+    h("span", { class: "art-t" }, l.meta && h("small", {}, l.meta), h("b", {}, l.title)),
+    arrow);
+};
+const artList = list => list?.length ? h("div", { class: "art-links" }, list.map(artLink)) : null;
+// facts in a grid with thin lines, like the title block at the foot of an architect's drawing
+const specs = it => h("div", { class: `txt specs y-${it.y || "middle"}` },
+  h("dl", { class: "spec-grid" },
+    it.title && h("div", { class: "spec-head" }, h("dt", {}, it.label || "Fakta"), h("dd", {}, it.title)),
+    it.rows.map(([k, v], n) => h("div", { class: n === it.rows.length - 1 && it.rows.length % 2 ? "wide" : null }, h("dt", {}, k), h("dd", {}, v)))));
 function picture(item, cls = "") {
   const deep = !item.flat && item.glow !== false && item.size !== "s";
   return h("figure", { class: `bleed ${item.width && item.height && item.width <= item.height ? "tall" : "wide"} ${deep ? "deep" : ""} ${item.flat ? "flat" : ""} ${item.cutout ? "cutout" : ""} ${cls}`.trim(), "--tint": item.tint, "--tilt": item.tilt != null ? `${item.tilt}deg` : null, "--jx": item.jx, "--jy": item.jy, "--ar": item.width && item.height ? (item.width / item.height).toFixed(4) : null },
@@ -229,7 +244,9 @@ function render(data) {
     const items = s.items.map(it => it.type === "image"
       ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}`), it)
       : it.type === "video" ? clip(it, `size-${it.size || "m"} y-${it.y || "middle"}`)
-      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links)));
+      : it.type === "specs" ? specs(it)
+      : it.type === "article" ? h("div", { class: `txt art y-${it.y || "middle"}` }, artLink(it))
+      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links), artList(it.articles)));
     return h("section", { class: s.still ? "sec still" : "sec", id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
       h("div", { class: "stage" },
         h("div", { class: "track" },
@@ -421,7 +438,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const CLEAR = 38;
   function fitBottom() {
     const R = document.documentElement.style;
-    if (!phone()) { R.removeProperty("--pb"); R.removeProperty("--avail"); return; }
+    vw = document.documentElement.clientWidth;   // know the width before deciding whether this is a phone
+    if (!phone()) { R.removeProperty("--pb"); R.removeProperty("--avail"); document.querySelectorAll(".stage .track > .txt").forEach(t => { t.style.width = ""; }); return; }
     const st = document.querySelector(".stage"), tr = st && st.querySelector(".track");
     const b = listBtn.getBoundingClientRect();
     if (!tr || !b.height) return;
@@ -434,7 +452,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const room = limit - pt;
     for (const t of document.querySelectorAll(".stage .track > .txt")) {
       t.style.width = "";
-      for (const w of [76, 84]) { if (t.offsetHeight <= room) break; t.style.width = `${w}vw`; }
+      // on its side a text column never takes more than half the screen
+      for (const w of innerWidth > innerHeight ? [42, 50] : [76, 84]) { if (t.offsetHeight <= room) break; t.style.width = `${w}vw`; }
     }
   }
   let listShift = 0;   // how far the list has moved in from its place (a phone on its side)

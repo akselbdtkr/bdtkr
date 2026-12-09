@@ -546,10 +546,14 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 @media (min-width:761px) and (max-height:500px){
   :root{--vm:calc(var(--u) * 2)}
   /* room for a caption above, and for the buttons below */
-  .track{padding-top:calc(env(safe-area-inset-top,0px) + 44px);padding-bottom:76px}
+  /* the room fills the whole screen also when the browser bars fold away, so no edge cuts the light around the pictures */
+  .stage{height:100lvh}
+  .track{padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:64px}
   .bleed.wide,.bleed.tall{--fitw:var(--aw)}
-  .size-l,.size-m{height:min(calc(100svh - 44px - 76px),calc(var(--fitw) / var(--ar,1)))}
-  .size-s{height:min(calc((100svh - 44px - 76px) * .8),calc(var(--fitw) / var(--ar,1)))}
+  .size-l,.size-m{height:min(calc(100svh - 28px - 64px),calc(var(--fitw) / var(--ar,1)))}
+  .size-s{height:min(calc((100svh - 28px - 64px) * .8),calc(var(--fitw) / var(--ar,1)))}
+  /* a text column never more than half the screen */
+  .txt{max-width:50vw}
   /* the room's first column narrower and smaller, so its first picture stands beside it on the screen */
   .head{width:min(30vw,15rem);gap:6px}
   .head h2{font-size:clamp(20px,7svh,28px)}
@@ -559,6 +563,28 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 }
 /* a caption that would come too near the top of the screen stands under its picture instead */
 .bleed.cap-below figcaption{bottom:auto;top:calc(100% + 18px)}
+/* a link to an article: a long button with round ends, a small picture inside the frame on the left, the title and an arrow */
+.art-links{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.art-link{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px 6px 6px;border:1px solid currentColor;border-radius:999px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.85);transition:background-color .2s,color .2s}
+.art-link:not(:has(.art-pic)){padding-left:20px}
+.art-pic{flex:none;width:44px;height:44px;border-radius:999px;object-fit:cover}
+.art-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.art-t b{font-size:15px;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.art-t small{font-size:12px;opacity:.65}
+.art-arrow{flex:none;display:grid;place-items:center;transition:translate .2s}
+.art-link:hover{background:var(--ink);color:var(--bg)}
+
+.art-link:hover .art-arrow{translate:3px 0}
+.txt.art .art-link{margin:0}
+/* facts in a grid with thin lines, like the title block at the foot of an architect's drawing */
+.txt.specs{width:clamp(15rem,19vw,19rem)}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid currentColor;border-left:1px solid currentColor;color:var(--ink)}
+.spec-grid>div{padding:7px 10px 8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;min-width:0}
+.spec-grid>.wide,.spec-grid>.spec-head{grid-column:1 / -1}
+.spec-grid dt{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.65;line-height:1.3}
+.spec-grid dd{margin:2px 0 0;font-size:15px;font-weight:500;line-height:1.3}
+.spec-grid .spec-head dd{font-size:17px;font-weight:700}
+@media (prefers-color-scheme:dark){.art-link{background:rgba(17,17,17,.8)}}
 /* a video: the still frame with a round play button like the other buttons; no controls, no progress */
 .bleed.vid .pic{aspect-ratio:var(--ar);object-fit:cover;background:#000}
 .bleed.vid{cursor:pointer}
@@ -595,6 +621,7 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 <p>Medstifter, redaktør og designer · 2026–</p>
 <p>Sammen med Stener Vaagland startet jeg De ensidiges forlag, som trykker unike historier på kvitteringspapir. Rett i lomma!</p>
 <figure><img src="media/def-leser-2.webp" alt="Leser med kvitteringsrull på Kampen Kaffe &amp; Bar" width="1194" height="1800" loading="lazy"></figure>
+<dl><dt>Fakta</dt><dd>De ensidiges forlag</dd><dt>Oppstart</dt><dd>6. nov 2026</dd><dt>Utgis</dt><dd>Annenhver uke</dd><dt>Abonnenter</dt><dd>37 per 6. des 2026</dd><dt>Artikler jeg har skrevet</dt><dd>2</dd><dt>Utsalg</dt><dd>Schous Bøker</dd></dl>
 <h3>Ideen</h3>
 <p>Stener og jeg møttes som designer og redaksjonssjef i Signalen. Vi spurte oss selv: Hvordan kan vi starte et tidsskrift uten penger til trykkeri, og få folk til å bidra før tidsskriftet finnes? Svaret ble å trykke på kvittering, én artikkel av gangen, til vi har en samling med mange sider.</p>
 <figure><img src="media/def-hatt-leser.webp" alt="Leser De ensidiges tidsskrift i vintersola" width="1440" height="1800" loading="lazy"></figure>
@@ -622,6 +649,7 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 <p>Kreativ leder og redaksjonssjef · 2025–2026</p>
 <p>Mannskapet på Nesoddbåtene startet magasinet i 1988. Jeg ville samle fellesskapet og nå nye lesere, uten å miste de gamle.</p>
 <figure><img src="media/signalen-nyd.webp" alt="Bilde for Signalen" width="1800" height="1200" loading="lazy"></figure>
+<dl><dt>Fakta</dt><dd>Signalen</dd><dt>Starta</dt><dd>1. feb 2025</dd><dt>Relansering</dt><dd>27. mars 2026</dd><dt>Opplag</dt><dd>4000–6000</dd><dt>Utgis</dt><dd>Kvartalsvis</dd><dt>Artikler jeg har skrevet</dt><dd>30</dd></dl>
 <figure><img src="media/signalen-arne.webp" alt="Bilde for Signalen" width="1200" height="1800" loading="lazy"></figure>
 <figure><img src="media/signalen-wenche.webp" alt="Bilde for Signalen" width="1013" height="1800" loading="lazy"></figure>
 <figure><img src="media/signalen-20250530-dsc08054.webp" alt="Bilde for Signalen" width="1800" height="1200" loading="lazy"></figure>
@@ -677,39 +705,34 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 </section>
 <section id="journalist"><h2>Journalistikk</h2>
 <p>Journalist · 2021–</p>
-<p>Journalist siden 2021. Jeg har jobbet i Akershus Amtstidene og skrevet for Ballade, Kysten, Glåmdalen og Avisa Hordaland.</p>
+<p>Journalist siden 2021. Jeg har jobbet i Akershus Amtstidene og skrevet for Ballade, Kysten, Glåmdalen og Avisa Hordaland. Nå skriver jeg også for Signalen og De ensidige.</p>
+<p><a href="artikler.html#dykking">På reise til fjordbunnen</a></p>
 <figure><img src="media/bilder-amta-1.webp" alt="Bilde for Amta" width="1440" height="1440" loading="lazy"></figure>
+<dl><dt>Fakta</dt><dd>Journalistikk</dd><dt>Aviser og tidsskrift jeg har levert til</dt><dd>7</dd><dt>Portrettintervjuer</dt><dd>10+</dd></dl>
 <figure><img src="media/bilder-amta-2.webp" alt="Bilde for Amta" width="1440" height="1440" loading="lazy"></figure>
-<h3>Mine saker</h3>
-<p><a href="https://www.amta.no/sok?keyword=aksel+g%C3%B8ytil+b%C3%B8dtker">Akershus Amtstidene</a></p>
-<p><a href="https://www.ballade.no/?s=aksel+g%C3%B8ytil+b%C3%B8dtker">Ballade</a></p>
 <figure><img src="media/bilder-amta-3.webp" alt="Bilde for Amta" width="1440" height="1440" loading="lazy"></figure>
 </section>
 <section id="film"><h2>Film</h2>
 <p>Produksjon, regi, kamera og klipp</p>
 <p>I prosjektene mine jobber jeg med tilstedeværelse og tillit.</p>
 <figure><img src="media/film-vb.webp" alt="På eventyr" width="1800" height="1013" loading="lazy"></figure>
+<dl><dt>Fakta</dt><dd>Film</dd><dt>Kortfilmer</dt><dd>4</dd><dt>Somevideoer</dt><dd>50+</dd><dt>Opptaksdager</dt><dd>20+</dd><dt>Oppdrag</dt><dd>Betalte klippeoppdrag</dd><dt>Roller</dt><dd>PA, CA, foto, regi og klipp</dd></dl>
 <h3>Erfaring</h3>
 <p>Mens jeg klipper materiale fra en 10 dager lang tur langs Valdresbanen, jobber jeg med en film fra Human Filmfestivals dokumentarfilmkurs, Øyeblikk. Jeg har vært klipper og prod.ass ved studentproduksjoner, ved Catalyst i Berlin og Filmkunstskolen i Kabelvåg. Jeg har erfaring med produksjon, regi og kamera fra prosjektene jeg gjør for Den Beste Sykkel, og mine egne prosjekter. Jeg var nesteleder i Dokumentarfilmfestivalen i Volda.</p>
 <h3>Valdresbanen</h3>
 <p>I filmprosjektet mitt om Valdresbanen møter jeg landskapet, kulturen og menneskene langs det nedlagte jernbanesporet, og får innblikk i kampen for å bevare det som er igjen av skinnegangen.</p>
 <figure><img src="media/film-vb-dokka.webp" alt="Ordføreren er distrahert" width="1800" height="1013" loading="lazy"><figcaption>Ordføreren er distrahert</figcaption></figure>
 <figure><img src="media/film-vb-fagernes1.webp" alt="Legender i Fagernes" width="1800" height="1013" loading="lazy"><figcaption>Legender i Fagernes</figcaption></figure>
-<figure><img src="media/film-vb-fagernes2.webp" alt="Fortellinger fra banen" width="1800" height="1013" loading="lazy"><figcaption>Fortellinger fra banen</figcaption></figure>
 <h3>Dronning Ingrids Plass 1</h3>
 <p>Filmen ”Dronning Ingrids plass 1” utforsker kontrastene rundt høyblokka på Tøyen, og tar oss med inn i tre forskjellige leiligheter og liv.</p>
 <figure><img src="media/film-dip.webp" alt="Dronning Ingrids Plass 1" width="1800" height="1013" loading="lazy"></figure>
 <figure><img src="media/film-dip2.webp" alt="Dronning Ingrids Plass 1" width="1800" height="1013" loading="lazy"></figure>
-<figure><img src="media/film-dip3.webp" alt="Dronning Ingrids Plass 1" width="1800" height="1013" loading="lazy"></figure>
-<figure><img src="media/film-dip4.webp" alt="Dronning Ingrids Plass 1" width="1800" height="1013" loading="lazy"></figure>
 <h3>Mer film</h3>
 <p>Jeg har samlet noen filmer på blaner.no og på YouTube.</p>
 <p><a href="https://www.blaner.no/">blaner.no</a></p>
 <p><a href="https://www.youtube.com/@akelgb">YouTube</a></p>
 <figure><img src="media/film-hgp-utsnitt6.webp" alt="Volda Handlevogn Grand Prix" width="1000" height="563" loading="lazy"><figcaption>Volda Handlevogn Grand Prix</figcaption></figure>
-<figure><img src="media/film-p1110230.webp" alt="Ivo Ek ved Filmkunstskolen i Kabelvåg" width="1000" height="563" loading="lazy"><figcaption>Ivo Ek ved Filmkunstskolen i Kabelvåg</figcaption></figure>
 <figure><img src="media/film-seilkameratene.webp" alt="Seilkameratene vender hjem" width="1000" height="667" loading="lazy"><figcaption>Seilkameratene vender hjem</figcaption></figure>
-<figure><img src="media/film-sequence-05-00-00-00-01-still001.webp" alt="Behind the Wall Panels" width="1000" height="527" loading="lazy"><figcaption>Behind the Wall Panels</figcaption></figure>
 </section>
 <section id="design"><h2>Illustrasjon og design</h2>
 <p>Grafikk, typografi, merkevare og illustrasjon</p>
