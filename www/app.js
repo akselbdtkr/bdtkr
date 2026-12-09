@@ -208,6 +208,12 @@ function flyValues(box) {
     }, () => line.remove());
   });
 }
+// a page link to «#statistikk» opens the statistics, as the portrait does
+const statsOr = l => {
+  const a = h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label);
+  if (l.href === "#statistikk") { a.setAttribute("role", "button"); a.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); openStats(); }); }
+  return a;
+};
 function closeStats() {
   if (!statsEl || !statsEl.classList.contains("on")) return;
   statsEl.classList.remove("on");
@@ -322,7 +328,7 @@ function render(data) {
           ? h("a", { ...linkAttrs(site.contact.orgHref), class: "org", "aria-label": `Organisasjonsnummer ${site.contact.org} i Brønnøysundregistrene` }, site.contact.org)
           : h("span", { class: "org" }, site.contact.org))),
       // the page links as buttons at the bottom, one at each side of the column
-      site.links?.length && h("p", { class: "btns" }, site.links.map(l => h("a", { ...linkAttrs(l.href), class: "btn-link" }, l.label)),
+      site.links?.length && h("p", { class: "btns" }, site.links.map(statsOr),
         // on a phone the first down arrow lies here, in the page, on the same line as the links
         h("button", { class: "nav-btn down round hero-down", type: "button", "data-go": sections[0]?.id || "flow", "aria-label": sections[0] ? `Neste: ${sections[0].title}` : "Til innholdslista" }, "↓")),
       site.note && h("p", { class: "note" }, site.note))));
@@ -1534,6 +1540,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // open at the section named in the address
   const id = location.hash.slice(1);
   if (id && document.getElementById(id)) setY(posOf(id), "adresse");
+  else if (id === "statistikk" && DATA_SITE?.stats) openStats();
   showList();
   dbg(`startet, y ${Math.round(scrollY)}`);
 }
