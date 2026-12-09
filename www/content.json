@@ -139,6 +139,33 @@
           "tint": "#b7672d"
         },
         {
+          "type": "specs",
+          "y": "bottom",
+          "title": "De ensidiges forlag",
+          "rows": [
+            [
+              "Oppstart",
+              "6. nov 2026"
+            ],
+            [
+              "Utgis",
+              "Annenhver uke"
+            ],
+            [
+              "Abonnenter per lansering 12. des",
+              "38"
+            ],
+            [
+              "Artikler jeg har skrevet",
+              "2"
+            ],
+            [
+              "Utsalg",
+              "Schous Bøker"
+            ]
+          ]
+        },
+        {
           "type": "text",
           "y": "bottom",
           "heading": "Ideen",
@@ -169,33 +196,6 @@
           "y": "top",
           "heading": "Brev i posten",
           "body": "De ensidiges tidsskrift kommer som abonnement: smale og gode utgivelser, trykt på kvitteringspapir og sendt hjem til leseren. Hvert brev er en unik utgave."
-        },
-        {
-          "type": "specs",
-          "y": "bottom",
-          "title": "De ensidiges forlag",
-          "rows": [
-            [
-              "Oppstart",
-              "6. nov 2026"
-            ],
-            [
-              "Utgis",
-              "Annenhver uke"
-            ],
-            [
-              "Abonnenter per lansering 12. des",
-              "38"
-            ],
-            [
-              "Artikler jeg har skrevet",
-              "2"
-            ],
-            [
-              "Utsalg",
-              "Schous Bøker"
-            ]
-          ]
         },
         {
           "type": "video",
@@ -394,6 +394,37 @@
           "tint": "#b7672d"
         },
         {
+          "type": "specs",
+          "y": "bottom",
+          "title": "Signalen",
+          "rows": [
+            [
+              "Starta",
+              "1. feb 2025"
+            ],
+            [
+              "Relansering",
+              "27. mars 2026"
+            ],
+            [
+              "Opplag",
+              "4000–6000"
+            ],
+            [
+              "Utgis",
+              "Kvartalsvis"
+            ],
+            [
+              "Bidragsytere",
+              "4 → 15+"
+            ],
+            [
+              "Artikler jeg har skrevet",
+              "30"
+            ]
+          ]
+        },
+        {
           "type": "image",
           "src": "media/signalen-wenche.webp",
           "width": 1013,
@@ -457,37 +488,6 @@
           "y": "top",
           "heading": "Ikoner",
           "body": "Gamle ikoner fra Nesoddbåtene, og nye ikoner laget i samme stil, gjør magasinet til en del av inventaret om bord."
-        },
-        {
-          "type": "specs",
-          "y": "bottom",
-          "title": "Signalen",
-          "rows": [
-            [
-              "Starta",
-              "1. feb 2025"
-            ],
-            [
-              "Relansering",
-              "27. mars 2026"
-            ],
-            [
-              "Opplag",
-              "4000–6000"
-            ],
-            [
-              "Utgis",
-              "Kvartalsvis"
-            ],
-            [
-              "Bidragsytere",
-              "4 → 15+"
-            ],
-            [
-              "Artikler jeg har skrevet",
-              "30"
-            ]
-          ]
         },
         {
           "type": "image",
@@ -923,12 +923,6 @@
           "body": "Mens jeg klipper materiale fra en 10 dager lang tur langs Valdresbanen, jobber jeg med en film fra Human Filmfestivals dokumentarfilmkurs, Øyeblikk. Jeg har vært klipper og prod.ass ved studentproduksjoner, ved Catalyst i Berlin og Filmkunstskolen i Kabelvåg. Jeg har erfaring med produksjon, regi og kamera fra prosjektene jeg gjør for Den Beste Sykkel, og mine egne prosjekter. Jeg var nesteleder i Dokumentarfilmfestivalen i Volda."
         },
         {
-          "type": "text",
-          "y": "bottom",
-          "heading": "Valdresbanen",
-          "body": "I filmprosjektet mitt om Valdresbanen møter jeg landskapet, kulturen og menneskene langs det nedlagte jernbanesporet, og får innblikk i kampen for å bevare det som er igjen av skinnegangen."
-        },
-        {
           "type": "specs",
           "y": "bottom",
           "title": "Film",
@@ -946,6 +940,12 @@
               "PA, CA, foto, regi og klipp"
             ]
           ]
+        },
+        {
+          "type": "text",
+          "y": "bottom",
+          "heading": "Valdresbanen",
+          "body": "I filmprosjektet mitt om Valdresbanen møter jeg landskapet, kulturen og menneskene langs det nedlagte jernbanesporet, og får innblikk i kampen for å bevare det som er igjen av skinnegangen."
         },
         {
           "type": "image",
