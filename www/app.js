@@ -141,7 +141,9 @@ function openStats() {
         // one table: the name and "I tall" in its head row, then all the numbers
         h("div", { class: "s-panel" },
           h("h2", { id: "stats-t", class: "vh" }, st.label || "I tall"),
-          h("div", { class: "s-grids" }, specGrid(st)))),
+          h("div", { class: "s-grids" }, specGrid(st)),
+          // the call to action under the table: write to me
+          site.contact?.email && h("p", { class: "s-cta" }, h("a", { class: "btn-link", href: `mailto:${site.contact.email}` }, "Ta kontakt")))),
       x);
     const close = () => closeStats();
     x.addEventListener("click", close);
