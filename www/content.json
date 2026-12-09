@@ -38,98 +38,65 @@
       "journalist"
     ],
     "stats": {
-      "title": "I tall",
-      "groups": [
-        {
-          "title": "På tur",
-          "label": "Eventyr",
-          "rows": [
-            [
-              "Lengste haiketur",
-              "Oslo – Tromsø"
-            ],
-            [
-              "Lengste gåtur",
-              "Bulgaria på tvers"
-            ]
-          ]
-        },
-        {
-          "title": "Skriving",
-          "label": "Journalistikk",
-          "rows": [
-            [
-              "Artikler",
-              "50+"
-            ],
-            [
-              "Aviser og tidsskrift",
-              "7"
-            ],
-            [
-              "Portrettintervjuer",
-              "10+"
-            ]
-          ]
-        },
-        {
-          "title": "Signalen",
-          "label": "Magasin",
-          "rows": [
-            [
-              "Opplag",
-              "4000–6000"
-            ],
-            [
-              "Bidragsytere",
-              "4 → 15+"
-            ],
-            [
-              "Artikler jeg har skrevet",
-              "30"
-            ]
-          ]
-        },
-        {
-          "title": "De ensidiges forlag",
-          "label": "Tidsskrift",
-          "rows": [
-            [
-              "Abonnenter per lansering 12. des",
-              "38"
-            ],
-            [
-              "Utgis",
-              "Annenhver uke"
-            ]
-          ]
-        },
-        {
-          "title": "Film",
-          "label": "Video",
-          "rows": [
-            [
-              "Kortfilmer",
-              "4"
-            ],
-            [
-              "Somevideoer",
-              "50+"
-            ],
-            [
-              "Opptaksdager",
-              "20+"
-            ],
-            [
-              "Oppdrag",
-              "Betalte klippeoppdrag"
-            ],
-            [
-              "Roller",
-              "PA, CA, foto, regi og klipp"
-            ]
-          ]
-        }
+      "label": "I tall",
+      "title": "Aksel Gøytil Bødtker",
+      "rows": [
+        [
+          "Lengste haiketur",
+          "Oslo – Tromsø"
+        ],
+        [
+          "Lengste gåtur",
+          "Bulgaria på tvers"
+        ],
+        [
+          "Artikler",
+          "50+"
+        ],
+        [
+          "Aviser og tidsskrift",
+          "7"
+        ],
+        [
+          "Portrettintervjuer",
+          "10+"
+        ],
+        [
+          "Artikler i Signalen",
+          "30"
+        ],
+        [
+          "Opplag, Signalen",
+          "4000–6000"
+        ],
+        [
+          "Bidragsytere i Signalen",
+          "4 → 15+"
+        ],
+        [
+          "Abonnenter på De ensidige per lansering 12. des",
+          "38"
+        ],
+        [
+          "Kortfilmer",
+          "4"
+        ],
+        [
+          "Somevideoer",
+          "50+"
+        ],
+        [
+          "Opptaksdager",
+          "20+"
+        ],
+        [
+          "Oppdrag",
+          "Betalte klippeoppdrag"
+        ],
+        [
+          "Roller i film",
+          "PA, CA, foto, regi og klipp"
+        ]
       ]
     }
   },

@@ -138,10 +138,10 @@ function openStats() {
         h("div", { class: "s-box", "--ar": (pt.width / pt.height).toFixed(4) },
           h("img", { class: "v-glow", src: pt.src, alt: "", "aria-hidden": "true" }),
           h("img", { class: "v-img", src: pt.src, alt: pt.alt || "", draggable: "false" })),
+        // one table: the name and "I tall" in its head row, then all the numbers
         h("div", { class: "s-panel" },
-          h("h2", { id: "stats-t" }, st.title || "I tall"),
-          st.lead && h("p", { class: "s-lead" }, st.lead),
-          h("div", { class: "s-grids" }, st.groups.map(g => specGrid({ ...g, label: g.label || "" }))))),
+          h("h2", { id: "stats-t", class: "vh" }, st.label || "I tall"),
+          h("div", { class: "s-grids" }, specGrid(st)))),
       x);
     const close = () => closeStats();
     x.addEventListener("click", close);

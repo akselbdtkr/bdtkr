@@ -589,11 +589,12 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 .stats-view:not(.on) .s-grids{opacity:0;transition:opacity .25s}
 .s-panel h2{font-size:clamp(28px,3.4vw,44px);line-height:1;margin:0 0 18px;font-weight:700;letter-spacing:-.01em}
 .s-lead{margin:-6px 0 18px;font-size:16px}
-.s-grids{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:16px;align-items:start}
+.s-grids{display:block}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.s-grids .spec-head dd{font-size:clamp(20px,2vw,26px)}
 @media (max-width:760px){
   .s-wrap{grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;padding:calc(env(safe-area-inset-top,0px) + 80px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 40px) var(--gl)}
   .s-box{height:auto;width:min(72vw,46svh * var(--ar));justify-self:center}
-  .s-grids{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:761px) and (max-height:500px){
   .s-wrap{align-items:start;padding-top:24px}
@@ -655,7 +656,7 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 <p><a href="artikler.html">Artikler</a> · <a href="CV_Aksel.pdf">Last ned CV</a></p>
 <nav><ul><li><a href="#def">De ensidiges forlag</a></li><li><a href="#signalen">Signalen</a></li><li><a href="#dbs">Den Beste Sykkel</a></li><li><a href="#journalist">Journalistikk</a></li><li><a href="#film">Film</a></li><li><a href="#design">Illustrasjon og design</a></li><li><a href="#kart">Kart</a></li></ul></nav>
 <figure><img src="media/side-meg-dress.webp" alt="Bilde av Aksel" width="1440" height="1800" loading="lazy"></figure>
-<section><h2>I tall</h2><h3>På tur</h3><dl><dt>Lengste haiketur</dt><dd>Oslo – Tromsø</dd><dt>Lengste gåtur</dt><dd>Bulgaria på tvers</dd></dl><h3>Skriving</h3><dl><dt>Artikler</dt><dd>50+</dd><dt>Aviser og tidsskrift</dt><dd>7</dd><dt>Portrettintervjuer</dt><dd>10+</dd></dl><h3>Signalen</h3><dl><dt>Opplag</dt><dd>4000–6000</dd><dt>Bidragsytere</dt><dd>4 → 15+</dd><dt>Artikler jeg har skrevet</dt><dd>30</dd></dl><h3>De ensidiges forlag</h3><dl><dt>Abonnenter per lansering 12. des</dt><dd>38</dd><dt>Utgis</dt><dd>Annenhver uke</dd></dl><h3>Film</h3><dl><dt>Kortfilmer</dt><dd>4</dd><dt>Somevideoer</dt><dd>50+</dd><dt>Opptaksdager</dt><dd>20+</dd><dt>Oppdrag</dt><dd>Betalte klippeoppdrag</dd><dt>Roller</dt><dd>PA, CA, foto, regi og klipp</dd></dl></section>
+<section><h2>I tall</h2><dl><dt>Lengste haiketur</dt><dd>Oslo – Tromsø</dd><dt>Lengste gåtur</dt><dd>Bulgaria på tvers</dd><dt>Artikler</dt><dd>50+</dd><dt>Aviser og tidsskrift</dt><dd>7</dd><dt>Portrettintervjuer</dt><dd>10+</dd><dt>Artikler i Signalen</dt><dd>30</dd><dt>Opplag, Signalen</dt><dd>4000–6000</dd><dt>Bidragsytere i Signalen</dt><dd>4 → 15+</dd><dt>Abonnenter på De ensidige per lansering 12. des</dt><dd>38</dd><dt>Kortfilmer</dt><dd>4</dd><dt>Somevideoer</dt><dd>50+</dd><dt>Opptaksdager</dt><dd>20+</dd><dt>Oppdrag</dt><dd>Betalte klippeoppdrag</dd><dt>Roller i film</dt><dd>PA, CA, foto, regi og klipp</dd></dl></section>
 </header>
 <main>
 <section id="def"><h2>De ensidiges forlag</h2>

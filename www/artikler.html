@@ -589,11 +589,12 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 .stats-view:not(.on) .s-grids{opacity:0;transition:opacity .25s}
 .s-panel h2{font-size:clamp(28px,3.4vw,44px);line-height:1;margin:0 0 18px;font-weight:700;letter-spacing:-.01em}
 .s-lead{margin:-6px 0 18px;font-size:16px}
-.s-grids{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:16px;align-items:start}
+.s-grids{display:block}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.s-grids .spec-head dd{font-size:clamp(20px,2vw,26px)}
 @media (max-width:760px){
   .s-wrap{grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;padding:calc(env(safe-area-inset-top,0px) + 80px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 40px) var(--gl)}
   .s-box{height:auto;width:min(72vw,46svh * var(--ar));justify-self:center}
-  .s-grids{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:761px) and (max-height:500px){
   .s-wrap{align-items:start;padding-top:24px}
