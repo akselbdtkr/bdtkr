@@ -158,6 +158,11 @@ h1{font-size:clamp(36px,4vw,60px);line-height:1;letter-spacing:-.03em;margin:0;f
 /* wide screen: the list slides a little to the left as it fades, out of the way of the room's first text */
 @media (min-width:761px){html .index{transition:opacity .35s,color .3s,translate .45s cubic-bezier(.2,.7,.2,1)}.index.faded{translate:-24px 0}}
 .index.faded{opacity:0;pointer-events:none}
+/* wide screen, inside a room: first the other rooms and the name fade from the list, then the whole list */
+@media (min-width:761px){
+  .index>*,.index li{transition:opacity .35s}
+  .index.focus li:not(:has(a[aria-current="true"])),.index.focus>:not(ul,ol,nav,:has(li)){opacity:0}
+}
 .index.faded *{pointer-events:none!important}
 .index-bg{position:fixed;z-index:4;left:0;top:0;bottom:0;width:calc(var(--gl) + var(--list-w,18vw) + 72px);pointer-events:none;opacity:0;transform:translateX(-40px);transition:opacity .45s ease,transform .45s ease;
   --ibc:color-mix(in srgb,var(--c,#888) 16%,var(--bg));background:linear-gradient(to right,var(--ibc) 0,color-mix(in srgb,var(--ibc) 96%,transparent) 40%,color-mix(in srgb,var(--ibc) 80%,transparent) 62%,color-mix(in srgb,var(--ibc) 40%,transparent) 82%,color-mix(in srgb,var(--ibc) 1%,transparent) 100%)}

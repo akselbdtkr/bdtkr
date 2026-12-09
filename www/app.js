@@ -453,7 +453,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     e: 0,            // where the frame stands: share of its travel. Kept when you leave the room.
   }));
   const lists = [index, hero.querySelector(".index-flow")].map(nav => ({
-    nav, thumbs: [...nav.querySelectorAll(".thumb")], marks: [...nav.querySelectorAll(".pm")], links: [...nav.querySelectorAll("a")],
+    nav, thumbs: [...nav.querySelectorAll(".thumb")], marks: [...nav.querySelectorAll(".pm")], links: [...nav.querySelectorAll("a:not(.home-mark)")],
   }));
   let vw = 0, vh = 0, G = 24, raf = 0, active = -2, frozen = false, last = 0, lastY = scrollY, hotDown = 0, hotUp = 0, spin = 0, spinDir = 1, load = 0;
   let anim = null, idle = 0;           // the running jump animation; the list's fade timer
@@ -766,7 +766,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (DEBUG) dbg();
     if (scrolled && !phone()) {
       scrolled = false;
-      if (listHere(y, now)) showList();
+      // two steps: first only the room you are in stays in the list (the others fade), then the whole list goes
+      if (listHere(y, now)) { showList(); index.classList.toggle("focus", now >= 0 && !!secs[now] && y - secs[now].top >= vh * 0.2); }
       else if (!index.matches(":hover, :focus-within")) { clearTimeout(idle); index.classList.add("faded"); }
     }
     // the section colour is strong only at the very edge, so the navigation stays dark
@@ -899,6 +900,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   function showList() {
     if (phone()) return;
     index.classList.remove("faded");
+    if (!scrolled) index.classList.remove("focus");
     clearTimeout(idle);
     idle = setTimeout(() => { if (!listHere(scrollY, active) && !index.matches(":hover, :focus-within")) index.classList.add("faded"); }, 5000);
   }
