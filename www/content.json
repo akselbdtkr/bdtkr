@@ -855,23 +855,6 @@
       "summary": "Journalist siden 2021. Jeg har jobbet i Akershus Amtstidene og skrevet for Ballade, Kysten, Glåmdalen og Avisa Hordaland. Nå skriver jeg også for Signalen og De ensidige.",
       "items": [
         {
-          "type": "article",
-          "y": "bottom",
-          "href": "artikler.html#dykking",
-          "title": "På reise til fjordbunnen",
-          "img": "media/art-dyk-lars.webp"
-        },
-        {
-          "type": "image",
-          "src": "media/bilder-amta-1.webp",
-          "width": 1440,
-          "height": 1440,
-          "alt": "Bilde for Amta",
-          "size": "m",
-          "y": "bottom",
-          "tint": "#2d67b7"
-        },
-        {
           "type": "specs",
           "y": "bottom",
           "title": "Journalistikk",
@@ -888,7 +871,24 @@
               "Portrettintervjuer",
               "10+"
             ]
+          ],
+          "articles": [
+            {
+              "href": "artikler.html#dykking",
+              "title": "På reise til fjordbunnen",
+              "img": "media/art-dyk-lars.webp"
+            }
           ]
+        },
+        {
+          "type": "image",
+          "src": "media/bilder-amta-1.webp",
+          "width": 1440,
+          "height": 1440,
+          "alt": "Bilde for Amta",
+          "size": "m",
+          "y": "bottom",
+          "tint": "#2d67b7"
         },
         {
           "type": "image",
