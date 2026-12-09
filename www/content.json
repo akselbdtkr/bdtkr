@@ -353,7 +353,7 @@
           "src": "media/signalen-nyd.webp",
           "width": 1800,
           "height": 1200,
-          "alt": "Bilde for Signalen",
+          "alt": "To menn fra NYD står foran et rødt trykkammer på brygga",
           "size": "l",
           "y": "middle",
           "tint": "#b72d39"
@@ -394,7 +394,7 @@
           "src": "media/signalen-arne.webp",
           "width": 1200,
           "height": 1800,
-          "alt": "Bilde for Signalen",
+          "alt": "Kunstmaler sitter i atelieret sitt, omgitt av malerier og et selvportrett",
           "size": "m",
           "y": "top",
           "tint": "#b7672d"
@@ -404,7 +404,7 @@
           "src": "media/signalen-wenche.webp",
           "width": 1013,
           "height": 1800,
-          "alt": "Bilde for Signalen",
+          "alt": "Kunstner i grønn kjole står ved et stort, grønt maleri",
           "size": "m",
           "y": "bottom",
           "tint": "#2d7eb7"
@@ -414,7 +414,7 @@
           "src": "media/signalen-20250530-dsc08054.webp",
           "width": 1800,
           "height": 1200,
-          "alt": "Bilde for Signalen",
+          "alt": "To unge menn lener seg mot hverandre på dekket av båten Dronningen",
           "size": "l",
           "y": "middle",
           "tint": "#2d67b7"
@@ -730,7 +730,7 @@
           "type": "text",
           "y": "top",
           "heading": "Produktvideoer",
-          "body": "Jeg produserer, klipper og står foran kamera i produkpresentasjonsvideoene til DBS, og viser frem de nyeste modellene. For å få bedre lysforhold på sykkelverkstedet har jeg brukt dusjforheng og fastlys.",
+          "body": "Jeg produserer, klipper og står foran kamera i produktpresentasjonsvideoene til DBS, og viser frem de nyeste modellene. For å få bedre lysforhold på sykkelverkstedet har jeg brukt dusjforheng og fastlys.",
           "links": [
             {
               "label": "DBS på YouTube",
@@ -752,7 +752,7 @@
           "type": "text",
           "y": "middle",
           "heading": "Produktfoto",
-          "body": "Jeg løste produktfoto med hvit bakgrunn i et lite rom hos DBS, med tre blitser og automatisert etterprossering i Bridge og Photoshop."
+          "body": "Jeg løste produktfoto med hvit bakgrunn i et lite rom hos DBS, med tre blitser og automatisert etterprosessering i Bridge og Photoshop."
         },
         {
           "type": "image",
@@ -845,7 +845,7 @@
           "src": "media/bilder-amta-1.webp",
           "width": 1440,
           "height": 1440,
-          "alt": "Bilde for Amta",
+          "alt": "To eldre badere svømmer ute i fjorden",
           "size": "m",
           "y": "bottom",
           "tint": "#2d67b7"
@@ -855,7 +855,7 @@
           "src": "media/bilder-amta-2.webp",
           "width": 1440,
           "height": 1440,
-          "alt": "Bilde for Amta",
+          "alt": "Par i badetøy smiler mot kameraet i sommersola",
           "size": "m",
           "y": "middle",
           "tint": "#b7502d"
@@ -865,7 +865,7 @@
           "src": "media/bilder-amta-3.webp",
           "width": 1440,
           "height": 1440,
-          "alt": "Bilde for Amta",
+          "alt": "To kvinner leser bøker i solstoler på stranda",
           "size": "m",
           "y": "top",
           "tint": "#b7392d"
