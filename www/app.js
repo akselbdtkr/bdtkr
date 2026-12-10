@@ -1225,9 +1225,10 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // both sides: wide enough to clear the list on the left, and the arrows, the × and the caption on the right
     if (vh <= 500) {
       const G = 16, sb = safeProbe.getBoundingClientRect().height;
-      const lefts = [vEl.querySelector(".v-nav").getBoundingClientRect().left, vX.getBoundingClientRect().left];
-      if (vCap.textContent) lefts.push(vCap.getBoundingClientRect().left);
-      const mm = Math.max(right + 24, vw - Math.min(...lefts) + 24);
+      const nav = vEl.querySelector(".v-nav").getBoundingClientRect(), xr = vX.getBoundingClientRect();
+      // room for the caption to the right of the picture, between the × and the arrows
+      const capRoom = vCap.textContent ? vw - nav.right + 150 + 20 : 0;
+      const mm = Math.max(right + 24, vw - Math.min(nav.left, xr.left) + 24, capRoom);
       return { x: mm, y: G, w: Math.max(80, vw - 2 * mm), h: Math.max(80, vh - G - Math.max(G, sb)) };
     }
     // and never down onto the caption: at least the margin between them
@@ -1245,7 +1246,15 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (hh > A.h) { hh = A.h; w = hh * ar; }
     return { x: A.x + (A.w - w) / 2, y: A.y + (A.h - hh) / 2, w, h: hh };
   }
-  function vPlace(r) { viewer.r = r; for (const el of [vBox]) Object.assign(el.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` }); }
+  function vPlace(r) {
+    viewer.r = r; for (const el of [vBox]) Object.assign(el.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
+    // a phone on its side: the caption leans against the picture, in the middle of the room between the × and the arrows
+    if (vh <= 500 && !phone()) {
+      const xr = vX.getBoundingClientRect(), nav = vEl.querySelector(".v-nav").getBoundingClientRect();
+      vEl.style.setProperty("--cap-x", `${Math.round(r.x + r.w + 20)}px`);
+      vEl.style.setProperty("--cap-y", `${Math.round((xr.bottom + nav.top) / 2)}px`);
+    }
+  }
   function vShow(i, dir = 0) {
     const ps = picsOf(viewer.sec); viewer.i = (i + ps.length) % ps.length;
     const it = ps[viewer.i];

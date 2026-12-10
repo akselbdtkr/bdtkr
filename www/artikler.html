@@ -613,11 +613,10 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 }
 /* a phone on its side: the viewer's picture fills the height; its caption and the arrows stand at the right, the arrows at the bottom */
 @media (min-width:761px) and (max-height:500px){
-  /* the arrows under each other in the corner, and the ×, as far from the edges as the buttons of the page; the caption above the arrows */
+  /* the arrows under each other in the corner, and the ×, as far from the edges as the buttons of the page; the caption beside the picture, between the × and the arrows */
   .v-x{top:var(--edge);right:var(--edge)}
   .v-nav{left:auto;right:var(--edge);bottom:var(--edge);transform:none;flex-direction:column;gap:10px}
-  .v-cap{left:auto;right:var(--edge);width:150px;bottom:calc(var(--edge) + 134px + 16px);text-align:right;font-size:14px}
-  .viewer.is-vid .v-cap{bottom:calc(var(--edge) + 164px + 16px)}
+  .v-cap{left:var(--cap-x,auto);right:var(--edge);width:auto;top:var(--cap-y,50%);bottom:auto;transform:translateY(-50%);text-align:left;font-size:14px}
   .v-count{min-width:4.5em}
   /* the list of pictures on the left may use the whole height of the screen */
   .v-list{max-height:100svh;padding-block:16px}
