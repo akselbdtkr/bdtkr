@@ -613,11 +613,16 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 }
 /* a phone on its side: the viewer's picture fills the height; its caption and the arrows stand at the right, the arrows at the bottom */
 @media (min-width:761px) and (max-height:500px){
-  .v-nav{left:auto;right:var(--gr);transform:none;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);gap:12px}
-  .v-cap{left:auto;right:var(--gr);width:200px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px + 48px + 14px);text-align:center;font-size:14px}
+  /* the arrows under each other in the corner, and the ×, as far from the edges as the buttons of the page; the caption above the arrows */
+  .v-x{top:var(--edge);right:var(--edge)}
+  .v-nav{left:auto;right:var(--edge);bottom:var(--edge);transform:none;flex-direction:column;gap:10px}
+  .v-cap{left:auto;right:var(--edge);width:150px;bottom:calc(var(--edge) + 134px + 16px);text-align:right;font-size:14px}
+  .viewer.is-vid .v-cap{bottom:calc(var(--edge) + 164px + 16px)}
   .v-count{min-width:4.5em}
+  /* the list of pictures on the left may use the whole height of the screen */
+  .v-list{max-height:100svh;padding-block:16px}
   /* the navigation of the page much nearer the edges, in the corners (clear of the notch, which is in the middle of the side) */
-  :root{--nav-in:calc(var(--gl) / 2 + 8px)}
+  :root{--nav-in:calc(var(--gl) / 2 + 8px);--edge:max(8px,calc(var(--g) - var(--nav-in)))}
   /* the same distance from the bottom as the up arrow has from the top (the home bar's safe area made it larger, over the content) */
   .list-btn,.foot,.back-btn{bottom:max(8px,calc(var(--g) - var(--nav-in)))}
   /* a phone cannot hover over the list: a tap on the button brings it */

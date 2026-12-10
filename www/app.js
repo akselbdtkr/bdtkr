@@ -1221,12 +1221,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // centred on the screen: the same margin on both sides, wide enough to clear the pictures in the list
     const right = Math.max(vList.getBoundingClientRect().left, ...[...vList.children].map(b => b.getBoundingClientRect().right));
     const m = Math.max(72, right + 40), mv = 100;
-    // a phone on its side: the picture has the whole height within the margins; its caption and the arrows stand to its right
+    // a phone on its side: the picture has the whole height, in the middle of the screen, with the same margin on
+    // both sides: wide enough to clear the list on the left, and the arrows, the × and the caption on the right
     if (vh <= 500) {
-      const G = 16, nav = vEl.querySelector(".v-nav").getBoundingClientRect(), xr = vX.getBoundingClientRect();
-      const right = Math.min(nav.left, vCap.textContent ? vCap.getBoundingClientRect().left : Infinity, xr.left) - 24;
-      const top = G, bottom = nav.bottom;   // down to the foot of the arrows (above the home bar)
-      return { x: m, y: top, w: Math.max(80, right - m), h: Math.max(80, bottom - top) };
+      const G = 16, sb = safeProbe.getBoundingClientRect().height;
+      const lefts = [vEl.querySelector(".v-nav").getBoundingClientRect().left, vX.getBoundingClientRect().left];
+      if (vCap.textContent) lefts.push(vCap.getBoundingClientRect().left);
+      const mm = Math.max(right + 24, vw - Math.min(...lefts) + 24);
+      return { x: mm, y: G, w: Math.max(80, vw - 2 * mm), h: Math.max(80, vh - G - Math.max(G, sb)) };
     }
     // and never down onto the caption: at least the margin between them
     const capTop = vCap.textContent ? vCap.getBoundingClientRect().top - 24 : Infinity;
@@ -1235,7 +1237,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // the pictures in the list share the height so they all fit under each other, as the sections do
   function vSize() {
     const n = picsOf(viewer.sec).length, gap = 14;
-    vList.style.setProperty("--th", phone() ? "" : `${Math.max(28, Math.min(64, (vh - 170 - gap * (n - 1)) / n)).toFixed(1)}px`);
+    vList.style.setProperty("--th", phone() ? "" : `${Math.max(28, Math.min(64, (vh - (vh <= 500 && !phone() ? 40 : 170) - gap * (n - 1)) / n)).toFixed(1)}px`);
   }
   function vFit(it) {
     const A = vArea(), ar = it.width / it.height;
