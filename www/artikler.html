@@ -615,9 +615,10 @@ body.stats-open .hero{opacity:0;pointer-events:none}
 @media (min-width:761px) and (max-height:500px){
   /* the arrows under each other in the corner, and the ×, as far from the edges as the buttons of the page; the caption beside the picture, between the × and the arrows */
   .v-x{top:var(--edge);right:var(--edge)}
-  .v-nav{left:auto;right:var(--edge);bottom:var(--edge);transform:none;flex-direction:column;gap:10px}
+  .v-nav{left:auto;right:var(--edge);bottom:var(--edge);transform:none;flex-direction:column;gap:10px;width:48px}
   .v-cap{left:var(--cap-x,auto);right:var(--edge);width:auto;top:var(--cap-y,80px);bottom:auto;transform:none;text-align:left;font-size:14px}
-  .v-count{min-width:4.5em}
+  /* the column as wide as the buttons, so they line up with the ×; the count may stick out on both sides */
+  .v-count{min-width:0;white-space:nowrap}
   /* the list of pictures on the left may use the whole height of the screen */
   .v-list{max-height:100svh;padding-block:16px}
   /* the navigation of the page much nearer the edges, in the corners (clear of the notch, which is in the middle of the side) */
