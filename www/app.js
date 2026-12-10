@@ -1248,11 +1248,11 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   }
   function vPlace(r) {
     viewer.r = r; for (const el of [vBox]) Object.assign(el.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
-    // a phone on its side: the caption leans against the picture, in the middle of the room between the × and the arrows
+    // a phone on its side: the caption leans against the picture, at the top of the room between the × and the arrows
     if (vh <= 500 && !phone()) {
       const xr = vX.getBoundingClientRect(), nav = vEl.querySelector(".v-nav").getBoundingClientRect();
       vEl.style.setProperty("--cap-x", `${Math.round(r.x + r.w + 20)}px`);
-      vEl.style.setProperty("--cap-y", `${Math.round((xr.bottom + nav.top) / 2)}px`);
+      vEl.style.setProperty("--cap-y", `${Math.round(xr.bottom + 16)}px`);   // from the top of the room, growing downwards
     }
   }
   function vShow(i, dir = 0) {
