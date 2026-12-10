@@ -717,7 +717,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     if (now !== active) {
       active = now;
       for (const L of lists) {
-        L.links.forEach((a, i) => a.setAttribute("aria-current", i === now ? "true" : "false"));
+        L.links.forEach((a, i) => { a.setAttribute("aria-current", i === now ? "true" : "false"); a.closest("li")?.classList.toggle("cur", i === now); });   // a class as well: Safari does not always notice the attribute behind :has()
         L.marks.forEach((m, i) => (m.hidden = i !== now));
       }
       if (now < 0) listLabel.textContent = `1 av ${sections.length}`;   // the button always counts; before the rooms it points at the first

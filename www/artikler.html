@@ -159,7 +159,7 @@ h1{font-size:clamp(36px,4vw,60px);line-height:1;letter-spacing:-.03em;margin:0;f
 /* wide screen, inside a room: first the other rooms and the name fade from the list, then the whole list */
 @media (min-width:761px){
   .index>*,.index li{transition:opacity .35s}
-  .index.focus li:not(:has(a[aria-current="true"])),.index.focus>:not(ul,ol,nav,:has(li)){opacity:0}
+  .index.focus li:not(.cur),.index.focus>:not(ul,ol,nav,:has(li)){opacity:0}
 }
 .index.faded *{pointer-events:none!important}
 .index-bg{position:fixed;z-index:4;left:0;top:0;bottom:0;width:calc(var(--gl) + var(--list-w,18vw) + 72px);pointer-events:none;opacity:0;transform:translateX(-40px);transition:opacity .45s ease,transform .45s ease;
