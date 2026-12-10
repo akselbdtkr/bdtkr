@@ -422,6 +422,9 @@ function render(data) {
 }
 
 // ---------- motion ----------
+// a phone on its side: wide enough for the laptop layout, too low for hovering and for going round
+const lowWide = matchMedia("(min-width:761px) and (max-height:500px)");
+const noLoop = () => innerWidth <= 760 || lowWide.matches;
 function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections }) {
   const main = rooms[0].parentElement;
   const heroDown = hero.querySelector(".hero-down");
@@ -435,8 +438,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     upBtn.setAttribute("aria-label", prev ? `Forrige: ${prev.title}` : "Til forsiden");
     // the last room: on a laptop the page goes round to the start; on a phone it has an end, and the arrow
     // turns into a way back to the top
-    downBtn.dataset.go = next ? next.id : phone() ? "top" : "loop";
-    downBtn.textContent = phone() ? (next ? "↓" : "Til toppen ↑") : next ? `${next.title} ↓` : "Til starten ↓";
+    downBtn.dataset.go = next ? next.id : noLoop() ? "top" : "loop";
+    downBtn.textContent = phone() ? (next ? "↓" : "Til toppen ↑") : next ? `${next.title} ↓` : noLoop() ? "Til toppen ↑" : "Til starten ↓";
     downBtn.classList.toggle("wide", phone() && !next);
     downBtn.classList.toggle("round", downBtn.textContent === "↓");
     downBtn.setAttribute("aria-label", next ? `Neste: ${next.title}` : phone() ? "Til toppen" : "Til starten");
@@ -456,7 +459,6 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     nav, thumbs: [...nav.querySelectorAll(".thumb")], marks: [...nav.querySelectorAll(".pm")], links: [...nav.querySelectorAll("a:not(.home-mark)")],
   }));
   let vw = 0, vh = 0, G = 24, raf = 0, active = -2, frozen = false, last = 0, lastY = scrollY, hotDown = 0, hotUp = 0, spin = 0, spinDir = 1, load = 0;
-  const lowWide = matchMedia("(min-width:761px) and (max-height:500px)");
   let quietList = false;   // the list was used to go to another room: it keeps away until you scroll on or call it back
   let anim = null, idle = 0;           // the running jump animation; the list's fade timer
   let markFor = -1, markTail = null;
@@ -644,7 +646,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
         s.fu = s.L ? s.shape.uAtProgress(s.fe) * s.L : 0;
       }
     }
-    loopTop = phone() ? 1e9 : loop.offsetTop;   // no going round on a phone: the copy is hidden there
+    loopTop = noLoop() ? 1e9 : loop.offsetTop;   // no going round on a phone: the copy is hidden there
     // a caption too near the top of the screen goes under its picture (if there is room for it there)
     for (const s of secs) {
       const sr = s.track.parentElement.getBoundingClientRect();   // the stage
@@ -932,6 +934,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       index.style.setProperty("--or", `${Math.ceil(Math.hypot(Math.max(ox - ir.left, ir.right - ox), Math.max(oy - ir.top, ir.bottom - oy)) + 60)}px`);
       index.querySelectorAll("li").forEach((li, n) => li.style.setProperty("--i", n));
       document.body.classList.toggle("nav-open", open); listBtn.setAttribute("aria-expanded", open);
+    } else if (lowWide.matches && !index.classList.contains("faded")) {
+      // on its side the button also closes the list again
+      clearTimeout(idle); index.classList.add("faded"); index.classList.remove("focus");
     } else { quietList = false; showList(); }
   });
   // on a phone the list opens as a circle with soft edges growing out of the button, and closes back into it.
@@ -1017,7 +1022,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // so you come back to the room as you left it (a room you have not seen starts at the beginning)
   const landing = i => secs[i].top + (secs[i].L ? secs[i].shape.uAtProgress(secs[i].e) * secs[i].L : 0);
   // where everything is, read from the page right now (sizes can change after loading)
-  function refreshTops() { for (const s of secs) s.top = s.el.offsetTop; loopTop = phone() ? 1e9 : loop.offsetTop; }
+  function refreshTops() { for (const s of secs) s.top = s.el.offsetTop; loopTop = noLoop() ? 1e9 : loop.offsetTop; }
   const posOf = id => {
     refreshTops();
     if (id === "top") return 0;
