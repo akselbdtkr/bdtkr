@@ -1205,51 +1205,56 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     return `#${mix(n >> 16)}${mix((n >> 8) & 255)}${mix(n & 255)}`;
   };
   // the space the picture may fill: the whole screen within the margins, beside the list on a wide screen
+  // the viewer is fixed to the window: it measures the window as it is now (after turning the phone the page's own
+  // measures follow a little later, and on its side Safari's small screen height is lower than what is shown)
+  const W = () => document.documentElement.clientWidth, H = () => innerHeight, vPhone = () => W() <= 760;
   function vArea() {
-    if (phone()) {
+    if (vPhone()) {
       // in the middle between the × and the strip of pictures (or the caption above it), measured where they stand:
       // they are fixed to the window, which grows when Safari hides its toolbar
       const xb = vX.getBoundingClientRect(), lb = vList.getBoundingClientRect();
       if (xb.height && lb.height) {
         const capTop = vCap.textContent ? vCap.getBoundingClientRect().top : Infinity;
         const top = xb.bottom + 20, bottom = Math.min(lb.top, capTop) - 20;
-        return { x: 16, y: top, w: vw - 32, h: Math.max(80, bottom - top) };
+        return { x: 16, y: top, w: W() - 32, h: Math.max(80, bottom - top) };
       }
       const top = 64, bottom = 96 + 76 + 24 + (vCap.textContent ? 28 : 0);   // × above; the caption, the strip of pictures and the arrows below
-      return { x: 16, y: top, w: vw - 32, h: vh - top - bottom };
+      return { x: 16, y: top, w: W() - 32, h: H() - top - bottom };
     }
     // centred on the screen: the same margin on both sides, wide enough to clear the pictures in the list
     const right = Math.max(vList.getBoundingClientRect().left, ...[...vList.children].map(b => b.getBoundingClientRect().right));
     const m = Math.max(72, right + 40), mv = 100;
-    // a phone on its side: the picture has the whole height, in the middle of the screen, with the same margin on
-    // both sides: wide enough to clear the list on the left, and the arrows, the × and the caption on the right
-    if (vh <= 500) {
+    // a phone on its side: the picture has the whole height, between the list on the left and the arrows, the × and
+    // the caption on the right
+    if (H() <= 500) {
       const G = 16, sb = safeProbe.getBoundingClientRect().height;
       const nav = vEl.querySelector(".v-nav").getBoundingClientRect(), xr = vX.getBoundingClientRect();
       // room for the caption to the right of the picture, between the × and the arrows
-      const capRoom = vCap.textContent ? vw - nav.right + 150 + 20 : 0;
-      const mm = Math.max(right + 24, vw - Math.min(nav.left, xr.left) + 24, capRoom);
-      return { x: mm, y: G, w: Math.max(80, vw - 2 * mm), h: Math.max(80, vh - G - Math.max(G, sb)) };
+      const capRoom = vCap.textContent ? W() - nav.right + 150 + 20 : 0;
+      // the whole room between the list and the buttons; the picture stands in the middle of the screen where it fits
+      const ml = right + 24, mr = Math.max(W() - Math.min(nav.left, xr.left) + 24, capRoom);
+      return { x: ml, y: G, w: Math.max(80, W() - ml - mr), h: Math.max(80, H() - G - Math.max(G, sb)), cx: W() / 2 };
     }
     // and never down onto the caption: at least the margin between them
     const capTop = vCap.textContent ? vCap.getBoundingClientRect().top - 24 : Infinity;
-    return { x: m, y: mv, w: vw - 2 * m, h: Math.min(vh - mv, capTop) - mv };
+    return { x: m, y: mv, w: W() - 2 * m, h: Math.min(H() - mv, capTop) - mv };
   }
   // the pictures in the list share the height so they all fit under each other, as the sections do
   function vSize() {
     const n = picsOf(viewer.sec).length, gap = 14;
-    vList.style.setProperty("--th", phone() ? "" : `${Math.max(28, Math.min(64, (vh - (vh <= 500 && !phone() ? 40 : 170) - gap * (n - 1)) / n)).toFixed(1)}px`);
+    vList.style.setProperty("--th", vPhone() ? "" : `${Math.max(28, Math.min(64, (H() - (H() <= 500 && !vPhone() ? 40 : 170) - gap * (n - 1)) / n)).toFixed(1)}px`);
   }
   function vFit(it) {
     const A = vArea(), ar = it.width / it.height;
     let w = A.w, hh = w / ar;
     if (hh > A.h) { hh = A.h; w = hh * ar; }
-    return { x: A.x + (A.w - w) / 2, y: A.y + (A.h - hh) / 2, w, h: hh };
+    const x = A.cx != null ? clamp(A.cx - w / 2, A.x, A.x + A.w - w) : A.x + (A.w - w) / 2;
+    return { x, y: A.y + (A.h - hh) / 2, w, h: hh };
   }
   function vPlace(r) {
     viewer.r = r; for (const el of [vBox]) Object.assign(el.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
     // a phone on its side: the caption leans against the picture, at the top of the room between the × and the arrows
-    if (vh <= 500 && !phone()) {
+    if (H() <= 500 && !vPhone()) {
       const xr = vX.getBoundingClientRect(), nav = vEl.querySelector(".v-nav").getBoundingClientRect();
       vEl.style.setProperty("--cap-x", `${Math.round(r.x + r.w + 20)}px`);
       vEl.style.setProperty("--cap-y", `${Math.round(xr.bottom + 16)}px`);   // from the top of the room, growing downwards
@@ -1327,7 +1332,11 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     else if (ev.key === "ArrowLeft") { ev.preventDefault(); vShow(viewer.i - 1, -1); }
     else if ([" ", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(ev.key)) ev.preventDefault();
   });
-  addEventListener("resize", () => { if (viewer.open) { vSize(); vShow(viewer.i); } });
+  // turning the phone: placed again at once, and again when the window has settled (Safari reports the new size in steps)
+  const vRelayout = () => { if (viewer.open) { vSize(); vShow(viewer.i); } };
+  let vrt = 0;
+  addEventListener("resize", () => { vRelayout(); requestAnimationFrame(vRelayout); clearTimeout(vrt); vrt = setTimeout(vRelayout, 350); });
+  addEventListener("orientationchange", () => setTimeout(vRelayout, 500));
   // ---------- zoom: the wheel or two fingers, a double click or tap; drag to look around the picture ----------
   // Zoomed in, the arrows and the other pictures in the list give way: the chosen picture stays where it stood
   // in the list, with a black dot that shows which part of it fills the screen.
@@ -1340,15 +1349,15 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // keep the picture on the screen: once it is larger than the screen it always covers it
     const keep = (t, size, c, view) => { const a = size / 2 - c, b = view - size / 2 - c; return clamp(t, Math.min(a, b), Math.max(a, b)); };
     if (zm.s <= 1.001) { zm.s = 1; zm.x = zm.y = 0; }
-    zm.x = keep(zm.x, w, cx, vw); zm.y = keep(zm.y, hh, cy, vh);
+    zm.x = keep(zm.x, w, cx, W()); zm.y = keep(zm.y, hh, cy, H());
     vImg.style.transition = ease ? "transform .32s cubic-bezier(.2,.7,.2,1)" : "none";
     vImg.style.transform = zm.s > 1 ? `translate(${zm.x}px,${zm.y}px) scale(${zm.s})` : "";
     vEl.classList.toggle("zoomed", zm.s > 1);
     const cur = vList.querySelector('[aria-current="true"]');
     if (cur && vDot.parentNode !== cur) cur.append(vDot);
     const left = cx + zm.x - w / 2, top = cy + zm.y - hh / 2;
-    vDot.style.left = `${clamp((vw / 2 - left) / w, 0, 1) * 100}%`;
-    vDot.style.top = `${clamp((vh / 2 - top) / hh, 0, 1) * 100}%`;
+    vDot.style.left = `${clamp((W() / 2 - left) / w, 0, 1) * 100}%`;
+    vDot.style.top = `${clamp((H() / 2 - top) / hh, 0, 1) * 100}%`;
   }
   function zoomAt(px, py, ns, ease) {
     if (viewer.vid) return;   // a video is not zoomed
