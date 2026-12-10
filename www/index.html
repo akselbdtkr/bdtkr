@@ -617,6 +617,10 @@ body.stats-open .hero{opacity:0;pointer-events:none}
   .v-count{min-width:4.5em}
   /* the navigation of the page much nearer the edges, in the corners (clear of the notch, which is in the middle of the side) */
   :root{--nav-in:calc(var(--gl) / 2 + 8px)}
+  /* the same distance from the bottom as the up arrow has from the top (the home bar's safe area made it larger, over the content) */
+  .list-btn,.foot,.back-btn{bottom:max(8px,calc(var(--g) - var(--nav-in)))}
+  /* a phone cannot hover over the list: a tap on the button brings it */
+  .list-btn{pointer-events:auto!important;cursor:pointer}
 }
 @media (min-width:761px) and (max-height:500px){
   .s-wrap{align-items:start;padding-top:24px}
@@ -735,7 +739,7 @@ body.viewing .back-btn{opacity:0;pointer-events:none}
 <figure><img src="media/signalen-wenche.webp" alt="Kunstner i grønn kjole står ved et stort, grønt maleri" width="1013" height="1800" loading="lazy"></figure>
 <figure><img src="media/signalen-20250530-dsc08054.webp" alt="To unge menn lener seg mot hverandre på dekket av båten Dronningen" width="1800" height="1200" loading="lazy"></figure>
 <h3>Visuelt</h3>
-<p>Jeg arrangerte innspillsrunder og intervjuet fagfolk og historisk involverte. Jeg oppdrev arkivmateriale og studerte ikonografien i kollektivtrafikken på Nesodden. Til Signalen leverte jeg logo, logotekst, ikonografi, rutetabeller, linjekart og mye mer. Stener Vaagland leverte layout!</p>
+<p>Jeg holdt innspillsrunder, intervjuet fagfolk og fant arkivmateriale om kollektivtrafikken på Nesodden. Til Signalen laget jeg logo, ikoner, rutetabeller og linjekart. Stener Vaagland leverte layout!</p>
 <p><a href="https://stener-vaagland.com/">Stener Vaagland</a></p>
 <figure><img src="media/design-dsc04228.webp" alt="Vårutgaven 2026" width="1012" height="1454" loading="lazy"><figcaption>Vårutgaven 2026</figcaption></figure>
 <figure><img src="media/design-dsc04246.webp" alt="Analogfoto fra UNK" width="1181" height="957" loading="lazy"></figure>
