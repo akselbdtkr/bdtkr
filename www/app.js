@@ -456,6 +456,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     nav, thumbs: [...nav.querySelectorAll(".thumb")], marks: [...nav.querySelectorAll(".pm")], links: [...nav.querySelectorAll("a:not(.home-mark)")],
   }));
   let vw = 0, vh = 0, G = 24, raf = 0, active = -2, frozen = false, last = 0, lastY = scrollY, hotDown = 0, hotUp = 0, spin = 0, spinDir = 1, load = 0;
+  const lowWide = matchMedia("(min-width:761px) and (max-height:500px)");
   let quietList = false;   // the list was used to go to another room: it keeps away until you scroll on or call it back
   let anim = null, idle = 0;           // the running jump animation; the list's fade timer
   let markFor = -1, markTail = null;
@@ -783,13 +784,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // phone: a short thicker stretch of the list button's outline runs round it while the page moves, as if loading;
     // the back arrow to the statistics has it too, on every screen. Clockwise going on, anticlockwise going back
     const backOn = backRing && document.body.classList.contains("from-stats");
-    if (phone() || backOn) {
+    const ringed = phone() || lowWide.matches;   // the list button has its live outline on a phone, also on its side
+    if (ringed || backOn) {
       const d = y - lastY, dy = Math.abs(d);
       if (dy > 0.5) spinDir = Math.sign(d);
       spin = (((spin + d * 0.2 + (load > 0.02 ? spinDir * dt * 0.03 : 0)) % 360) + 360) % 360;   // slow and calm
       load = dy > 0.5 ? Math.min(1, load + dt / 120) : load * Math.pow(0.9, dt / 16);
       if (load < 0.01) load = 0; else moving = true;
-      if (phone()) drawRing(listBtn, ringPath, spin / 360, load);
+      if (ringed) drawRing(listBtn, ringPath, spin / 360, load);
       if (backRing) drawRing(backBtn, backRing, spin / 360, backOn ? load : 0);
     }
     lastY = y;
