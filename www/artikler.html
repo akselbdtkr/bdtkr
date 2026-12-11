@@ -118,6 +118,12 @@ h1{font-size:clamp(36px,4vw,60px);line-height:1;letter-spacing:-.03em;margin:0;f
 .txt.flow{max-width:none!important}
 .txt.flow h3{break-after:avoid}
 .txt.flow p{orphans:2;widows:2}
+/* a wide screen: a paragraph is rather not split, and never with only a few lines left at the foot or the top of a column */
+@media (min-width:761px) and (min-height:501px){.txt.flow p{orphans:4;widows:4}}
+/* a lifted-out sentence: large, between the texts, only where there is room for it */
+.txt.quote{width:calc(var(--tw,16rem) * 1.6);margin:0}
+.txt.quote p{font-size:clamp(24px,2.2vw,34px);line-height:1.18;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+@media (max-width:760px),(max-height:500px){.txt.quote{display:none}}
 .txt.flow .part>:not(p,h3){break-inside:avoid}
 .size-l{height:62svh}
 .size-m{height:52svh}

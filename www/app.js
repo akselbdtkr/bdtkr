@@ -378,6 +378,8 @@ function render(data) {
       : it.type === "video" ? tag(clip(it, `size-${it.size || "m"} y-${it.y || "middle"}`), it)
       : it.type === "specs" ? specs(it)
       : it.type === "article" ? h("div", { class: `txt art y-${it.y || "middle"}` }, artLink(it))
+      // a sentence from the text, lifted out and set large: on a wide screen it puts weight on a point in the text
+      : it.type === "quote" ? h("blockquote", { class: `txt quote y-${it.y || "middle"}`, "aria-hidden": "true" }, h("p", {}, it.text))
       : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links), artList(it.articles)));
     // texts that follow each other run together as one text, broken into as many columns as the height of the
     // screen asks for (see flowCols): one long column on a low screen is too tall, many short ones on a tall screen too low
@@ -386,7 +388,8 @@ function render(data) {
     for (let k = 0; k < items.length; k++) {
       if (!(plain(s.items[k]) && plain(s.items[k + 1]))) { laid.push(items[k]); continue; }
       const y = s.items[k].y || "middle", run = [];
-      while (k < items.length && plain(s.items[k])) { items[k].className = "part"; run.push(items[k++]); }
+      // a new heading, or a text marked "break", starts a text of its own: the room gets its rhythm from them
+      while (k < items.length && plain(s.items[k]) && (!run.length || !(s.items[k].heading || s.items[k].break))) { items[k].className = "part"; run.push(items[k++]); }
       k--;
       laid.push(h("div", { class: `txt flow y-${y}` }, run));
     }
