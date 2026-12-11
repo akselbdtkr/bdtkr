@@ -113,6 +113,12 @@ h1{font-size:clamp(36px,4vw,60px);line-height:1;letter-spacing:-.03em;margin:0;f
 .txt{width:clamp(13rem,16vw,16.5rem)}
 .txt h3{font-size:16px;margin:0 0 6px;font-weight:600}
 .txt p{margin:0;font-size:15px;line-height:1.55}
+/* texts run together: a little air between them, a heading never alone at the foot of a column */
+.txt.flow .part+.part{margin-top:1.4em}
+.txt.flow{max-width:none!important}
+.txt.flow h3{break-after:avoid}
+.txt.flow p{orphans:2;widows:2}
+.txt.flow .part>:not(p,h3){break-inside:avoid}
 .size-l{height:62svh}
 .size-m{height:52svh}
 .size-s{height:30svh}

@@ -379,6 +379,17 @@ function render(data) {
       : it.type === "specs" ? specs(it)
       : it.type === "article" ? h("div", { class: `txt art y-${it.y || "middle"}` }, artLink(it))
       : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links), artList(it.articles)));
+    // texts that follow each other run together as one text, broken into as many columns as the height of the
+    // screen asks for (see flowCols): one long column on a low screen is too tall, many short ones on a tall screen too low
+    const plain = it => it?.type === "text" && !it.articles;
+    const laid = [];
+    for (let k = 0; k < items.length; k++) {
+      if (!(plain(s.items[k]) && plain(s.items[k + 1]))) { laid.push(items[k]); continue; }
+      const y = s.items[k].y || "middle", run = [];
+      while (k < items.length && plain(s.items[k])) { items[k].className = "part"; run.push(items[k++]); }
+      k--;
+      laid.push(h("div", { class: `txt flow y-${y}` }, run));
+    }
     return h("section", { class: s.still ? "sec still" : "sec", id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
       h("div", { class: "stage" },
         h("div", { class: "track" },
@@ -394,7 +405,7 @@ function render(data) {
             linkList(s.links)),
           // on a phone the line of year and role stands in its own narrow column beside the header
           h("p", { class: "meta-col", "aria-hidden": "true" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
-          items,
+          laid,
           s.finder && h("button", { class: "finder", type: "button", "data-sec": i, "data-img": pics.length, "aria-label": s.finder.caption || s.finder.alt },
             h("span", { class: "ripple", "aria-hidden": "true" }),
             svgWake(),
@@ -578,7 +589,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   function fitBottom() {
     const R = document.documentElement.style;
     vw = document.documentElement.clientWidth;   // know the width before deciding whether this is a phone
-    if (!phone()) { R.removeProperty("--pb"); R.removeProperty("--avail"); document.querySelectorAll(".stage .track > .txt").forEach(t => { t.style.width = ""; }); return; }
+    if (!phone()) { R.removeProperty("--pb"); R.removeProperty("--avail"); document.querySelectorAll(".stage .track > .txt:not(.flow)").forEach(t => { t.style.width = ""; }); return; }
     const st = document.querySelector(".stage"), tr = st && st.querySelector(".track");
     const b = listBtn.getBoundingClientRect();
     if (!tr || !b.height) return;
@@ -593,15 +604,30 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     R.setProperty("--avail", `${Math.max(120, Math.round(limit - pt - 16))}px`);
     // a text too tall for the room on a small phone gets wider, so it takes fewer lines
     const room = limit - pt;
-    for (const t of document.querySelectorAll(".stage .track > .txt")) {
+    for (const t of document.querySelectorAll(".stage .track > .txt:not(.flow)")) {
       t.style.width = "";
       // on its side a text column never takes more than half the screen
       for (const w of innerWidth > innerHeight ? [42, 50] : [76, 84]) { if (t.offsetHeight <= room) break; t.style.width = `${w}vw`; }
     }
   }
   let listShift = 0;   // how far the list has moved in from its place (a phone on its side)
+  // a text that runs on: as many columns, side by side, as it takes to keep it inside the room's height
+  function flowCols() {
+    for (const f of document.querySelectorAll(".stage .track > .txt.flow")) {
+      const tr = f.parentElement, cs = getComputedStyle(tr);
+      Object.assign(f.style, { columnCount: "", columnGap: "", columnFill: "", width: "", height: "" });
+      const w = f.offsetWidth, gap = parseFloat(cs.columnGap) || 24;
+      const avail = Math.floor(tr.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+      if (!w || avail <= 0 || f.offsetHeight <= avail) continue;
+      // each column filled from the top to the foot of the room before the text goes on in the next
+      Object.assign(f.style, { height: `${avail}px`, columnFill: "auto", columnGap: `${gap}px`, columnCount: 1 });
+      const n = Math.min(16, Math.max(2, Math.round((f.scrollWidth + gap) / (w + gap))));
+      Object.assign(f.style, { columnCount: n, width: `${Math.round(n * w + (n - 1) * gap)}px` });
+    }
+  }
   function measure() {
     fitBottom();
+    flowCols();
     // on a wide screen the list stands at the left, the middle of the height: it is made smaller if the screen is
     // too low for it (a phone on its side)
     // on a wide screen the list stands at the left. On a low screen (a phone on its side) it moves in, to the
