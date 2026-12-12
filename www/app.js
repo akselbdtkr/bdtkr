@@ -618,12 +618,17 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   function flowCols() {
     for (const f of document.querySelectorAll(".stage .track > .txt.flow")) {
       const tr = f.parentElement, cs = getComputedStyle(tr);
-      Object.assign(f.style, { columnCount: "", columnGap: "", columnFill: "", width: "", height: "" });
+      Object.assign(f.style, { columnCount: "", columnGap: "", columnFill: "", width: "", height: "", alignSelf: "" });
       const w = f.offsetWidth, gap = parseFloat(cs.columnGap) || 24;
-      const avail = Math.floor(tr.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+      // never more than the screen's small height (Safari's toolbar out) allows, so it stays on the screen either way
+      const pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+      let avail = Math.floor(Math.min(tr.clientHeight, screenH()) - pt - pb);
+      // a phone on its side: the text ends above the buttons at the foot of the screen
+      const lb = listBtn.getBoundingClientRect();
+      if (lowWide.matches && lb.height) avail = Math.min(avail, Math.floor(screenH() - (innerHeight - lb.top) - pt - 12));
       if (!w || avail <= 0 || f.offsetHeight <= avail) continue;
       // each column filled from the top to the foot of the room before the text goes on in the next
-      Object.assign(f.style, { height: `${avail}px`, columnFill: "auto", columnGap: `${gap}px`, columnCount: 1 });
+      Object.assign(f.style, { height: `${avail}px`, alignSelf: "flex-start", columnFill: "auto", columnGap: `${gap}px`, columnCount: 1 });
       const n = Math.min(16, Math.max(2, Math.round((f.scrollWidth + gap) / (w + gap))));
       Object.assign(f.style, { columnCount: n, width: `${Math.round(n * w + (n - 1) * gap)}px` });
     }

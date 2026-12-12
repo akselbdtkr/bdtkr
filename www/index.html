@@ -30,6 +30,8 @@
    TYPE Schibsted Grotesk, heavy for names and titles, regular for text
    LAYOUT laptop: portrait left, name, intro and the room list right; phone: portrait, name, intro, list stacked.
    Content comes from content.json (or a CMS returning the same shape); layout lives here, motion in app.js + scroll-model.js */
+/* Safari on a phone on its side must not enlarge the text by itself: the layout measures it as it is */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{--u:8px;--vm:max(14svh,calc(var(--u) * 14));color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:var(--ink);--accent:#141414;--g:max(5vw,16px);--gl:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px));--font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto}
