@@ -629,8 +629,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       if (!w || avail <= 0 || f.offsetHeight <= avail) continue;
       // each column filled from the top to the foot of the room before the text goes on in the next
       Object.assign(f.style, { height: `${avail}px`, alignSelf: "flex-start", columnFill: "auto", columnGap: `${gap}px`, columnCount: 1 });
-      const n = Math.min(16, Math.max(2, Math.round((f.scrollWidth + gap) / (w + gap))));
-      Object.assign(f.style, { columnCount: n, width: `${Math.round(n * w + (n - 1) * gap)}px` });
+      // as many columns as the text takes: counted from where its lines really stand (Safari does not count the columns
+      // that run over the box in its scroll width), and the box made that wide so what follows stands after it
+      const rg = document.createRange(); rg.selectNodeContents(f);
+      const ends = () => Math.max(...[...rg.getClientRects()].map(r => r.right));
+      for (let n = 2; n <= 16; n++) {
+        Object.assign(f.style, { columnCount: n, width: `${Math.round(n * w + (n - 1) * gap)}px` });
+        if (ends() <= f.getBoundingClientRect().right + 1) break;
+      }
     }
   }
   function measure() {
