@@ -628,7 +628,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       // a phone on its side: the text ends above the buttons at the foot of the screen
       const lb = listBtn.getBoundingClientRect();
       // (measured on the whole screen, with Safari's toolbar away, as it is while one reads: the room is that high on its side)
-      if (lowWide.matches && lb.height) avail = Math.floor(Math.min(tr.clientHeight, lvhProbe.offsetHeight || innerHeight) - (innerHeight - lb.top) - pt - 12);
+      // the buttons' room is taken from their style, not from where they stand, so it does not change while Safari's toolbar moves
+      if (lowWide.matches && lb.height) avail = Math.floor(Math.min(tr.clientHeight, lvhProbe.offsetHeight || innerHeight) - (lb.height + (parseFloat(getComputedStyle(listBtn).bottom) || 0)) - pt - 12);
       if (!w || avail <= 0 || f.offsetHeight <= avail) continue;
       // each column filled from the top to the foot of the room before the text goes on in the next
       Object.assign(f.style, { height: `${avail}px`, alignSelf: "flex-start", columnFill: "auto", columnGap: `${gap}px`, columnCount: 1 });
@@ -676,7 +677,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
         s.fr ??= Math.random();
         s.fw = s.finder.offsetWidth; s.fh = s.finder.offsetHeight;
         const pad = 24, lo = 0.12 * s.travel + vw / 2 - s.fw / 2, hi = 0.9 * s.travel + vw / 2 - s.fw / 2;
-        const busy = [...s.track.children].filter(c => (c.matches("figure") || c.matches(".head")) && c.offsetWidth)
+        const busy = [...s.track.children].filter(c => c.matches("figure, .head, .txt") && c.offsetWidth)   // clear of pictures and text
           .map(c => [c.offsetLeft - pad - s.fw, c.offsetLeft + c.offsetWidth + pad]).sort((a, b) => a[0] - b[0]);
         const free = []; let x = lo;
         for (const [a, b] of busy) { if (a > x) free.push([x, Math.min(a, hi)]); x = Math.max(x, b); if (x >= hi) break; }
