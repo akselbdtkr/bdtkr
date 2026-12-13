@@ -594,6 +594,9 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 }
 /* a caption that would come too near the top of the screen stands under its picture instead */
 .bleed.cap-below figcaption{bottom:auto;top:calc(100% + 18px)}
+/* beside the picture (a phone on its side): it takes its own room in the track */
+.bleed.cap-side{margin-right:196px}
+.bleed.cap-side figcaption{bottom:0;top:auto;left:calc(100% + 16px);right:auto;width:180px}
 /* the portrait opens like a picture in the viewer, with the numbers beside it */
 .stats-pic{cursor:zoom-in}
 body.stats-open .hero{opacity:0;pointer-events:none}

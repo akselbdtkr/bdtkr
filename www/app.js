@@ -582,6 +582,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const vhProbe = h("div", { "aria-hidden": "true", style: "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none" });
   document.body.append(vhProbe);
   const screenH = () => vhProbe.offsetHeight || window.innerHeight;
+  const lvhProbe = h("div", { "aria-hidden": "true", style: "position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none" });
+  document.body.append(lvhProbe);
   // the safe areas: its height is the bottom one now, its width the top one (a phone with a notch or an island has a home bar too)
   const safeProbe = h("div", { "aria-hidden": "true", style: "position:fixed;top:0;left:0;width:env(safe-area-inset-top,0px);height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none" });
   document.body.append(safeProbe);
@@ -625,7 +627,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       let avail = Math.floor(Math.min(tr.clientHeight, screenH()) - pt - pb);
       // a phone on its side: the text ends above the buttons at the foot of the screen
       const lb = listBtn.getBoundingClientRect();
-      if (lowWide.matches && lb.height) avail = Math.min(avail, Math.floor(screenH() - (innerHeight - lb.top) - pt - 12));
+      // (measured on the whole screen, with Safari's toolbar away, as it is while one reads: the room is that high on its side)
+      if (lowWide.matches && lb.height) avail = Math.floor(Math.min(tr.clientHeight, lvhProbe.offsetHeight || innerHeight) - (innerHeight - lb.top) - pt - 12);
       if (!w || avail <= 0 || f.offsetHeight <= avail) continue;
       // each column filled from the top to the foot of the room before the text goes on in the next
       Object.assign(f.style, { height: `${avail}px`, alignSelf: "flex-start", columnFill: "auto", columnGap: `${gap}px`, columnCount: 1 });
@@ -694,7 +697,10 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
         const c = f.querySelector("figcaption"), pic = f.querySelector(".pic"); if (!c || !pic) continue;
         f.classList.remove("cap-below"); f.style.height = "";
         const r = pic.getBoundingClientRect(), top = r.top - sr.top, bottom = sr.bottom - r.bottom, ch = c.offsetHeight;
+        f.classList.remove("cap-side");
         if (top >= ch + 10 + 60) continue;                       // room enough above
+        // a phone on its side: no room above or below, the caption stands beside the picture, at its foot
+        if (lowWide.matches && bottom < ch + 18 + 60) { f.classList.add("cap-side"); continue; }
         f.classList.add("cap-below");
         // no room under it either (a low screen): the picture gives up a little of its height for the caption
         const short = ch + 18 + 60 - bottom;
