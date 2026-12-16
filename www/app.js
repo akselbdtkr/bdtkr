@@ -3,7 +3,7 @@
 // Content shape (a CMS can return the same JSON from any URL; set data-content on #app):
 //   site:     { name, role, lead?, intro: [text], links?: [{label, href}], portrait: {src,width,height,alt,flat?},
 //               contact: {email, phone, org?}, note? }
-//   sections: [{ id, kind, title, year, role, summary, links?, color, ink?, hidden? (only with ?utkast),
+//   sections: [{ id, kind, title, navTitle? (shorter, in the list and links), year, role, summary, links?, color, ink?, hidden? (only with ?utkast),
 //                items: [ {type:"text", heading?, body?, links?, y}, {type:"image", src, width, height, alt,
 //                         size:"s"|"m"|"l", y, caption?, glow?, flat?},
 //                         {type:"video", src, poster, width, height, alt, size, y, caption?, tint?} ] }]
@@ -281,9 +281,9 @@ function sectionList(sections, cls, home) {
     home && h("a", { class: "home-mark", href: home.href, "aria-label": home.label, title: home.label },
       h("img", { src: "media/logo-mark.svg", alt: "", width: 10, height: 6, draggable: "false" }),
       home.name && h("span", { class: "home-name" }, home.name)),
-    h("ol", {}, sections.map(s => h("li", {}, h("a", { href: `#${s.id}`, "aria-label": s.title },
+    h("ol", {}, sections.map(s => h("li", {}, h("a", { href: `#${s.id}`, "aria-label": s.navTitle || s.title },
       h("span", { class: `thumb ${s.logo ? "logo" : ""}` },
-        s.logo ? h("img", { src: s.logo.src, alt: "", draggable: "false" }) : h("b", { class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
+        s.logo ? h("img", { src: s.logo.src, alt: "", draggable: "false" }) : h("b", { class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.navTitle || s.title),
         h("span", { class: "hm", "aria-hidden": "true" }),
         h("span", { class: "pm", "aria-hidden": "true" })),
       (s.year || s.role) && h("span", { class: "info" }, period(s.year) || s.role))))));
@@ -334,7 +334,7 @@ function render(data) {
           // a small title among the pictures, one for each article: it leads to the start of the article
           if (it.type === "title") {
             const s = sections.find(x => x.id === it.sec);
-            return s && h("a", { class: "g-title", href: `#${s.id}`, "--jx": it.jx, "--jy": it.jy }, h("b", {}, s.title));
+            return s && h("a", { class: "g-title", href: `#${s.id}`, "--jx": it.jx, "--jy": it.jy }, h("b", {}, s.navTitle || s.title));
           }
           const f = picture({ ...it, caption: null, glow: false, eager: true }, `y-${it.y || "middle"}`);
           f.dataset.gotoSec = it.goto.sec; f.dataset.gotoImg = it.goto.img;
@@ -361,7 +361,7 @@ function render(data) {
       // the page links as buttons at the bottom, one at each side of the column
       site.links?.length && h("p", { class: "btns" }, site.links.map(statsOr),
         // on a phone the first down arrow lies here, in the page, on the same line as the links
-        h("button", { class: "nav-btn down round hero-down", type: "button", "data-go": sections[0]?.id || "flow", "aria-label": sections[0] ? `Neste: ${sections[0].title}` : "Til innholdslista" }, "↓")),
+        h("button", { class: "nav-btn down round hero-down", type: "button", "data-go": sections[0]?.id || "flow", "aria-label": sections[0] ? `Neste: ${sections[0].navTitle || sections[0].title}` : "Til innholdslista" }, "↓")),
       site.note && h("p", { class: "note" }, site.note))));
   // the name's size is a share of the column's width: measured once in the real font, so the widest line fits exactly
   const fitName = () => {
@@ -479,14 +479,14 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   function setArrows(i) {
     const prev = sections[i - 1], next = sections[i + 1];
     upBtn.dataset.go = prev ? prev.id : "top";
-    upBtn.setAttribute("aria-label", prev ? `Forrige: ${prev.title}` : "Til forsiden");
+    upBtn.setAttribute("aria-label", prev ? `Forrige: ${prev.navTitle || prev.title}` : "Til forsiden");
     // the last room: on a laptop the page goes round to the start; on a phone it has an end, and the arrow
     // turns into a way back to the top
     downBtn.dataset.go = next ? next.id : noLoop() ? "top" : "loop";
-    downBtn.textContent = phone() ? (next ? "↓" : "Til toppen ↑") : next ? `${next.title} ↓` : noLoop() ? "Til toppen ↑" : "Til starten ↓";
+    downBtn.textContent = phone() ? (next ? "↓" : "Til toppen ↑") : next ? `${next.navTitle || next.title} ↓` : noLoop() ? "Til toppen ↑" : "Til starten ↓";
     downBtn.classList.toggle("wide", phone() && !next);
     downBtn.classList.toggle("round", downBtn.textContent === "↓");
-    downBtn.setAttribute("aria-label", next ? `Neste: ${next.title}` : phone() ? "Til toppen" : "Til starten");
+    downBtn.setAttribute("aria-label", next ? `Neste: ${next.navTitle || next.title}` : phone() ? "Til toppen" : "Til starten");
     count.textContent = `${i + 1} av ${sections.length}`;
   }
   const secs = rooms.map((el, i) => ({
@@ -858,7 +858,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       downBtn.dataset.go = sections[0].id;   // straight on to the first room
       downBtn.textContent = "↓";
       downBtn.classList.add("round");
-      downBtn.setAttribute("aria-label", `Neste: ${sections[0].title}`);
+      downBtn.setAttribute("aria-label", `Neste: ${sections[0].navTitle || sections[0].title}`);
     }
     arrows.classList.toggle("hero", !!heroArrow);
     arrows.classList.toggle("on", now >= 0 || !!heroArrow);
