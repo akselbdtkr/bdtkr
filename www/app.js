@@ -747,9 +747,10 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       const sr = s.track.parentElement.getBoundingClientRect();   // the stage
       for (const f of s.track.querySelectorAll(":scope > figure")) {
         const c = f.querySelector("figcaption"), pic = f.querySelector(".pic"); if (!c || !pic) continue;
-        f.classList.remove("cap-below"); f.style.height = "";
+        // measured in its plain place: a caption still beside its picture (narrower) or under it gave another height,
+        // and the next measuring came to the other answer, back and forth for ever (Safari on its side: the page jumped)
+        f.classList.remove("cap-below", "cap-side"); f.style.height = "";
         const r = pic.getBoundingClientRect(), top = r.top - sr.top, bottom = sr.bottom - r.bottom, ch = c.offsetHeight;
-        f.classList.remove("cap-side");
         f.classList.remove("cap-lead"); if (f.classList.contains("lead") && phone()) { f.classList.add("cap-lead"); continue; }   // the picture first in the room: its caption to the right of its top, above the title
         if (top >= ch + 10 + 60) continue;                       // room enough above
         // a phone on its side: no room above or below, the caption stands beside the picture, at its foot
