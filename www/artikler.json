@@ -810,6 +810,342 @@
      "caption": "– Det kjennes ikke helt riktig her, sier Wenche og viser på maleriet som står i stafeliet. Etter å ha fikset de siste detaljene kan hun vise oss det ferdige bildet."
     }
    ]
+  },
+  {
+   "id": "martin",
+   "hidden": true,
+   "kind": "Artikkel",
+   "title": "Martin Hofseth, SL79 og enspora hester",
+   "role": "En ensidig artikkel",
+   "color": "#2f6f9a",
+   "byline": "Tekst: Charlie Dina Dickhausen · Foto, illustrasjon og tekst: Aksel Gøytil Bødtker",
+   "items": [
+    {
+     "type": "image",
+     "src": "media/art-martin-portrett.webp",
+     "width": 1365,
+     "height": 1331,
+     "alt": "Martin Hofseth smiler i gangen på kafeen, i brun frakk med veske over skulderen",
+     "size": "l",
+     "y": "top",
+     "tint": "#b6612d"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Du har studert design på KHiO, og nå går du datateknologi, hva vil du drive med?",
+     "ask": true
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Akkurat nå, kjøre trikk. Jeg gjør det som virker moro. Trikkefører er en drømmejobb. Jeg drar på jobb, ser ut av vinduet, og er ikke utslitt når jeg kommer hjem. Da er jeg klar for det som skjer."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "På en kafé, med utsikt til der trikken gjør en brå sving rundt Birkelunden, møter vi Martin. Han har en pin fra Lokaltrafikkhistorisk forening på frakken, og forteller at han har lest mer om trikken i det siste:"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Jeg var innom Schous bøker og plukket opp noen trikkebøker. “Trikken” kommer jo av “elektrikk”, og før de var elektriske, ble de trukket av hester. Vet dere hva som skjedde med hestene etter at de pensjonerte seg?"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Nei…",
+     "ask": true
+    },
+    {
+     "type": "image",
+     "src": "media/art-martin-hestesporvogn.webp",
+     "width": 1449,
+     "height": 561,
+     "alt": "Tegning av en hest som trekker en sporvogn",
+     "size": "m",
+     "y": "middle",
+     "tint": "#6b6b6b",
+     "flat": true,
+     "glow": false,
+     "cutout": true,
+     "caption": "Du kan ikke kalle det en “trikketrekkehest” eller en “hestetrikk”, for når trikken trekkes av en hest, er det ingen elektrikk – det er en sporvogn!"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "heading": "De enspora hestene",
+     "body": "– Hestene ble ofte flytta til gårder på landet når de pensjonerte seg. Og da de kom tilbake til byen, fra tid til annen, så satte de seg ofte fast. De begynte å gå mellom sporene igjen, som de var vant med."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "På land var hesten den viktigste trekkraften frem til 1930-årene i Norge. Rundt århundreskiftet gikk mye areal i byen med til hester. De trakk drosjevogner, lastevogner og etterhvert sporvogner. Kristiania Sporveisselskab ble etablert i 1875. På Homansbyen hadde de en stall for 116 hester, og på Grünerløkka en for 50 hester. Fram mot 1950 vokste antallet hester til nesten 250 000. Så forbigikk bilene dem i tiårene som fulgte."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Hestene gikk to runder på linja, før de kom tilbake til stallen for å hvile."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "De glatte skinnene gjorde at en enkelt hest kunne trekke store vogner med mange passasjerer:"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Som regel holdt det med en hest foran vogna, men i Welhavens gate og andre bratte bakker måtte de være to. Her stod en ekstra hest på vent, klar for å spennes foran sporvognen og hjelpe opp stigningen. Når bakken var unnagjort, gikk hesten ned igjen, klar for neste vogn."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Noe kanskje ikke alle vet, er at da hester var mye brukt, var det ikke vanlig å eie en hest som privatperson. Det vanligste var å leie dem mellom to skysstasjoner, og bytte dem ut når de ble slitne. Sporvognene byttet ofte hest, og hadde egne staller."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "heading": "Trikketanker",
+     "body": "Martin Hofseth tilhører de ansatte i Sporveien, med det elegante navnet helgedagsbetjeningen. De jobber helger og helligdager. Martin har gjort det mellom studiene siden 2023:"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Jeg søkte først på jobb som t-banefører. Under førstegangsintervjuet kom jeg til å si at “t-bane høres egentlig ganske kjedelig ut”. Jeg så for meg å sitte i mørke tuneller hele dagen. Så hørte jeg ikke noe mer fra dem på to måneder, før jeg fikk vite at jeg var satt opp til intervju hos trikken."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Kurset for å bli trikkefører varer i 9 uker. I dag forteller han at han “chiller hardt” bak spakene. Men slik var det ikke fra start."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Da jeg var ny var det “terrifying”. Jeg visste ikke engang hvor skinnene gikk. Nå vet jeg hvor jeg må passe på, og kan kjøre mer eller mindre på autopilot."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Har du kræsja?",
+     "ask": true
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– To ganger. I krysset på Carl Berner var det en bil som kom inn alt for fort og ripa opp hele siden på vognen min."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Hva tenker du på når du kjører?",
+     "ask": true
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Middag, livet. Det er eksistensielt. Valg man har tatt, valg man må ta. Orker jeg å kjøre i morgen?"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "heading": "Helgedagsbetjeningens forening og “ut å stjele trikker!”",
+     "body": "Sporveien har rundt 300 helgedagsbetjente, tog- og vognførere. Blant dem er flertallet organisert i Helgedagsbetjeningens Forening."
+    },
+    {
+     "type": "image",
+     "src": "media/art-martin-hbf-merke.webp",
+     "width": 500,
+     "height": 500,
+     "alt": "Merket til Helgedagsbetjeningens Forening",
+     "size": "s",
+     "y": "middle",
+     "tint": "#6b6b6b",
+     "flat": true,
+     "glow": false,
+     "cutout": true
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Mitt favoritt øyeblikk med foreningen var da vi hadde rullende styremøte, og fikk låne i en SL79, og kunne kjøre hvor vi ville."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Kan du kjøre en trikk hvor du vil?",
+     "ask": true
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Ja, når man kjører i sporvei må man bare følge trafikkreglene som en bil. Sporvekslene styrer vi manuelt gjennom en radiosender under trikken."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Sporvekslene har en stripet linje framfor seg, og det er trikkeføreren som kan velge hvilken vei vekselen skal peke. Ved siden av vekselen er det et “terningsignal” som viser hvor vekselet står."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Kan trikken kjøre på T-banesporet?",
+     "ask": true
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Ja, det er samme sporvidde for trikken, t-banen og togene. Fram til 2024 kjørte trikken på t-banesporet mellom Øraker og Bekkestua."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Faktisk, fordi det er en sporveksel på Øraker… og på Grefsen er det en t-baneveksel som kan ta deg ut på tognettet…"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Så i teorien kan du stjele en trikk i Oslo…",
+     "ask": true
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– … og kjøre den helt til Sverige – Danmark – Tyskland …"
+    },
+    {
+     "type": "image",
+     "src": "media/art-martin-styret.webp",
+     "width": 1440,
+     "height": 962,
+     "alt": "Sju personer står på rekke foran en blå trikk, SL79 vogn 123",
+     "size": "l",
+     "y": "middle",
+     "tint": "#2d88b6",
+     "caption": "Styret i Helgedagsbetjeningens Forening står foran SL79 vogn 123. Skiltkassen viser foreningsnavnet."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "heading": "SL79 som vugget deg i søvn",
+     "body": "– SL79 hadde trapper fordi de hadde luftdemping. SL18 akselererer brått, de er lavgulvstrikker uten demping, og mer ubehagelige seter."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Da jeg begynte som trikkefører, fikk jeg kjøre SL79. Det var mange flere som sovnet på de trikkene enn på de nye. De var mørke og varme og da sovnet mange."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Nye trikkeførere blir ofte satt til å kjøre på upopulære tidspunkt og i helger."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Flere ganger når jeg kom fram til Kjelsås, klokka to om natta, på kveldens siste tur, måtte jeg gå gjennom trikken og vekke de som hadde glemt å gå av."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Noen ganger kjørte Martin dem hjem igjen langs linja, på vei til parkering i trikkestallen."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Det er favoritt-trikken min. Når jeg kjørte dem følte jeg meg som en del av byen, og jeg så folka som var om bord."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Det var også mer som gikk galt på de gamle trikkene:"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Før måtte jeg snakke over høytaleranlegget, gå ut av trikken, inn i et sikringsskap og fikse noen greier. Da følte jeg meg flink. Med de nye trikkene går 99,6% av avgangene som normalt."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg kjenner på mye nostalgi til det som var."
+    },
+    {
+     "type": "image",
+     "src": "media/art-martin-trikkeikon.webp",
+     "width": 1800,
+     "height": 1533,
+     "alt": "Ikon av en trikk",
+     "size": "m",
+     "y": "middle",
+     "tint": "#6b6b6b",
+     "flat": true,
+     "glow": false,
+     "cutout": true,
+     "caption": "SL79 står for “Sporvogn Ledd” bestilt i “1979”."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "heading": "Skammens trekant og trikkememespliden",
+     "body": "Ved Nybrua, foran Schous bryggeri, viser Martin oss en trekant av sporveksler han kaller “skammens trekant.”"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Her går det et ekstra sett med spor som vi sjeldent bruker. Egentlig kalles trekanten for “søttendemaisløyfa”."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Søttendemaisløyfa brukes bare når sentrum er stengt for trafikk."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– De eneste andre gangene du kjører der, er når du har kjørt feil ved Storgata. Det er veldig flaut, for det tar veldig lang tid å snu trikken. Du må helt opp til Schous, så over til Heimdalsgata, og så tilbake."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Ved skammens trekant blir Martin alvorlig. Han forteller oss at det finnes to meme-kontoer for trikkeførerne. Helgedagsbetjeningens forening ble etablert i 1946. I 2014 ble de en del av OSA og LO:"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– I 2024 opplyste Sporveien at de ikke ville forholde seg til helgedagsbetjeningens klubb i OSA lengre. Vi ba både OSA og LO om hjelp, men vi ble avslått og fikk ingen hjelp. Styret, samt et flertall av de helgedagsbetjente valgte derfor å opprette vår egen forening under YS og YTF."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Kontoen @trikkememes på insta forble på lag med LO. Den poster nemlig stadig innhold som favoriserer helgedagsbetjeningens “gamle flørt” (LO). Martin forteller at noen har startet en egen konto for de som dro til YS, som heter @trikke.memes. Han sier det virker som en motreaksjon."
+    },
+    {
+     "type": "image",
+     "src": "",
+     "width": 1185,
+     "height": 1054,
+     "alt": "Meme fra @trikkememes",
+     "size": "m",
+     "y": "middle",
+     "caption": "@trikkememes på insta."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Den beste memekontoen støtter dessverre “feil” forening – men den har best memes. Jeg håper det tar seg opp og at økt konkurranse bidrar til bedre trikkememes."
+    },
+    {
+     "type": "image",
+     "src": "media/art-martin-kveldstrikk.webp",
+     "width": 1356,
+     "height": 1018,
+     "alt": "Blå trikk med lyse vinduer i en kveldsmørk gate, med teksten «Koselig å ta trikk på kvelden»",
+     "size": "l",
+     "y": "middle",
+     "tint": "#2d85b6",
+     "caption": "@trikke.memes ble opprettet av noen av de som flyktet til YS."
+    }
+   ]
   }
  ]
 }
