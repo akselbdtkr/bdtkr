@@ -10,6 +10,7 @@
 //   a video stands still on its first frame with a round play button; it plays with sound, without controls or progress.
 //   flat = an image with a transparent background (logo, icon, drawing): no frame shadow, no colour glow.
 //   y = "top" | "middle" | "bottom": where the item sits in the room's height.
+//   ask = a text that is the interviewer's question: set in italics.
 //
 // The motion itself (speed curve, section length, jump thresholds) lives in scroll-model.js.
 
@@ -384,7 +385,7 @@ function render(data) {
       : it.type === "article" ? h("div", { class: `txt art y-${it.y || "middle"}` }, artLink(it))
       // a sentence from the text, lifted out and set large: on a wide screen it puts weight on a point in the text
       : it.type === "quote" ? h("blockquote", { class: `txt quote y-${it.y || "middle"}`, "aria-hidden": "true" }, h("p", {}, it.text))
-      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links), artList(it.articles)));
+      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", { class: it.ask ? "ask" : null }, t)), linkList(it.links), artList(it.articles)));
     // texts that follow each other run together as one text, broken into as many columns as the height of the
     // screen asks for (see flowCols): one long column on a low screen is too tall, many short ones on a tall screen too low
     const plain = it => it?.type === "text" && !it.articles;

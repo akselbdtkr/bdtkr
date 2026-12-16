@@ -376,7 +376,8 @@
     {
      "type": "text",
      "y": "middle",
-     "body": "Du maler steder og ting som ikke alle tenker på som vakkert, som skjeve gateskilt eller industrien på Sjursøya."
+     "body": "Du maler steder og ting som ikke alle tenker på som vakkert, som skjeve gateskilt eller industrien på Sjursøya.",
+     "ask": true
     },
     {
      "type": "image",
@@ -464,7 +465,8 @@
     {
      "type": "text",
      "y": "top",
-     "body": "Hva var det med han som inspirerte?"
+     "body": "Hva var det med han som inspirerte?",
+     "ask": true
     },
     {
      "type": "text",
@@ -535,6 +537,39 @@
      "type": "text",
      "y": "bottom",
      "body": "Arne Borring har malt en imponerende mengde motiver, og flere på Nesodden. På nettsiden sin, borring.no, har han sortert alle bildene geografisk. Der finner du både sommer og vinter på Nesodden, nord i Norge og sør i Frankriket!"
+    }
+   ]
+  },
+  {
+   "id": "fedje",
+   "hidden": true,
+   "kind": "Artikkel",
+   "title": "Katastrofen på Fedje",
+   "role": "Reportasje",
+   "color": "#3e5566",
+   "summary": "",
+   "byline": "Tekst og foto: Aksel Gøytil Bødtker",
+   "items": [
+    {
+     "type": "image",
+     "src": "media/art-fedje-fyret.webp",
+     "width": 1440,
+     "height": 1800,
+     "alt": "Det rødhvite fyret på Fedje på en knaus i havet, under grå himmel",
+     "size": "l",
+     "y": "top",
+     "tint": "#8a5a52",
+     "caption": "Bilde jeg tok av fyret på Fedje i 2022."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Jeg kom til Fedje med ferga om ettermiddagen. Den golde knausen ytterst i vest er et færøysk landskap, med noe flere grantrær, der hi-sio er den første sida du kommer til, og rundt kaia og vika du kan krysse med den selvbetjente kabelferga, ligger industrien, sesongstengte hoteller og oppussingsprosjekter. Så tidlig på våren er det bare hos Feddie bryggeri at duren går. På to timer trasker jeg fra kaia, over mot vest så jeg ser fyret, og så sørover til den andre siden, forbi et entreprenørselskap under en utsprengt klippe og bortsett fra en sauebonde som ugleser meg, er det ingen folk her. Sola kryper ned etterfulgt av gradestokken. Uten returmuligheter vurderer jeg bryggehuset eller biblioteket som overnatting. Langs den smale veien kommer en bil, og jeg strekker ut tommelen. Hun plukker meg opp, med en ilter hund i bagasjen stiller hun seg undrende til hvorfor noen vil haike en halv kilometer på Fedje i april. Jeg sitter fast her, og vet ikke hvor jeg skal sove, forteller jeg. Vi kommer frem til bryggehuset, og rett før jeg går ut stanser hun meg. Du kan sove hos meg, sier hun, om du hjelper meg med noen kvist i hagen så skal du få middag også. Jeg nøler ikke med å inngå avtalen, og rydder kvisthaugen. Hjemme i stua hennes serverer hun kjøttkaker. Jeg forteller om da familien min bodde på Fedje og flytta tinnverkstedet ut hit, Havstad tinn. Da kusina og onkelen til pappa seilte med hull i skroget utover Sognefjorden, og dumdristig valgte å seile helt ut til Fedje, mens masta stod gjennom kjølbordet. Den hvite kaibygningen de hadde ligger på Kremmarholmen. Lenger inn i måltidet tar hun engasjert over fortellerrollen: Utenfor Fedje ligger en tikkende bombe! Like utenfor øya ligger en forlist tysk ubåt med 67 tonn kvikksølv ombord. I en kilometers omkrets er det forbudt å fiske, det siver sakte ut, og det rustne skroget kan ikke garantere at det for alltid skal skje så sakte, et større utslipp kan sende kvikksølvet opp etter norskekysten, med hjelp av Golfstrømmen, og forgifte fiske herfra til Nordkalotten! Utredninger og komiteer har foreslått både å ta den opp og la den ligge. Noen vil støpe den inn, andre vil kirurgisk fjerne den fra havbunnen — uansett har ingenting blitt gjort og problemet overlates til kommende generasjoner."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "I høst kom en ny rapport som førte til at Stortinget 3. februar i år gikk inn for å på nytt – vurdere – heving av ubåten. Farene ved å la den ligge er for stor."
     }
    ]
   },
