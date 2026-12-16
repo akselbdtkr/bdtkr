@@ -119,201 +119,251 @@
  },
  "sections": [
   {
-   "id": "wenche",
-   "hidden": true,
+   "id": "dykking",
    "kind": "Artikkel",
-   "title": "Wenche Øyen og hennes stormfulle ro",
-   "role": "Portrett",
-   "color": "#4f6170",
-   "summary": "– Du må komme hit for å forstå, sier Wenche Øyen over telefonen.",
+   "title": "På reise til fjordbunnen",
+   "role": "Reportasje fra Norsk Yrkesdykkerskole",
+   "color": "#2f6f63",
+   "summary": "I fjor inviterte NYD meg tilbake for å teste en dykkerklokke. Jeg håpet å se fjordbunnen, og sa ja – et halvt år senere forstod jeg hva jeg sa ja til!",
    "byline": "Tekst: Aksel Gøytil Bødtker",
+   "finder": {
+    "src": "media/art-dyk-klokka.webp",
+    "width": 664,
+    "height": 1200,
+    "alt": "Metningsklokka",
+    "caption": "Du fant metningsklokka!",
+    "cutout": true
+   },
    "items": [
     {
      "type": "image",
-     "src": "media/art-wenche-kjokken.webp",
-     "width": 1600,
-     "height": 900,
-     "alt": "Wenche Øyen ved kjøkkenbordet",
-     "size": "l",
-     "y": "top",
-     "tint": "#b07a3e",
-     "caption": "Wenche sitter på plassen sin på kjøkkenet ved Fjordvangen."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "Hjemme hos Wenche spiller sola mellom lysegrønne eikeblader. På høstutgavenes forside møter vi høststormene, skodde og mørket. Fredfullt eller dramatisk – så ønsker Wenche helst at vi skal se det."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "Ovenfor en åker på Fjordvangen ligger plassen Wenche og Eivind Øyen kom for 53 år siden. De var studenter, måtte låne penger og hadde en to år gammel gutt. Like etter dro Eivind i militæret og da Wenche ble igjen opplevde hun Nesodden som utilgjengelig og ugjestmildt."
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "– Jeg følte meg helt forlatt, og tenkte at her vil jeg ikke bo, husker hun. Hun syntes folk møtte nyinnflytterne med skepsis, frem til et uventet nabobesøk:"
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "– En dag sto en nabo i hagen vår og sang, det var et eventyr som åpna seg, forteller hun. Denne naboen var kveder og folkesanger Talleiv Røysland."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "– Hele situasjonen snudde seg til å bli spennende, vi ble bestevenner med en gang, sier Wenche, og forteller hvor godt det var å finne noen å spille og synge med."
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "Talleiv ble født i Lårdal i Telemark i 1897 og jobbet som vaktmester på Bygdelagssamskipnaden i Oslo. Da folkemusikkmiljøet oppdaget at han kunne tralle og at han kjente mange stev ble han en viktig kilde for yngre musikere."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "– Han var en skikkelig kunstnersjel, han så alltid opp i lufta, og så på fuglene, sier Wenche."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "Like etter forlot Eivind militæret og kom hjem igjen. Stedet på Nesodden ble et hjem som Wenche aldri kan tenke seg å forlate. Den lille hytta vokste med påbygg og bislag, kriker og kroker. Eivind bygget atelier til Wenche og lokaler til sitt eget arkitektkontor. Mørkebrunt eldet furu og tjære, og størrelser som ligner et setertun, med et lite kjøkken i sentrum, hvor Wenche oppholder seg mest."
-    },
-    {
-     "type": "image",
-     "src": "",
+     "src": "media/art-dyk-skjerm.webp",
      "width": 1800,
-     "height": 1200,
-     "alt": "",
-     "size": "m",
-     "y": "middle",
-     "caption": "Wenche tar oss med til atelieret sitt for å vise oss de siste bildene hennes."
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "Wenche Øyen sine landskapsmalerier tar deg inn i en indre verden der detaljer forsvinner og følelse og atmosfære kommer helt i forgrunnen. I bildene utforsker hun hvordan lys og luft spiller sammen i naturen, og viser oss helst hvordan det kjennes å stå i landskapet. Siden hun var ferdig på Statens Kunstakademi i 1971 har Wenche gjort mye. Blant annet har hun illustrert bøker og utmerket seg som portrettmaler."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "– Nå holder jeg på med essensen av det jeg vil holde på med i oljemaleri og akvarell. Da er ikke alt det andre jeg har gjort fordi det er spennende og morsomt like viktig. Det viktigste er de bildene jeg har her."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "Hun ser på meg med et spørrende blikk og vil nok heller vise meg bildene, enn å prate om dem. Wenche tar meg med fra kjøkkenet, opp i stua, forbi flygelet og fiolinen, og ut i det lyse atelieret."
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "– Jeg tror hele tiden det er siste bilde jeg maler, for det er alltid en kamp å komme i gang, forteller hun. Likevel vet hun at hun skal male og tvinger seg til å starte:"
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "– Det kan ta en stund før det løsner, og når det løsner er det så moro å stå opp og gå ut i atelieret."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "De nyeste maleriene hennes står oppstilt langs veggen. På stafeliet har hun påbegynt et oljemaleri der vi kanskje befinner oss høyt over trekronene. Et annet bilde får meg til å tenke på dammene ved Blylaget, og det føles rolig og evig på en sånn trygg måte."
-    },
-    {
-     "type": "image",
-     "src": "media/art-wenche-maleri-dam.webp",
-     "width": 828,
-     "height": 940,
-     "alt": "Maleri av et tjern med mørke trær og grå himmel",
-     "size": "m",
-     "y": "bottom",
-     "tint": "#5d7280"
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "– Jeg lager rolige bilder, men du kan si det er noe som ulmer, de ser behagelige ut ved første øyekast, forteller Wenche, men jeg er ikke en rolig type, fortsetter hun."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "Det er i bildene at Wenche finner roen og det er noe av det første hun husker fra livet. Som seksåring mistet hun faren sin. Moren måtte ta vare på søskenflokken alene. Wenche var den eneste som ikke var i skolealder og kunne heller ikke være med mor på jobb."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "Vi sitter inne i det rolige varme lyset på kjøkkenet med hver vår tekopp, og Wenche forteller at hun som 6-åring ble gitt bort:"
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "– Jeg var borte i et halvt år hos tante og onkel, sier hun og forklarer at de var bekjente av moren og ikke egentlig slektninger."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "– Jeg ville bare ligge under dyna og sove."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "Den eldre dattera til de nye vergene hadde et sett med malesaker, som hun en dag lånte til Wenche. I malingen fikk hun noe som ingen kunne ta fra henne. Hennes indre verden kunne bli til noe håndfast. Hun så for seg scener og lærte å gjengi dem med maling. Wenche ville ikke gjemme seg under dyna lenger."
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "Wenche tar meg med over i det gamle kontoret til Lie Øyen Arkitekter, der Eivind Øyen jobbet frem til han døde i 2012."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "– Jeg har tenkt litt på forsiden, og jeg tror dette kan passe, sier Wenche."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "På veggen ser jeg en høstkveld hvor det stormer fra havet. Det er skummelt å se for seg kreftene i havet, og samtidig er det en slags ro av å stå midt i stormens konstant. I de andre bildene er fraværet av uro nesten mer dramatisk, enn uroen i dette bildet. For Wenche er dette bildet kulden og mørke i høyfjellet, jeg syns det virker som havet:"
-    },
-    {
-     "type": "image",
-     "src": "media/art-wenche-maleri-hoyfjell.webp",
-     "width": 1004,
-     "height": 791,
-     "alt": "Maleri av en mørk ås under tung himmel",
-     "size": "m",
-     "y": "middle",
-     "tint": "#4a5a52"
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "– Jeg har litt vannskrekk, sier Wenche."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "Da hun kom til Nesodden for 53 år siden opplevde hun det som ugjestmildt. Likevel tror jeg flere her oppdaget henne som litt uvanlig stilsikker da hun kom. Hun var leken, gikk i stilige støvler, eller kunne springe rundt barbeint. Talleiv Røysland overbeviste henne om å bli på Nesodden og nå føler hun seg hjemme når hun kommer på Nesoddbåten. Hun beskriver en forkjærlighet for landskapet, og at det er mange forskjellige uttrykk og idyller på odden. Neste år er hun 80, til våren stiller hun ut på Soli brug og på høsten i Galleri Vanntårnet."
-    },
-    {
-     "type": "image",
-     "src": "media/art-wenche-stafeli.webp",
-     "width": 900,
-     "height": 1600,
-     "alt": "Wenche Øyen ved stafeliet i atelieret",
-     "size": "m",
-     "y": "top",
-     "tint": "#5e8f62"
-    },
-    {
-     "type": "image",
-     "src": "media/art-wenche-maleri-gront.webp",
-     "width": 1383,
-     "height": 1095,
-     "alt": "Det ferdige maleriet: grønne trekroner i tåke",
+     "height": 1440,
+     "alt": "Overflaten følger dykket på en skjerm",
      "size": "l",
+     "y": "top",
+     "tint": "#3f6f7a",
+     "caption": "På overflaten holder de øye med Guillermo og Aksel gjennom analog videoverføring. Foto: Tone Urianstad Isaksen, Norsk Yrkesdykkerskole."
+    },
+    {
+     "type": "text",
      "y": "middle",
-     "tint": "#6f9a72",
-     "caption": "– Det kjennes ikke helt riktig her, sier Wenche og viser på maleriet som står i stafeliet. Etter å ha fikset de siste detaljene kan hun vise oss det ferdige bildet."
+     "heading": "En uforventet vending",
+     "body": [
+      "\"Vi har en åpning førstkommende torsdag.\" Eposten kommer fra Lars William Wroldsen, daglig leder ved NYD. \"Ja, hvilket klokkeslett,\" svarer avtroppende redaksjonssjef, som er klar for et siste oppdrag i rollen. \"8:30 – Ha med badebukse og håndklede!\" Svarer Lars.",
+      "Jeg har aldri dykket før, og ser for meg å sitte inne i en dykkerklokke, og se havbunnen gjennom små runde vinduer. Jeg har sovet godt og møter opp i dressjakke, med kamera, håndklede og badebukse i handlenettet mitt."
+     ]
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Det bobler rundt dyptvannsbrygga på Fagerstrand. Studentene, som er godt i gang, og iført arbeidstøy, ser undrende på nyankommeren. Inne på kontoret sitter Lars, klar for å ta meg imot: “Vi tenkte at du skulle gå på havbunnen,” sier han. “Gå på havbunnen?” Spør jeg fortumlet. Lars sender meg med Trond for å få en kjapp opplæring."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "I den store salen hvor metningsklokka står sitter et helt team klare ved kontrollstasjonen for å lede dykket. “Du skal ha på deg en varmtvannsdrakt, som varmes av varmtvann fra overflaten. Det er varmt og behagelig,” forteller Lars, og lener seg mot dykkerklokka: “Så skal du slippe å gå ned alene, du får med deg Guillermo i klokka, han er student her, og kjenner prossedyren.”"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "heading": "Nedsenkningen",
+     "body": "I naborommet drar Guillermo og jeg på oss de store varmtdraktene, og presser føttene ned i støvlene. I salen åpnes luka til metningsklokka, og vi krabber inn."
+    },
+    {
+     "type": "image",
+     "src": "media/art-dyk-lars.webp",
+     "width": 1800,
+     "height": 1013,
+     "alt": "Lars William Wroldsen ved metningsklokka",
+     "size": "m",
+     "y": "top",
+     "tint": "#b7302d",
+     "caption": "Lars William Wroldsen, ved Norsk Yrkesdykkerskole, mener alvor om å sende vår utsendte ned på fjordbunnen. Foto: Aksel Gøytil Bødtker"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Dykkermaskene og -vestene henger fra kroker i taket. Guillermo går over utstyret: “Diver 1 ready, diver 2 ready.” Vesten er forbundet til klokka med en “umbilical”, som skal lede luft, kommunikasjon og varmtvann. “Hot water,” sier Emre. Guillermo holder frem slangen for varmtvann: “Det er veldig viktig at du klarer å feste den selv, tilfelle den faller av,” sier han til meg. “Hot water, ready,” svarer Guillermo."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "“Ready for blow down,” sier Emre. Han jobber ved skolen og skal lede dykket. “Ready,” svarer Guillermo. “Side hatch.” Guillermo stryker fingeren rundt pakningen og svarer: “No sign of damage.” “Close side hatch.” Dykkerklokka forsegles fra utsiden. “Husk, Aksel, du må utligne når du kjenner det trykke i ørene,” sier Emre over kommunikasjonen. “Smil til kamera!”"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Så begynner nedblåsningen. Før klokka senkes, skal den få det samme innvendige trykket som på bunnen. Guillermo skrur om nedblåsningsventilen. “Ok, nå er jeg litt nervøs,” sier jeg og holder meg for nesa. Meteret for lufttrykk viser: “2” meter. Jeg utligner, og kjenner etter – det går fint. “4” meter. “7” meter."
+    },
+    {
+     "type": "image",
+     "src": "media/art-dyk-kontrollbord.webp",
+     "width": 1800,
+     "height": 1800,
+     "alt": "Emre Buyukaydin og tre studenter kontrollerer dykket fra overflaten",
+     "size": "m",
+     "y": "bottom",
+     "tint": "#6b7b8a",
+     "caption": "Emre Buyukaydin og tre studenter kontrollerer dykket. Foto: Tone Urianstad Isaksen, NYD."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "“10” meter. “Alt ok,” spør Guillermo. “Ja,” svarer jeg. Deretter firer de klokka ned fra overflaten. Det grønne vannet dekker for de små vinduene i bunn av klokka. Kjettingen dunker mot taljen. Lyden resonerer nede i det lille tette kammeret."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "“Jeg kan se bunnen,” sier jeg. I grønne nyanser skimter jeg tomme blåskjell gjennom de små runde vinduene. Vannet ser grumsete og livløst ut. Emre ber oss ta på vestene og vi hjelper hverandre på med dem. Så skal vi koble til varmtvannslangen. Det er som en hageslange, bare mye tyngre. “Jeg klarer det ikke,” sier jeg."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "“Prøv igjen,” sier Guillermo. Til slutt får jeg den på. “Open floodvalve”. Guillermo vrir om ventilen, og fra rundt luka i bunn, starter vannet å piple inn. “Open bottom hatch.” Vi balanserer på hver vår side av gulvluka, så Guillermo kan dra den opp."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "heading": "Månesteg",
+     "body": "Vi står med vann til knærne, og drar på oss maskene. Gjennom det store hullet i gulvet ser vi rett ut på havbunnen. “Nå kan du gå ut, Aksel,” sier Emre. Jeg setter meg ned over kanten. Guillermo sjekker at maska mi er tett, og dytter meg ut av hullet. Lett som en fjær treffer jeg bunnen."
+    },
+    {
+     "type": "image",
+     "src": "media/art-dyk-sjekk.webp",
+     "width": 1800,
+     "height": 1800,
+     "alt": "Jeg viser Emre at jeg vet hvilken ventil som gjør hva",
+     "size": "m",
+     "y": "middle",
+     "tint": "#c8662d",
+     "caption": "Jeg viser Emre at jeg vet hvilke ventil som gjør hva."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Gjennom den grønne tåka ser jeg søylene til dypvannsbrygga. Bunn er dekket av tomme blåskjell så langt jeg ser. “Se opp mot venstre,” sier Emre, han kan følge med på hvor jeg ser gjennom et kamera i maska. “Jeg har forberedt en jobb til deg,” fortsetter han."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Trykket fra vannet over meg presser mot kinnene mine. Jeg tar dype pust. Framfor meg ser jeg en rørkonstruksjon, på et podie. “Hold deg under brygga, vi heiser noe ned.” Et nytt rørsegment dukker opp over meg i tåka. De firer det ned rett over podiet og sier jeg skal stille det over ett med de andre rørene. Jeg prøver å sparke fra på bunn for å nå frem. Føttene rører bare såvidt underlaget. Opplevelsen er surrealistisk, dette minner ikke om å “gå”."
+    },
+    {
+     "type": "quote",
+     "text": "Opplevelsen er surrealistisk, dette minner ikke om å “gå”.",
+     "y": "bottom"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "“Hvordan kjenner du deg, Aksel,” spør Emre. “Oppdrevet,” svarer jeg, “og kald på beina.” “Kald sa du?” Jeg begynner å lete etter ventilen for å stille på varmtvannet. Med det smale utsnittet i masken, kan jeg ikke se festet ved hofta mi. “Slangen, den er løs.” Jeg griper rundt meg i vannet, og får tak på den."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "“Hva sa du?” Jeg prøver en gang med bare en hånd. Den vil ikke på. Så tar jeg tak med begge hender, og drar den over motstykket. “Nå sitter den!” Jeg lener meg fram i vannet, tar svømmetak mot bunn, og lar beina hjelpe meg når de treffer."
+    },
+    {
+     "type": "image",
+     "src": "media/art-dyk-ovenfra.webp",
+     "width": 1688,
+     "height": 1688,
+     "alt": "Dykkerklokka forsvinner ned i vannet",
+     "size": "m",
+     "y": "bottom",
+     "tint": "#3f8f4a",
+     "caption": "Dykkerklokka forsvinner ned i vannet. Foto: Aksel Gøytil Bødtker"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "De store rørdelene flytter seg lett i vannet, og jeg stiller dem sammen med en justeringspinne. Fra en verktøykasse henter jeg bolter, skiver og muttere. En lang nålefisk holder meg med selskap, og svømmer gjennom et boltehull. Etterhvert lærer jeg meg å holde meg fast i podiet med føttene."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Jeg ser meg tilbake mot dykkerklokka. Umbilicalen, hviler i vannet mellom meg og klokka. Her nede er jeg avhengig av den, og de som sitter oppe på land. Det kjennes underlig. Nå ser jeg også flere små fisk, som svømmer rundt meg. Havbunnen er likevel langt mindre levende enn jeg forventet."
+    },
+    {
+     "type": "quote",
+     "text": "Her nede er jeg avhengig av den, og de som sitter oppe på land.",
+     "y": "top"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "heading": "Tilbake til overflaten",
+     "body": "Guillermo blir med ut for å skru sammen rørene. Når Emre ber ham komme tilbake til klokka, følger jeg med på hvordan han beveger seg i vannet. Han fører umbilicalen framfor seg, legger seg framover i vannet, og svømmer som om han er vektløs. “Har du strammet alle muterne, Aksel?” “Ja,” svarer jeg over sambandet. “Da kan du også gå tilbake til klokka.”"
+    },
+    {
+     "type": "image",
+     "src": "media/art-dyk-under.webp",
+     "width": 1350,
+     "height": 1800,
+     "alt": "Under vann holder jeg meg fast med føttene",
+     "size": "m",
+     "y": "top",
+     "tint": "#3f8f6a",
+     "caption": "Under vann lærer jeg meg å holde meg fast med føttene. Foto: Norsk Yrkesdykkerskole"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Jeg legger umbilicalen framfor meg i vannet. “Du kan ta en backflipp fra podiet før du går,” sier Emre. Jeg trekker meg ned mot podiet med føttene, og sparker fra. “Nais,” sier Emre. Så lener jeg meg framover, og svømmer gjennom vannet mot klokka. Jeg får tak på åpningen, og Guillermo hjelper til med å trekke meg opp."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "For å lukke luka øker vi først lufttrykket inne i dykkerklokka. Vannet i bunn synner. Så legger Guillermo lokket ned igjen. Vi tar av oss maskene og vestene, og sier vi er klare. Kjettingen slår mot talja. Ordene vi prøver å utveksle der nede forsvinner i romklangen. Klokka rykker frem og tilbake når den stopper i toppen."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "“Bleed off,” sier Emre, og Guillermo vrir om en ventil. Trykket i klokka kommer tilbake. Lufta kjennes nesten for frisk, og jeg må hoste. Jeg forstår at bunntrykket har vært noe veldig annet å puste i. Guillermo nikker anerkjennende. “Bleed off completed.” Noen åpner sideluka fra utsiden, og Guillermo drar den opp. “Nå kan dere komme ut,” sier Emre."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Når jeg står på gulvet i salen igjen, kjenner jeg meg nesten mer forvirret enn da jeg først fikk vite hva jeg skulle denne morgenen. Opplevelsen var mer surrealistisk enn jeg forventet, og samtidig mye mer behagelig. Trykkforskjellen gikk greit. Vektløsheten, omgivelsene og den kontrollerte hjelpesløsheten til en dykker, gjorde enormt med inntrykk. “Var jeg der nede i ti minutter?” Spør jeg Lars. “Nei, det har gått en time siden dere gikk inn,” svarer han. “En time?” sier jeg undrende."
+    },
+    {
+     "type": "quote",
+     "text": "“Var jeg der nede i ti minutter?”",
+     "y": "middle"
+    }
+   ]
+  },
+  {
+   "id": "fedje",
+   "hidden": true,
+   "kind": "Artikkel",
+   "title": "Katastrofen på Fedje",
+   "role": "Reportasje",
+   "color": "#3e5566",
+   "byline": "Tekst og foto: Aksel Gøytil Bødtker",
+   "items": [
+    {
+     "type": "image",
+     "src": "media/art-fedje-fyret.webp",
+     "width": 1440,
+     "height": 1800,
+     "alt": "Det rødhvite fyret på Fedje på en knaus i havet, under grå himmel",
+     "size": "l",
+     "y": "top",
+     "tint": "#8a5a52",
+     "caption": "Bilde jeg tok av fyret på Fedje i 2022."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Jeg kom til Fedje med ferga om ettermiddagen. Den golde knausen ytterst i vest er et færøysk landskap, med noe flere grantrær, der hi-sio er den første sida du kommer til, og rundt kaia og vika du kan krysse med den selvbetjente kabelferga, ligger industrien, sesongstengte hoteller og oppussingsprosjekter. Så tidlig på våren er det bare hos Feddie bryggeri at duren går. På to timer trasker jeg fra kaia, over mot vest så jeg ser fyret, og så sørover til den andre siden, forbi et entreprenørselskap under en utsprengt klippe og bortsett fra en sauebonde som ugleser meg, er det ingen folk her. Sola kryper ned etterfulgt av gradestokken. Uten returmuligheter vurderer jeg bryggehuset eller biblioteket som overnatting. Langs den smale veien kommer en bil, og jeg strekker ut tommelen. Hun plukker meg opp, med en ilter hund i bagasjen stiller hun seg undrende til hvorfor noen vil haike en halv kilometer på Fedje i april. Jeg sitter fast her, og vet ikke hvor jeg skal sove, forteller jeg. Vi kommer frem til bryggehuset, og rett før jeg går ut stanser hun meg. Du kan sove hos meg, sier hun, om du hjelper meg med noen kvist i hagen så skal du få middag også. Jeg nøler ikke med å inngå avtalen, og rydder kvisthaugen. Hjemme i stua hennes serverer hun kjøttkaker. Jeg forteller om da familien min bodde på Fedje og flytta tinnverkstedet ut hit, Havstad tinn. Da kusina og onkelen til pappa seilte med hull i skroget utover Sognefjorden, og dumdristig valgte å seile helt ut til Fedje, mens masta stod gjennom kjølbordet. Den hvite kaibygningen de hadde ligger på Kremmarholmen. Lenger inn i måltidet tar hun engasjert over fortellerrollen: Utenfor Fedje ligger en tikkende bombe! Like utenfor øya ligger en forlist tysk ubåt med 67 tonn kvikksølv ombord. I en kilometers omkrets er det forbudt å fiske, det siver sakte ut, og det rustne skroget kan ikke garantere at det for alltid skal skje så sakte, et større utslipp kan sende kvikksølvet opp etter norskekysten, med hjelp av Golfstrømmen, og forgifte fiske herfra til Nordkalotten! Utredninger og komiteer har foreslått både å ta den opp og la den ligge. Noen vil støpe den inn, andre vil kirurgisk fjerne den fra havbunnen — uansett har ingenting blitt gjort og problemet overlates til kommende generasjoner."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "I høst kom en ny rapport som førte til at Stortinget 3. februar i år gikk inn for å på nytt – vurdere – heving av ubåten. Farene ved å la den ligge er for stor."
     }
    ]
   },
@@ -541,251 +591,201 @@
    ]
   },
   {
-   "id": "fedje",
+   "id": "wenche",
    "hidden": true,
    "kind": "Artikkel",
-   "title": "Katastrofen på Fedje",
-   "role": "Reportasje",
-   "color": "#3e5566",
-   "byline": "Tekst og foto: Aksel Gøytil Bødtker",
-   "items": [
-    {
-     "type": "image",
-     "src": "media/art-fedje-fyret.webp",
-     "width": 1440,
-     "height": 1800,
-     "alt": "Det rødhvite fyret på Fedje på en knaus i havet, under grå himmel",
-     "size": "l",
-     "y": "top",
-     "tint": "#8a5a52",
-     "caption": "Bilde jeg tok av fyret på Fedje i 2022."
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "Jeg kom til Fedje med ferga om ettermiddagen. Den golde knausen ytterst i vest er et færøysk landskap, med noe flere grantrær, der hi-sio er den første sida du kommer til, og rundt kaia og vika du kan krysse med den selvbetjente kabelferga, ligger industrien, sesongstengte hoteller og oppussingsprosjekter. Så tidlig på våren er det bare hos Feddie bryggeri at duren går. På to timer trasker jeg fra kaia, over mot vest så jeg ser fyret, og så sørover til den andre siden, forbi et entreprenørselskap under en utsprengt klippe og bortsett fra en sauebonde som ugleser meg, er det ingen folk her. Sola kryper ned etterfulgt av gradestokken. Uten returmuligheter vurderer jeg bryggehuset eller biblioteket som overnatting. Langs den smale veien kommer en bil, og jeg strekker ut tommelen. Hun plukker meg opp, med en ilter hund i bagasjen stiller hun seg undrende til hvorfor noen vil haike en halv kilometer på Fedje i april. Jeg sitter fast her, og vet ikke hvor jeg skal sove, forteller jeg. Vi kommer frem til bryggehuset, og rett før jeg går ut stanser hun meg. Du kan sove hos meg, sier hun, om du hjelper meg med noen kvist i hagen så skal du få middag også. Jeg nøler ikke med å inngå avtalen, og rydder kvisthaugen. Hjemme i stua hennes serverer hun kjøttkaker. Jeg forteller om da familien min bodde på Fedje og flytta tinnverkstedet ut hit, Havstad tinn. Da kusina og onkelen til pappa seilte med hull i skroget utover Sognefjorden, og dumdristig valgte å seile helt ut til Fedje, mens masta stod gjennom kjølbordet. Den hvite kaibygningen de hadde ligger på Kremmarholmen. Lenger inn i måltidet tar hun engasjert over fortellerrollen: Utenfor Fedje ligger en tikkende bombe! Like utenfor øya ligger en forlist tysk ubåt med 67 tonn kvikksølv ombord. I en kilometers omkrets er det forbudt å fiske, det siver sakte ut, og det rustne skroget kan ikke garantere at det for alltid skal skje så sakte, et større utslipp kan sende kvikksølvet opp etter norskekysten, med hjelp av Golfstrømmen, og forgifte fiske herfra til Nordkalotten! Utredninger og komiteer har foreslått både å ta den opp og la den ligge. Noen vil støpe den inn, andre vil kirurgisk fjerne den fra havbunnen — uansett har ingenting blitt gjort og problemet overlates til kommende generasjoner."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "I høst kom en ny rapport som førte til at Stortinget 3. februar i år gikk inn for å på nytt – vurdere – heving av ubåten. Farene ved å la den ligge er for stor."
-    }
-   ]
-  },
-  {
-   "id": "dykking",
-   "kind": "Artikkel",
-   "title": "På reise til fjordbunnen",
-   "role": "Reportasje fra Norsk Yrkesdykkerskole",
-   "color": "#2f6f63",
-   "summary": "I fjor inviterte NYD meg tilbake for å teste en dykkerklokke. Jeg håpet å se fjordbunnen, og sa ja – et halvt år senere forstod jeg hva jeg sa ja til!",
+   "title": "Wenche Øyen og hennes stormfulle ro",
+   "role": "Portrett",
+   "color": "#4f6170",
+   "summary": "– Du må komme hit for å forstå, sier Wenche Øyen over telefonen.",
    "byline": "Tekst: Aksel Gøytil Bødtker",
-   "finder": {
-    "src": "media/art-dyk-klokka.webp",
-    "width": 664,
-    "height": 1200,
-    "alt": "Metningsklokka",
-    "caption": "Du fant metningsklokka!",
-    "cutout": true
-   },
    "items": [
     {
      "type": "image",
-     "src": "media/art-dyk-skjerm.webp",
-     "width": 1800,
-     "height": 1440,
-     "alt": "Overflaten følger dykket på en skjerm",
+     "src": "media/art-wenche-kjokken.webp",
+     "width": 1600,
+     "height": 900,
+     "alt": "Wenche Øyen ved kjøkkenbordet",
      "size": "l",
      "y": "top",
-     "tint": "#3f6f7a",
-     "caption": "På overflaten holder de øye med Guillermo og Aksel gjennom analog videoverføring. Foto: Tone Urianstad Isaksen, Norsk Yrkesdykkerskole."
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "heading": "En uforventet vending",
-     "body": [
-      "\"Vi har en åpning førstkommende torsdag.\" Eposten kommer fra Lars William Wroldsen, daglig leder ved NYD. \"Ja, hvilket klokkeslett,\" svarer avtroppende redaksjonssjef, som er klar for et siste oppdrag i rollen. \"8:30 – Ha med badebukse og håndklede!\" Svarer Lars.",
-      "Jeg har aldri dykket før, og ser for meg å sitte inne i en dykkerklokke, og se havbunnen gjennom små runde vinduer. Jeg har sovet godt og møter opp i dressjakke, med kamera, håndklede og badebukse i handlenettet mitt."
-     ]
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "Det bobler rundt dyptvannsbrygga på Fagerstrand. Studentene, som er godt i gang, og iført arbeidstøy, ser undrende på nyankommeren. Inne på kontoret sitter Lars, klar for å ta meg imot: “Vi tenkte at du skulle gå på havbunnen,” sier han. “Gå på havbunnen?” Spør jeg fortumlet. Lars sender meg med Trond for å få en kjapp opplæring."
+     "tint": "#b07a3e",
+     "caption": "Wenche sitter på plassen sin på kjøkkenet ved Fjordvangen."
     },
     {
      "type": "text",
      "y": "top",
-     "body": "I den store salen hvor metningsklokka står sitter et helt team klare ved kontrollstasjonen for å lede dykket. “Du skal ha på deg en varmtvannsdrakt, som varmes av varmtvann fra overflaten. Det er varmt og behagelig,” forteller Lars, og lener seg mot dykkerklokka: “Så skal du slippe å gå ned alene, du får med deg Guillermo i klokka, han er student her, og kjenner prossedyren.”"
+     "body": "Hjemme hos Wenche spiller sola mellom lysegrønne eikeblader. På høstutgavenes forside møter vi høststormene, skodde og mørket. Fredfullt eller dramatisk – så ønsker Wenche helst at vi skal se det."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Ovenfor en åker på Fjordvangen ligger plassen Wenche og Eivind Øyen kom for 53 år siden. De var studenter, måtte låne penger og hadde en to år gammel gutt. Like etter dro Eivind i militæret og da Wenche ble igjen opplevde hun Nesodden som utilgjengelig og ugjestmildt."
     },
     {
      "type": "text",
      "y": "middle",
-     "heading": "Nedsenkningen",
-     "body": "I naborommet drar Guillermo og jeg på oss de store varmtdraktene, og presser føttene ned i støvlene. I salen åpnes luka til metningsklokka, og vi krabber inn."
+     "body": "– Jeg følte meg helt forlatt, og tenkte at her vil jeg ikke bo, husker hun. Hun syntes folk møtte nyinnflytterne med skepsis, frem til et uventet nabobesøk:"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– En dag sto en nabo i hagen vår og sang, det var et eventyr som åpna seg, forteller hun. Denne naboen var kveder og folkesanger Talleiv Røysland."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Hele situasjonen snudde seg til å bli spennende, vi ble bestevenner med en gang, sier Wenche, og forteller hvor godt det var å finne noen å spille og synge med."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Talleiv ble født i Lårdal i Telemark i 1897 og jobbet som vaktmester på Bygdelagssamskipnaden i Oslo. Da folkemusikkmiljøet oppdaget at han kunne tralle og at han kjente mange stev ble han en viktig kilde for yngre musikere."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Han var en skikkelig kunstnersjel, han så alltid opp i lufta, og så på fuglene, sier Wenche."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Like etter forlot Eivind militæret og kom hjem igjen. Stedet på Nesodden ble et hjem som Wenche aldri kan tenke seg å forlate. Den lille hytta vokste med påbygg og bislag, kriker og kroker. Eivind bygget atelier til Wenche og lokaler til sitt eget arkitektkontor. Mørkebrunt eldet furu og tjære, og størrelser som ligner et setertun, med et lite kjøkken i sentrum, hvor Wenche oppholder seg mest."
     },
     {
      "type": "image",
-     "src": "media/art-dyk-lars.webp",
+     "src": "",
      "width": 1800,
-     "height": 1013,
-     "alt": "Lars William Wroldsen ved metningsklokka",
+     "height": 1200,
+     "alt": "",
      "size": "m",
-     "y": "top",
-     "tint": "#b7302d",
-     "caption": "Lars William Wroldsen, ved Norsk Yrkesdykkerskole, mener alvor om å sende vår utsendte ned på fjordbunnen. Foto: Aksel Gøytil Bødtker"
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "Dykkermaskene og -vestene henger fra kroker i taket. Guillermo går over utstyret: “Diver 1 ready, diver 2 ready.” Vesten er forbundet til klokka med en “umbilical”, som skal lede luft, kommunikasjon og varmtvann. “Hot water,” sier Emre. Guillermo holder frem slangen for varmtvann: “Det er veldig viktig at du klarer å feste den selv, tilfelle den faller av,” sier han til meg. “Hot water, ready,” svarer Guillermo."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "“Ready for blow down,” sier Emre. Han jobber ved skolen og skal lede dykket. “Ready,” svarer Guillermo. “Side hatch.” Guillermo stryker fingeren rundt pakningen og svarer: “No sign of damage.” “Close side hatch.” Dykkerklokka forsegles fra utsiden. “Husk, Aksel, du må utligne når du kjenner det trykke i ørene,” sier Emre over kommunikasjonen. “Smil til kamera!”"
+     "y": "middle",
+     "caption": "Wenche tar oss med til atelieret sitt for å vise oss de siste bildene hennes."
     },
     {
      "type": "text",
      "y": "middle",
-     "body": "Så begynner nedblåsningen. Før klokka senkes, skal den få det samme innvendige trykket som på bunnen. Guillermo skrur om nedblåsningsventilen. “Ok, nå er jeg litt nervøs,” sier jeg og holder meg for nesa. Meteret for lufttrykk viser: “2” meter. Jeg utligner, og kjenner etter – det går fint. “4” meter. “7” meter."
+     "body": "Wenche Øyen sine landskapsmalerier tar deg inn i en indre verden der detaljer forsvinner og følelse og atmosfære kommer helt i forgrunnen. I bildene utforsker hun hvordan lys og luft spiller sammen i naturen, og viser oss helst hvordan det kjennes å stå i landskapet. Siden hun var ferdig på Statens Kunstakademi i 1971 har Wenche gjort mye. Blant annet har hun illustrert bøker og utmerket seg som portrettmaler."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Nå holder jeg på med essensen av det jeg vil holde på med i oljemaleri og akvarell. Da er ikke alt det andre jeg har gjort fordi det er spennende og morsomt like viktig. Det viktigste er de bildene jeg har her."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Hun ser på meg med et spørrende blikk og vil nok heller vise meg bildene, enn å prate om dem. Wenche tar meg med fra kjøkkenet, opp i stua, forbi flygelet og fiolinen, og ut i det lyse atelieret."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg tror hele tiden det er siste bilde jeg maler, for det er alltid en kamp å komme i gang, forteller hun. Likevel vet hun at hun skal male og tvinger seg til å starte:"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Det kan ta en stund før det løsner, og når det løsner er det så moro å stå opp og gå ut i atelieret."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "De nyeste maleriene hennes står oppstilt langs veggen. På stafeliet har hun påbegynt et oljemaleri der vi kanskje befinner oss høyt over trekronene. Et annet bilde får meg til å tenke på dammene ved Blylaget, og det føles rolig og evig på en sånn trygg måte."
     },
     {
      "type": "image",
-     "src": "media/art-dyk-kontrollbord.webp",
-     "width": 1800,
-     "height": 1800,
-     "alt": "Emre Buyukaydin og tre studenter kontrollerer dykket fra overflaten",
+     "src": "media/art-wenche-maleri-dam.webp",
+     "width": 828,
+     "height": 940,
+     "alt": "Maleri av et tjern med mørke trær og grå himmel",
      "size": "m",
      "y": "bottom",
-     "tint": "#6b7b8a",
-     "caption": "Emre Buyukaydin og tre studenter kontrollerer dykket. Foto: Tone Urianstad Isaksen, NYD."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "“10” meter. “Alt ok,” spør Guillermo. “Ja,” svarer jeg. Deretter firer de klokka ned fra overflaten. Det grønne vannet dekker for de små vinduene i bunn av klokka. Kjettingen dunker mot taljen. Lyden resonerer nede i det lille tette kammeret."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "“Jeg kan se bunnen,” sier jeg. I grønne nyanser skimter jeg tomme blåskjell gjennom de små runde vinduene. Vannet ser grumsete og livløst ut. Emre ber oss ta på vestene og vi hjelper hverandre på med dem. Så skal vi koble til varmtvannslangen. Det er som en hageslange, bare mye tyngre. “Jeg klarer det ikke,” sier jeg."
+     "tint": "#5d7280"
     },
     {
      "type": "text",
      "y": "middle",
-     "body": "“Prøv igjen,” sier Guillermo. Til slutt får jeg den på. “Open floodvalve”. Guillermo vrir om ventilen, og fra rundt luka i bunn, starter vannet å piple inn. “Open bottom hatch.” Vi balanserer på hver vår side av gulvluka, så Guillermo kan dra den opp."
+     "body": "– Jeg lager rolige bilder, men du kan si det er noe som ulmer, de ser behagelige ut ved første øyekast, forteller Wenche, men jeg er ikke en rolig type, fortsetter hun."
     },
     {
      "type": "text",
      "y": "bottom",
-     "heading": "Månesteg",
-     "body": "Vi står med vann til knærne, og drar på oss maskene. Gjennom det store hullet i gulvet ser vi rett ut på havbunnen. “Nå kan du gå ut, Aksel,” sier Emre. Jeg setter meg ned over kanten. Guillermo sjekker at maska mi er tett, og dytter meg ut av hullet. Lett som en fjær treffer jeg bunnen."
+     "body": "Det er i bildene at Wenche finner roen og det er noe av det første hun husker fra livet. Som seksåring mistet hun faren sin. Moren måtte ta vare på søskenflokken alene. Wenche var den eneste som ikke var i skolealder og kunne heller ikke være med mor på jobb."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Vi sitter inne i det rolige varme lyset på kjøkkenet med hver vår tekopp, og Wenche forteller at hun som 6-åring ble gitt bort:"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg var borte i et halvt år hos tante og onkel, sier hun og forklarer at de var bekjente av moren og ikke egentlig slektninger."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Jeg ville bare ligge under dyna og sove."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Den eldre dattera til de nye vergene hadde et sett med malesaker, som hun en dag lånte til Wenche. I malingen fikk hun noe som ingen kunne ta fra henne. Hennes indre verden kunne bli til noe håndfast. Hun så for seg scener og lærte å gjengi dem med maling. Wenche ville ikke gjemme seg under dyna lenger."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Wenche tar meg med over i det gamle kontoret til Lie Øyen Arkitekter, der Eivind Øyen jobbet frem til han døde i 2012."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Jeg har tenkt litt på forsiden, og jeg tror dette kan passe, sier Wenche."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "På veggen ser jeg en høstkveld hvor det stormer fra havet. Det er skummelt å se for seg kreftene i havet, og samtidig er det en slags ro av å stå midt i stormens konstant. I de andre bildene er fraværet av uro nesten mer dramatisk, enn uroen i dette bildet. For Wenche er dette bildet kulden og mørke i høyfjellet, jeg syns det virker som havet:"
     },
     {
      "type": "image",
-     "src": "media/art-dyk-sjekk.webp",
-     "width": 1800,
-     "height": 1800,
-     "alt": "Jeg viser Emre at jeg vet hvilken ventil som gjør hva",
+     "src": "media/art-wenche-maleri-hoyfjell.webp",
+     "width": 1004,
+     "height": 791,
+     "alt": "Maleri av en mørk ås under tung himmel",
      "size": "m",
      "y": "middle",
-     "tint": "#c8662d",
-     "caption": "Jeg viser Emre at jeg vet hvilke ventil som gjør hva."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "Gjennom den grønne tåka ser jeg søylene til dypvannsbrygga. Bunn er dekket av tomme blåskjell så langt jeg ser. “Se opp mot venstre,” sier Emre, han kan følge med på hvor jeg ser gjennom et kamera i maska. “Jeg har forberedt en jobb til deg,” fortsetter han."
+     "tint": "#4a5a52"
     },
     {
      "type": "text",
      "y": "middle",
-     "body": "Trykket fra vannet over meg presser mot kinnene mine. Jeg tar dype pust. Framfor meg ser jeg en rørkonstruksjon, på et podie. “Hold deg under brygga, vi heiser noe ned.” Et nytt rørsegment dukker opp over meg i tåka. De firer det ned rett over podiet og sier jeg skal stille det over ett med de andre rørene. Jeg prøver å sparke fra på bunn for å nå frem. Føttene rører bare såvidt underlaget. Opplevelsen er surrealistisk, dette minner ikke om å “gå”."
-    },
-    {
-     "type": "quote",
-     "text": "Opplevelsen er surrealistisk, dette minner ikke om å “gå”.",
-     "y": "bottom"
+     "body": "– Jeg har litt vannskrekk, sier Wenche."
     },
     {
      "type": "text",
      "y": "bottom",
-     "body": "“Hvordan kjenner du deg, Aksel,” spør Emre. “Oppdrevet,” svarer jeg, “og kald på beina.” “Kald sa du?” Jeg begynner å lete etter ventilen for å stille på varmtvannet. Med det smale utsnittet i masken, kan jeg ikke se festet ved hofta mi. “Slangen, den er løs.” Jeg griper rundt meg i vannet, og får tak på den."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "“Hva sa du?” Jeg prøver en gang med bare en hånd. Den vil ikke på. Så tar jeg tak med begge hender, og drar den over motstykket. “Nå sitter den!” Jeg lener meg fram i vannet, tar svømmetak mot bunn, og lar beina hjelpe meg når de treffer."
+     "body": "Da hun kom til Nesodden for 53 år siden opplevde hun det som ugjestmildt. Likevel tror jeg flere her oppdaget henne som litt uvanlig stilsikker da hun kom. Hun var leken, gikk i stilige støvler, eller kunne springe rundt barbeint. Talleiv Røysland overbeviste henne om å bli på Nesodden og nå føler hun seg hjemme når hun kommer på Nesoddbåten. Hun beskriver en forkjærlighet for landskapet, og at det er mange forskjellige uttrykk og idyller på odden. Neste år er hun 80, til våren stiller hun ut på Soli brug og på høsten i Galleri Vanntårnet."
     },
     {
      "type": "image",
-     "src": "media/art-dyk-ovenfra.webp",
-     "width": 1688,
-     "height": 1688,
-     "alt": "Dykkerklokka forsvinner ned i vannet",
+     "src": "media/art-wenche-stafeli.webp",
+     "width": 900,
+     "height": 1600,
+     "alt": "Wenche Øyen ved stafeliet i atelieret",
      "size": "m",
-     "y": "bottom",
-     "tint": "#3f8f4a",
-     "caption": "Dykkerklokka forsvinner ned i vannet. Foto: Aksel Gøytil Bødtker"
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "De store rørdelene flytter seg lett i vannet, og jeg stiller dem sammen med en justeringspinne. Fra en verktøykasse henter jeg bolter, skiver og muttere. En lang nålefisk holder meg med selskap, og svømmer gjennom et boltehull. Etterhvert lærer jeg meg å holde meg fast i podiet med føttene."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "Jeg ser meg tilbake mot dykkerklokka. Umbilicalen, hviler i vannet mellom meg og klokka. Her nede er jeg avhengig av den, og de som sitter oppe på land. Det kjennes underlig. Nå ser jeg også flere små fisk, som svømmer rundt meg. Havbunnen er likevel langt mindre levende enn jeg forventet."
-    },
-    {
-     "type": "quote",
-     "text": "Her nede er jeg avhengig av den, og de som sitter oppe på land.",
-     "y": "top"
-    },
-    {
-     "type": "text",
      "y": "top",
-     "heading": "Tilbake til overflaten",
-     "body": "Guillermo blir med ut for å skru sammen rørene. Når Emre ber ham komme tilbake til klokka, følger jeg med på hvordan han beveger seg i vannet. Han fører umbilicalen framfor seg, legger seg framover i vannet, og svømmer som om han er vektløs. “Har du strammet alle muterne, Aksel?” “Ja,” svarer jeg over sambandet. “Da kan du også gå tilbake til klokka.”"
+     "tint": "#5e8f62"
     },
     {
      "type": "image",
-     "src": "media/art-dyk-under.webp",
-     "width": 1350,
-     "height": 1800,
-     "alt": "Under vann holder jeg meg fast med føttene",
-     "size": "m",
-     "y": "top",
-     "tint": "#3f8f6a",
-     "caption": "Under vann lærer jeg meg å holde meg fast med føttene. Foto: Norsk Yrkesdykkerskole"
-    },
-    {
-     "type": "text",
+     "src": "media/art-wenche-maleri-gront.webp",
+     "width": 1383,
+     "height": 1095,
+     "alt": "Det ferdige maleriet: grønne trekroner i tåke",
+     "size": "l",
      "y": "middle",
-     "body": "Jeg legger umbilicalen framfor meg i vannet. “Du kan ta en backflipp fra podiet før du går,” sier Emre. Jeg trekker meg ned mot podiet med føttene, og sparker fra. “Nais,” sier Emre. Så lener jeg meg framover, og svømmer gjennom vannet mot klokka. Jeg får tak på åpningen, og Guillermo hjelper til med å trekke meg opp."
-    },
-    {
-     "type": "text",
-     "y": "bottom",
-     "body": "For å lukke luka øker vi først lufttrykket inne i dykkerklokka. Vannet i bunn synner. Så legger Guillermo lokket ned igjen. Vi tar av oss maskene og vestene, og sier vi er klare. Kjettingen slår mot talja. Ordene vi prøver å utveksle der nede forsvinner i romklangen. Klokka rykker frem og tilbake når den stopper i toppen."
-    },
-    {
-     "type": "text",
-     "y": "top",
-     "body": "“Bleed off,” sier Emre, og Guillermo vrir om en ventil. Trykket i klokka kommer tilbake. Lufta kjennes nesten for frisk, og jeg må hoste. Jeg forstår at bunntrykket har vært noe veldig annet å puste i. Guillermo nikker anerkjennende. “Bleed off completed.” Noen åpner sideluka fra utsiden, og Guillermo drar den opp. “Nå kan dere komme ut,” sier Emre."
-    },
-    {
-     "type": "text",
-     "y": "middle",
-     "body": "Når jeg står på gulvet i salen igjen, kjenner jeg meg nesten mer forvirret enn da jeg først fikk vite hva jeg skulle denne morgenen. Opplevelsen var mer surrealistisk enn jeg forventet, og samtidig mye mer behagelig. Trykkforskjellen gikk greit. Vektløsheten, omgivelsene og den kontrollerte hjelpesløsheten til en dykker, gjorde enormt med inntrykk. “Var jeg der nede i ti minutter?” Spør jeg Lars. “Nei, det har gått en time siden dere gikk inn,” svarer han. “En time?” sier jeg undrende."
-    },
-    {
-     "type": "quote",
-     "text": "“Var jeg der nede i ti minutter?”",
-     "y": "middle"
+     "tint": "#6f9a72",
+     "caption": "– Det kjennes ikke helt riktig her, sier Wenche og viser på maleriet som står i stafeliet. Etter å ha fikset de siste detaljene kan hun vise oss det ferdige bildet."
     }
    ]
   }

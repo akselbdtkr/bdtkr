@@ -375,7 +375,10 @@ function render(data) {
     // on a phone the room's first picture stands above the title instead of in the track (not where the room has its own mark)
     // only a lying or square picture goes above the text, never an upright one
     const flatOrSquare = x => x.type === "image" && x.width >= x.height;
-    const headIm = !s.mark && !s.still && (s.items.find(x => flatOrSquare(x) && !x.flat) || s.items.find(flatOrSquare));
+    // in an article the first picture always goes above the title, whatever its shape, and fills the room above it
+    const article = s.kind === "Artikkel";
+    const headIm = !s.mark && !s.still && (article ? s.items.find(x => x.type === "image")
+      : s.items.find(x => flatOrSquare(x) && !x.flat) || s.items.find(flatOrSquare));
     const pics = s.items.filter(x => x.type === "image" || x.type === "video");
     const tag = (fig, it) => { fig.dataset.sec = i; fig.dataset.img = pics.indexOf(it); return fig; };   // which picture the viewer opens
     const items = s.items.map(it => it.type === "image"
@@ -398,7 +401,7 @@ function render(data) {
       k--;
       laid.push(h("div", { class: `txt flow y-${y}` }, run));
     }
-    return h("section", { class: s.still ? "sec still" : "sec", id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
+    return h("section", { class: `sec${s.still ? " still" : ""}${article ? " article" : ""}`, id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
       h("div", { class: "stage" },
         h("div", { class: "track" },
           h("header", { class: "head" },
