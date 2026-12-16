@@ -708,6 +708,8 @@ body.viewing .home-btn,body.nav-open .home-btn{opacity:0!important;pointer-event
 .head{position:relative;z-index:2}
 .head>:not(.head-pic),.meta-col{position:relative;z-index:2}
 .hero-text{position:relative;z-index:2}
+.track>.txt,.hero .g-title{position:relative;z-index:2}
+.bleed figcaption{z-index:2}   /* all text above the shadows of the pictures */
 /* the opening of the articles: one small title for each article, among the pictures; the rows share the height */
 /* wide screens: the pictures and titles in two rows (three when there are many), as many columns as they need */
 .hero .hero-gallery{grid-template-rows:none;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(var(--gc,3),minmax(0,1fr))}

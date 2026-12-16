@@ -286,7 +286,7 @@ function sectionList(sections, cls, home) {
         s.logo ? h("img", { src: s.logo.src, alt: "", draggable: "false" }) : h("b", { class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
         h("span", { class: "hm", "aria-hidden": "true" }),
         h("span", { class: "pm", "aria-hidden": "true" })),
-      h("span", { class: "info" }, period(s.year) || s.role))))));
+      (s.year || s.role) && h("span", { class: "info" }, period(s.year) || s.role))))));
 }
 
 // ---------- render ----------
@@ -426,7 +426,7 @@ function render(data) {
             s.logo
               ? h("h2", { id: `${s.id}-t`, class: "logo-title" }, h("img", { src: s.logo.src, alt: s.title, width: s.logo.width, height: s.logo.height, draggable: "false" }))
               : h("h2", { id: `${s.id}-t`, class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
-            h("p", { class: "meta" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
+            (s.year || s.role) && h("p", { class: "meta" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
             s.summary && h("p", { class: "sum" }, s.summary),
             s.byline && h("p", { class: "byline" }, s.byline),
             linkList(s.links)),
