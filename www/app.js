@@ -11,6 +11,7 @@
 //   flat = an image with a transparent background (logo, icon, drawing): no frame shadow, no colour glow.
 //   y = "top" | "middle" | "bottom": where the item sits in the room's height.
 //   ask = a text that is the interviewer's question: set in italics.
+//   picAbove = on a room: on a phone its first picture always stands above the title, smaller if the room is low.
 //   more = on a picture: the address of an article about it; the picture viewer shows a «Les mer» button to it.
 //   lead = an upright picture that on a phone stands first in the room, before the title, as tall as the room allows.
 //
@@ -676,13 +677,18 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   // to a square, an upright one at most its top and bottom. The picture above the title on a phone can only shrink
   // by being cut into a thinner strip; when it would have to, it stands beside the title in the room instead.
   function fitHeads() {
-    for (const s of secs) {
+    secs.forEach((s, i) => {
       s.el.classList.remove("no-head");
       const hp = s.el.querySelector(".head-pic");
-      if (!hp || !phone()) continue;
+      if (!hp) return;
+      Object.assign(hp.style, { width: "", height: "", flex: "", alignSelf: "" });
+      if (!phone()) return;
       const ar = parseFloat(getComputedStyle(hp).getPropertyValue("--ar")) || 1.5, w = hp.offsetWidth;
-      if (hp.offsetHeight < Math.min(w / ar, w) - 1) s.el.classList.add("no-head");
-    }
+      if (hp.offsetHeight >= Math.min(w / ar, w) - 1) return;
+      // a room marked picAbove keeps its picture above the title: smaller, in its own shape, in line with the title
+      if (sections[i].picAbove) { const hh = hp.offsetHeight; Object.assign(hp.style, { height: `${hh}px`, width: `${Math.round(hh * ar)}px`, flex: "none", alignSelf: "flex-start" }); }
+      else s.el.classList.add("no-head");
+    });
   }
   function measure() {
     fitBottom();
@@ -870,7 +876,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     }
     // the section colour is strong only at the very edge, so the navigation stays dark
     if (phone()) foldList(now); else listBtn.classList.toggle("on", now >= 0);
-    const homeOn = !!homeBtn && (phone() || lowWide.matches) && now === 0;
+    const homeOn = !!homeBtn && (phone() || lowWide.matches) && now < 0;   // on the opening page; in the rooms the list button
     if (homeOn !== document.body.classList.contains("home-back")) document.body.classList.toggle("home-back", homeOn);
     // the way back to the statistics holds only in the section a cell of them led to; elsewhere the list button is back
     if (backSec && document.body.classList.contains("from-stats") && !document.body.classList.contains("viewing") && !anim && sections[now]?.id !== backSec) { document.body.classList.remove("from-stats"); backSec = null; }

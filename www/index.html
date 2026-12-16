@@ -730,6 +730,10 @@ body.viewing .back-btn{opacity:0;pointer-events:none}
   .viewer.has-more .v-count{visibility:hidden}
 }
 @media (min-width:761px) and (max-height:500px){.v-more{right:var(--edge);bottom:calc(var(--edge) + 150px)}}
+/* titles and text lie above the shadow and glow of the pictures next to them, so they keep their colour */
+.head{position:relative;z-index:2}
+.head>:not(.head-pic),.meta-col{position:relative;z-index:2}
+.hero-text{position:relative;z-index:2}
 </style>
 
 <div id="app" data-content="content.json">
