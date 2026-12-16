@@ -718,7 +718,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
         f.classList.remove("cap-below"); f.style.height = "";
         const r = pic.getBoundingClientRect(), top = r.top - sr.top, bottom = sr.bottom - r.bottom, ch = c.offsetHeight;
         f.classList.remove("cap-side");
-        if (f.classList.contains("lead") && phone()) { f.classList.add("cap-side"); continue; }   // the picture first in the room: its caption to the right of it
+        f.classList.remove("cap-lead"); if (f.classList.contains("lead") && phone()) { f.classList.add("cap-lead"); continue; }   // the picture first in the room: its caption to the right of its top, above the title
         if (top >= ch + 10 + 60) continue;                       // room enough above
         // a phone on its side: no room above or below, the caption stands beside the picture, at its foot
         if (lowWide.matches && bottom < ch + 18 + 60) { f.classList.add("cap-side"); continue; }

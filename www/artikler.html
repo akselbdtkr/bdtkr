@@ -306,6 +306,7 @@ body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;t
   .size-m{height:40svh}
   /* an upright picture marked "lead": first in the room, before the title, as tall as the room allows, in its own proportions */
   .track>.bleed.lead{order:-1;align-self:stretch;height:auto;aspect-ratio:var(--ar)}
+  .track>.bleed.lead.cap-lead figcaption{top:0;bottom:auto;left:calc(100% + var(--u) * 6);right:auto;width:78vw}   /* its caption beside its top, above the title */
   .size-s{height:24svh}
   .end{grid-template-columns:minmax(0,1fr)}
 }
