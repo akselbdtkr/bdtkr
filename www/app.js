@@ -430,8 +430,8 @@ function render(data) {
             s.summary && h("p", { class: "sum" }, s.summary),
             s.byline && h("p", { class: "byline" }, s.byline),
             linkList(s.links)),
-          // on a phone the line of year and role stands in its own narrow column beside the header
-          h("p", { class: "meta-col", "aria-hidden": "true" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
+          // on a phone the byline (or else the line of year and role) stands in its own narrow column beside the header
+          h("p", { class: "meta-col", "aria-hidden": "true" }, s.byline || [period(s.year), s.role].filter(Boolean).join(" · ")),
           laid,
           s.finder && h("button", { class: "finder", type: "button", "data-sec": i, "data-img": pics.length, "aria-label": s.finder.caption || s.finder.alt },
             h("span", { class: "ripple", "aria-hidden": "true" }),

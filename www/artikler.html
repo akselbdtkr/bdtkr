@@ -283,7 +283,7 @@ body.in-rooms:has(.index:not(.faded):hover) .index-bg{opacity:1;transform:none;t
   /* the picture above the title fills the whole column, centred, and keeps its own proportions */
   .head-pic{display:block;flex:0 1 auto;min-height:72px;width:100%;align-self:center;aspect-ratio:var(--ar,1.5);height:auto;margin-bottom:4px}   /* shrinks (cropped) when the room is short, so the text keeps clear of the buttons */
   /* the small line of year and role: one short line in a smaller size, so the header still fits */
-  .head .meta{display:none}
+  .head .meta,.head .byline{display:none}   /* the byline stands in the narrow column beside the header */
   .meta-col{display:block;flex:none;align-self:flex-end;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;line-height:1.3;font-weight:400;max-height:calc(var(--avail,calc(100svh - 13svh - var(--lift,48px) - 64px - 75px - 16px - env(safe-area-inset-top,0px))) - 32px);margin-left:calc(var(--u) * -3)}
   /* the picture fills its box exactly and can never spill over the title (Safari does not always resolve height:100% here) */
   .head-pic{position:relative}
