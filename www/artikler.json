@@ -125,7 +125,7 @@
    "title": "Wenche Øyen og hennes stormfulle ro",
    "role": "Portrett",
    "color": "#4f6170",
-   "summary": "– Du må komme hit for å forstå, sier Wenche Øyen over telefonen. Hjemme hos Wenche spiller sola mellom lysegrønne eikeblader. På høstutgavenes forside møter vi høststormene, skodde og mørket. Fredfullt eller dramatisk – så ønsker Wenche helst at vi skal se det.",
+   "summary": "– Du må komme hit for å forstå, sier Wenche Øyen over telefonen.",
    "byline": "Tekst: Aksel Gøytil Bødtker",
    "items": [
     {
@@ -138,6 +138,11 @@
      "y": "top",
      "tint": "#b07a3e",
      "caption": "Wenche sitter på plassen sin på kjøkkenet ved Fjordvangen."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Hjemme hos Wenche spiller sola mellom lysegrønne eikeblader. På høstutgavenes forside møter vi høststormene, skodde og mørket. Fredfullt eller dramatisk – så ønsker Wenche helst at vi skal se det."
     },
     {
      "type": "text",
