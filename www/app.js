@@ -11,6 +11,7 @@
 //   flat = an image with a transparent background (logo, icon, drawing): no frame shadow, no colour glow.
 //   y = "top" | "middle" | "bottom": where the item sits in the room's height.
 //   ask = a text that is the interviewer's question: set in italics.
+//   lead = an upright picture that on a phone stands first in the room, before the title, as tall as the room allows.
 //
 // The motion itself (speed curve, section length, jump thresholds) lives in scroll-model.js.
 
@@ -375,14 +376,11 @@ function render(data) {
     // on a phone the room's first picture stands above the title instead of in the track (not where the room has its own mark)
     // only a lying or square picture goes above the text, never an upright one
     const flatOrSquare = x => x.type === "image" && x.width >= x.height;
-    // in an article the first picture always goes above the title, whatever its shape, and fills the room above it
-    const article = s.kind === "Artikkel";
-    const headIm = !s.mark && !s.still && (article ? s.items.find(x => x.type === "image")
-      : s.items.find(x => flatOrSquare(x) && !x.flat) || s.items.find(flatOrSquare));
+    const headIm = !s.mark && !s.still && (s.items.find(x => flatOrSquare(x) && !x.flat) || s.items.find(flatOrSquare));
     const pics = s.items.filter(x => x.type === "image" || x.type === "video");
     const tag = (fig, it) => { fig.dataset.sec = i; fig.dataset.img = pics.indexOf(it); return fig; };   // which picture the viewer opens
     const items = s.items.map(it => it.type === "image"
-      ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}`), it)
+      ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}${it.lead ? " lead" : ""}`), it)
       : it.type === "video" ? tag(clip(it, `size-${it.size || "m"} y-${it.y || "middle"}`), it)
       : it.type === "specs" ? specs(it)
       : it.type === "article" ? h("div", { class: `txt art y-${it.y || "middle"}` }, artLink(it))
@@ -401,7 +399,7 @@ function render(data) {
       k--;
       laid.push(h("div", { class: `txt flow y-${y}` }, run));
     }
-    return h("section", { class: `sec${s.still ? " still" : ""}${article ? " article" : ""}`, id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
+    return h("section", { class: s.still ? "sec still" : "sec", id: s.id, "aria-labelledby": `${s.id}-t`, "--c": s.color, "--sink": ink },
       h("div", { class: "stage" },
         h("div", { class: "track" },
           h("header", { class: "head" },
@@ -651,8 +649,21 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       }
     }
   }
+  // a picture is never cut further than to a square from its own shape: a lying one may lose at most its sides down
+  // to a square, an upright one at most its top and bottom. The picture above the title on a phone can only shrink
+  // by being cut into a thinner strip; when it would have to, it stands beside the title in the room instead.
+  function fitHeads() {
+    for (const s of secs) {
+      s.el.classList.remove("no-head");
+      const hp = s.el.querySelector(".head-pic");
+      if (!hp || !phone()) continue;
+      const ar = parseFloat(getComputedStyle(hp).getPropertyValue("--ar")) || 1.5, w = hp.offsetWidth;
+      if (hp.offsetHeight < Math.min(w / ar, w) - 1) s.el.classList.add("no-head");
+    }
+  }
   function measure() {
     fitBottom();
+    fitHeads();
     flowCols();
     // on a wide screen the list stands at the left, the middle of the height: it is made smaller if the screen is
     // too low for it (a phone on its side)
@@ -707,6 +718,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
         f.classList.remove("cap-below"); f.style.height = "";
         const r = pic.getBoundingClientRect(), top = r.top - sr.top, bottom = sr.bottom - r.bottom, ch = c.offsetHeight;
         f.classList.remove("cap-side");
+        if (f.classList.contains("lead") && phone()) { f.classList.add("cap-side"); continue; }   // the picture first in the room: its caption to the right of it
         if (top >= ch + 10 + 60) continue;                       // room enough above
         // a phone on its side: no room above or below, the caption stands beside the picture, at its foot
         if (lowWide.matches && bottom < ch + 18 + 60) { f.classList.add("cap-side"); continue; }

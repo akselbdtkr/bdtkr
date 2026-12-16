@@ -353,7 +353,8 @@
      "size": "l",
      "y": "top",
      "tint": "#8a5a52",
-     "caption": "Bilde jeg tok av fyret på Fedje i 2022."
+     "caption": "Bilde jeg tok av fyret på Fedje i 2022.",
+     "lead": true
     },
     {
      "type": "text",
