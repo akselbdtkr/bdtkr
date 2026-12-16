@@ -302,8 +302,7 @@
      "alt": "Wenche Øyen ved stafeliet i atelieret",
      "size": "m",
      "y": "top",
-     "tint": "#5e8f62",
-     "caption": "– Det kjennes ikke helt riktig her, sier Wenche og viser på maleriet som står i stafeliet. Etter å ha fikset de siste detaljene kan hun vise oss det ferdige bildet."
+     "tint": "#5e8f62"
     },
     {
      "type": "image",
@@ -313,7 +312,8 @@
      "alt": "Det ferdige maleriet: grønne trekroner i tåke",
      "size": "l",
      "y": "middle",
-     "tint": "#6f9a72"
+     "tint": "#6f9a72",
+     "caption": "– Det kjennes ikke helt riktig her, sier Wenche og viser på maleriet som står i stafeliet. Etter å ha fikset de siste detaljene kan hun vise oss det ferdige bildet."
     }
    ]
   },
