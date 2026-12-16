@@ -3,7 +3,7 @@
 // Content shape (a CMS can return the same JSON from any URL; set data-content on #app):
 //   site:     { name, role, lead?, intro: [text], links?: [{label, href}], portrait: {src,width,height,alt,flat?},
 //               contact: {email, phone, org?}, note? }
-//   sections: [{ id, kind, title, year, role, summary, links?, color, ink?,
+//   sections: [{ id, kind, title, year, role, summary, links?, color, ink?, hidden? (only with ?utkast),
 //                items: [ {type:"text", heading?, body?, links?, y}, {type:"image", src, width, height, alt,
 //                         size:"s"|"m"|"l", y, caption?, glow?, flat?},
 //                         {type:"video", src, poster, width, height, alt, size, y, caption?, tint?} ] }]
@@ -284,7 +284,11 @@ function svgWake() {
   return t.content.firstChild;
 }
 function render(data) {
-  const { site, sections } = data;
+  // a room marked "hidden" is not ready yet: it shows only with ?utkast in the address
+  // a picture without src is waiting for its file: its place and caption are kept in the JSON, but it is left out
+  const draft = new URLSearchParams(location.search).has("utkast");
+  const site = data.site, sections = data.sections.filter(s => draft || !s.hidden)
+    .map(s => ({ ...s, items: s.items.filter(it => !((it.type === "image" || it.type === "video") && !it.src)) }));
   DATA_SITE = site;
   // SVG filters: the water around the diving bell and the glass of the buttons bend what lies under them
   // (browsers that can filter what is behind an element with an SVG filter; others show the rings and a blur only)
