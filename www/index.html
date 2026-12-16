@@ -721,6 +721,15 @@ body.viewing .back-btn{opacity:0;pointer-events:none}
 :root:root .bleed.vid.ink .pic{mix-blend-mode:multiply;filter:brightness(1.02)!important}
 @media (prefers-color-scheme:dark){
   :root:root:root .bleed.vid.ink .pic{filter:invert(.937)!important;mix-blend-mode:normal}}
+/* «Les mer» in the picture viewer: bottom right, level with the arrows; on a phone it takes the place of the count */
+.v-more{position:fixed;z-index:2;right:var(--gr);bottom:calc(env(safe-area-inset-bottom,0px) + 26px);opacity:0;transition:opacity .35s}
+.viewer.on .v-more{opacity:1}
+.viewer.zoomed .v-more{opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .v-more{left:50%;right:auto;translate:-50% 0;bottom:calc(var(--lift) + 2px)}
+  .viewer.has-more .v-count{visibility:hidden}
+}
+@media (min-width:761px) and (max-height:500px){.v-more{right:var(--edge);bottom:calc(var(--edge) + 150px)}}
 </style>
 
 <div id="app" data-content="content.json">

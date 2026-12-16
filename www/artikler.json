@@ -813,7 +813,6 @@
   },
   {
    "id": "martin",
-   "hidden": true,
    "kind": "Artikkel",
    "title": "Martin Hofseth, SL79 og enspora hester",
    "role": "En ensidig artikkel",
@@ -1121,13 +1120,14 @@
     },
     {
      "type": "image",
-     "src": "",
+     "src": "media/art-martin-trikkememes.webp",
      "width": 1185,
      "height": 1054,
-     "alt": "Meme fra @trikkememes",
+     "alt": "Meme med tre kvinner i kjoler, merket «trikkefører»",
      "size": "m",
      "y": "middle",
-     "caption": "@trikkememes på insta."
+     "caption": "@trikkememes på insta.",
+     "tint": "#7a5a40"
     },
     {
      "type": "text",

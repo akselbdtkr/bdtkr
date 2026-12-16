@@ -11,6 +11,7 @@
 //   flat = an image with a transparent background (logo, icon, drawing): no frame shadow, no colour glow.
 //   y = "top" | "middle" | "bottom": where the item sits in the room's height.
 //   ask = a text that is the interviewer's question: set in italics.
+//   more = on a picture: the address of an article about it; the picture viewer shows a «Les mer» button to it.
 //   lead = an upright picture that on a phone stands first in the room, before the title, as tall as the room allows.
 //
 // The motion itself (speed curve, section length, jump thresholds) lives in scroll-model.js.
@@ -1271,6 +1272,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const vCap = h("p", { class: "v-cap" });
   const vList = h("nav", { class: "v-list", "aria-label": "Bilder i seksjonen" });
   const vCount = h("span", { class: "v-count" });
+  // a picture that belongs to an article ("more" in the content): a button that leads to the article, opened like the article links
+  const vMore = artLink({ href: "#", title: "Les mer" });   // the same pill with an arrow as the article links
+  vMore.classList.add("v-more"); vMore.hidden = true;
   const vPrev = h("button", { class: "nav-btn v-prev", type: "button", "aria-label": "Forrige bilde" }, "←");
   const vNext = h("button", { class: "nav-btn v-next", type: "button", "aria-label": "Neste bilde" }, "→");
   const vX = h("button", { class: "v-x", type: "button", "aria-label": "Lukk bildevisningen" });
@@ -1287,7 +1291,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   vPlay.addEventListener("click", ev => { ev.stopPropagation(); if (vVid.paused) { vVid.muted = false; vVid.play().catch(() => {}); } else vVid.pause(); });
   const vBox = h("div", { class: "v-box" }, vGlow, vImg, vVid);
   const vEl = h("div", { class: "viewer", role: "dialog", "aria-modal": "true", "aria-label": "Bildevisning", hidden: "" },
-    h("div", { class: "v-veil" }), vList, vBox, vCap, h("div", { class: "v-nav" }, vPrev, vCount, vPlay, vNext), vX);
+    h("div", { class: "v-veil" }), vList, vBox, vCap, h("div", { class: "v-nav" }, vPrev, vCount, vPlay, vNext), vMore, vX);
   document.body.append(vEl);
   const picsOf = k => [...sections[k].items.filter(x => x.type === "image" || x.type === "video"), ...(sections[k].finder ? [{ ...sections[k].finder, alt: sections[k].finder.caption || sections[k].finder.alt, cutout: true }] : [])];
   // the browser's address bar: the room's colour while the viewer is open (as the see-through layer looks,
@@ -1367,6 +1371,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     else { vVid.removeAttribute("src"); vVid.load(); vImg.src = vGlow.src = it.src; vImg.alt = it.alt || ""; }
     vEl.style.setProperty("--tint", it.tint || sections[viewer.sec].color);
     vCap.textContent = it.caption || "";
+    vMore.hidden = !it.more; if (it.more) vMore.href = it.more;
+    vEl.classList.toggle("has-more", !!it.more);
     vBox.classList.toggle("cut", !!it.cutout);   // a cut-out picture: no frame of shadow around it
     vCount.textContent = `${viewer.i + 1} av ${ps.length}`;
     vPlace(vFit(it));

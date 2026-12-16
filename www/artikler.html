@@ -743,6 +743,15 @@ body.viewing .home-btn,body.nav-open .home-btn{opacity:0!important;pointer-event
 :root:root .bleed.vid.ink .pic{mix-blend-mode:multiply;filter:brightness(1.02)!important}
 @media (prefers-color-scheme:dark){
   :root:root:root .bleed.vid.ink .pic{filter:invert(.937)!important;mix-blend-mode:normal}}
+/* «Les mer» in the picture viewer: bottom right, level with the arrows; on a phone it takes the place of the count */
+.v-more{position:fixed;z-index:2;right:var(--gr);bottom:calc(env(safe-area-inset-bottom,0px) + 26px);opacity:0;transition:opacity .35s}
+.viewer.on .v-more{opacity:1}
+.viewer.zoomed .v-more{opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .v-more{left:50%;right:auto;translate:-50% 0;bottom:calc(var(--lift) + 2px)}
+  .viewer.has-more .v-count{visibility:hidden}
+}
+@media (min-width:761px) and (max-height:500px){.v-more{right:var(--edge);bottom:calc(var(--edge) + 150px)}}
 </style>
 
 <div id="app" data-content="artikler.json">
@@ -752,7 +761,7 @@ body.viewing .home-btn,body.nav-open .home-btn{opacity:0!important;pointer-event
 <h1>Artikler – Aksel Gøytil Bødtker</h1>
 <p><a href="mailto:aksel@bdtkr.no">aksel@bdtkr.no</a> · <a href="tel:+4745491420">+4745491420</a> · <a href="https://virksomhet.brreg.no/nb/oppslag/underenheter/926915118">Org.nr. 926835998</a></p>
 <p><a href="index.html">Til forsiden</a></p>
-<nav><ul><li><a href="#dykking">På reise til fjordbunnen</a></li><li><a href="#fedje">Katastrofen på Fedje</a></li><li><a href="#arne">Arne Borring: – Viss du ser grundig nok blir alt vakkert!</a></li><li><a href="#wenche">Wenche Øyen og hennes stormfulle ro</a></li></ul></nav>
+<nav><ul><li><a href="#dykking">På reise til fjordbunnen</a></li><li><a href="#fedje">Katastrofen på Fedje</a></li><li><a href="#arne">Arne Borring: – Viss du ser grundig nok blir alt vakkert!</a></li><li><a href="#wenche">Wenche Øyen og hennes stormfulle ro</a></li><li><a href="#martin">Martin Hofseth, SL79 og enspora hester</a></li></ul></nav>
 <a href="#dykking"><figure><img src="media/art-dyk-lars.webp" alt="Lars William Wroldsen ved metningsklokka" width="1800" height="1013" loading="lazy"></figure></a>
 <a href="#dykking"><figure><img src="media/art-dyk-ovenfra.webp" alt="Dykkerklokka forsvinner ned i vannet" width="1688" height="1688" loading="lazy"></figure></a>
 <a href="#dykking"><figure><img src="media/art-dyk-skjerm.webp" alt="Overflaten følger dykket på en skjerm" width="1800" height="1440" loading="lazy"></figure></a>

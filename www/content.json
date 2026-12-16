@@ -231,7 +231,8 @@
           "caption": "Fra De ensidiges tidsskrift",
           "flat": true,
           "glow": false,
-          "plain": true
+          "plain": true,
+          "more": "artikler.html#martin"
         },
         {
           "type": "image",
@@ -244,7 +245,8 @@
           "tint": "#6b6b6b",
           "flat": true,
           "glow": false,
-          "plain": true
+          "plain": true,
+          "more": "artikler.html#martin"
         },
         {
           "type": "image",
@@ -257,7 +259,8 @@
           "tint": "#6b6b6b",
           "flat": true,
           "glow": false,
-          "plain": true
+          "plain": true,
+          "more": "artikler.html#martin"
         },
         {
           "type": "text",
@@ -325,7 +328,8 @@
           "size": "l",
           "y": "middle",
           "tint": "#2d67b7",
-          "caption": "T-skjorte – trikk"
+          "caption": "T-skjorte – trikk",
+          "more": "artikler.html#martin"
         },
         {
           "type": "text",
@@ -381,7 +385,8 @@
           "alt": "To menn fra NYD står foran et rødt trykkammer på brygga",
           "size": "l",
           "y": "middle",
-          "tint": "#b72d39"
+          "tint": "#b72d39",
+          "more": "artikler.html#dykking"
         },
         {
           "type": "image",
@@ -391,7 +396,8 @@
           "alt": "Kunstmaler sitter i atelieret sitt, omgitt av malerier og et selvportrett",
           "size": "m",
           "y": "top",
-          "tint": "#b7672d"
+          "tint": "#b7672d",
+          "more": "artikler.html#arne"
         },
         {
           "type": "specs",
@@ -444,7 +450,8 @@
           "alt": "Kunstner i grønn kjole står ved et stort, grønt maleri",
           "size": "m",
           "y": "bottom",
-          "tint": "#2d7eb7"
+          "tint": "#2d7eb7",
+          "more": "artikler.html#wenche"
         },
         {
           "type": "image",
