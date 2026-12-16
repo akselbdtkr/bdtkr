@@ -689,6 +689,26 @@ body.viewing .back-btn{opacity:0;pointer-events:none}
 @media (min-width:761px){.back-btn{left:max(8px,calc(var(--gl) - var(--nav-in)));bottom:calc(env(safe-area-inset-bottom,0px) + max(8px,calc(var(--g) - var(--nav-in))))}}
 @media (max-width:760px){.back-btn{bottom:var(--lift)}}
 @media (prefers-color-scheme:dark){.back-btn{background:rgba(17,17,17,.8)}}
+/* the way home from the first article on a phone: the same round arrow, where the list button stands */
+a.back-btn{text-decoration:none}
+body.home-back .home-btn{opacity:1;pointer-events:auto}
+body.home-back .list-btn{opacity:0!important;pointer-events:none!important}
+body.viewing .home-btn,body.nav-open .home-btn{opacity:0!important;pointer-events:none!important}
+/* the titles in a room lie above the shadow and glow of the pictures next to them, so they keep their colour */
+.head{position:relative;z-index:2}
+.head>:not(.head-pic),.meta-col{position:relative;z-index:2}
+/* the opening of the articles: one small title for each article, among the pictures; the rows share the height */
+/* wide screens: the pictures and titles in two rows (three when there are many), as many columns as they need */
+.hero .hero-gallery{grid-template-rows:none;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(var(--gc,3),minmax(0,1fr))}
+.g-title{display:flex;align-items:center;justify-content:center;min-height:0;translate:var(--jx,0) var(--jy,0);color:inherit;text-decoration:none;text-align:center}
+.g-title b{font-size:17px;font-weight:700;line-height:1.15;text-wrap:balance}
+@media (max-height:500px){.g-title b{font-size:14px}}
+.g-title:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* phone: the opening fills the whole screen */
+@media (max-width:760px){
+  .hero:has(.hero-gallery){padding-bottom:0}
+  .hero .hero-gallery{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr));height:calc(100svh - env(safe-area-inset-top,0px) - 40px)}
+}
 .spec-go{color:inherit;text-decoration:none}
 .spec-go::after{content:"";position:absolute;inset:0}
 .spec-go .go-arr{position:absolute;right:8px;bottom:8px;display:block;line-height:0;color:var(--ink);transition:translate .2s}

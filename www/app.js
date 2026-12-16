@@ -122,6 +122,17 @@ function statsPortrait(fig) {
   fig.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openStats(); } });
   return fig;
 }
+// the opening of the articles: one small title for each article, spread among the pictures. A title can be placed
+// in the gallery list with { "type": "title", "sec": "<id>" }; the articles not placed there are spread out evenly
+function galleryWithTitles(gallery, sections) {
+  const out = [...gallery], placed = new Set(out.filter(x => x.type === "title").map(x => x.sec));
+  const rest = sections.filter(s => !placed.has(s.id));
+  rest.forEach((s, j) => {
+    const n = out.length + 1;
+    out.splice(Math.min(out.length, Math.round(((j + 1) * n) / (rest.length + 1))), 0, { type: "title", sec: s.id });
+  });
+  return out;
+}
 const flyFrom = (box, src, back) => {
   const to = box.getBoundingClientRect();
   if (!src || !src.width || !to.width) return null;
@@ -311,11 +322,16 @@ function render(data) {
     sectionList(sections, "index-flow", site.home && { ...site.home, name: site.name }),                    // the same list in the page flow on a phone
     site.gallery
       // a page without an opening text: it opens on a scatter of pictures, each leading to its place in an article
-      ? h("div", { class: "hero-col hero-gallery" }, site.gallery.map(it => {
+      ? (g => h("div", { class: "hero-col hero-gallery", "--gc": Math.ceil(g.length / (g.length <= 8 ? 2 : 3)) }, g.map(it => {
+          // a small title among the pictures, one for each article: it leads to the start of the article
+          if (it.type === "title") {
+            const s = sections.find(x => x.id === it.sec);
+            return s && h("a", { class: "g-title", href: `#${s.id}`, "--jx": it.jx, "--jy": it.jy }, h("b", {}, s.title));
+          }
           const f = picture({ ...it, caption: null, glow: false, eager: true }, `y-${it.y || "middle"}`);
           f.dataset.gotoSec = it.goto.sec; f.dataset.gotoImg = it.goto.img;
           return f;
-        }))
+        })))(galleryWithTitles(site.gallery, sections))
       : h("div", { class: "hero-col" },
     site.stats ? statsPortrait(picture({ ...site.portrait, size: "l", glow: true })) : picture({ ...site.portrait, size: "l", glow: true }),
     h("div", { class: "hero-text" },
@@ -446,6 +462,12 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
   const phone = () => vw <= 760;
   const flow = hero.querySelector(".index-flow");
   let flowTop = 0, flowH = 0, flowLeft = 0;
+  // a page with its own way home (the articles): on a phone, in the first room, a round back arrow to the front page
+  // stands where the list button is, like the way back to the statistics
+  const home = DATA_SITE?.home, homeHref = home?.href && !home.href.startsWith("#") ? home.href : null;
+  const homeBtn = homeHref && h("a", { class: "back-btn home-btn", href: homeHref, "aria-label": home.label || "Til forsiden", title: home.label || "Til forsiden" }, "←");
+  const homeRing = homeBtn && ringOn(homeBtn);
+  if (homeBtn) document.body.append(homeBtn);
   function setArrows(i) {
     const prev = sections[i - 1], next = sections[i + 1];
     upBtn.dataset.go = prev ? prev.id : "top";
@@ -825,6 +847,8 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     }
     // the section colour is strong only at the very edge, so the navigation stays dark
     if (phone()) foldList(now); else listBtn.classList.toggle("on", now >= 0);
+    const homeOn = !!homeBtn && (phone() || lowWide.matches) && now === 0;
+    if (homeOn !== document.body.classList.contains("home-back")) document.body.classList.toggle("home-back", homeOn);
     // the way back to the statistics holds only in the section a cell of them led to; elsewhere the list button is back
     if (backSec && document.body.classList.contains("from-stats") && !document.body.classList.contains("viewing") && !anim && sections[now]?.id !== backSec) { document.body.classList.remove("from-stats"); backSec = null; }
     logUpdate(y, now);
@@ -842,6 +866,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       if (load < 0.01) load = 0; else moving = true;
       if (ringed) drawRing(listBtn, ringPath, spin / 360, load);
       if (backRing) drawRing(backBtn, backRing, spin / 360, backOn ? load : 0);
+      if (homeRing) drawRing(homeBtn, homeRing, spin / 360, document.body.classList.contains("home-back") ? load : 0);
     }
     lastY = y;
     const heat = (h0, want) => { const h1 = want > h0 ? h0 + (want - h0) * 0.5 : h0 * Math.pow(0.9, dt / 16); return h1 < 0.01 ? 0 : h1; };
@@ -1089,7 +1114,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       e.preventDefault();
       const id = a.getAttribute("href").slice(1), i = secs.findIndex(s => s.el.id === id);
       // from a cell of the statistics you always land at the start of the room
-      if (i >= 0 && a.classList.contains("spec-go")) { secs[i].e = 0; secs[i].prevTarget = null; }
+      if (i >= 0 && (a.classList.contains("spec-go") || a.classList.contains("g-title"))) { secs[i].e = 0; secs[i].prevTarget = null; }
       else if (i >= 0 && pick.i === i && pick.fx != null && lists[0].nav.contains(a)) {
         // the marker shows the middle of the screen: put that spot of the room in the middle
         const s = secs[i];
