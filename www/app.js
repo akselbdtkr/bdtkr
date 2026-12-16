@@ -408,7 +408,7 @@ function render(data) {
               ? h("h2", { id: `${s.id}-t`, class: "logo-title" }, h("img", { src: s.logo.src, alt: s.title, width: s.logo.width, height: s.logo.height, draggable: "false" }))
               : h("h2", { id: `${s.id}-t`, class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
             h("p", { class: "meta" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
-            h("p", { class: "sum" }, s.summary),
+            s.summary && h("p", { class: "sum" }, s.summary),
             s.byline && h("p", { class: "byline" }, s.byline),
             linkList(s.links)),
           // on a phone the line of year and role stands in its own narrow column beside the header
