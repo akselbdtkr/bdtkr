@@ -3,13 +3,15 @@
 // Content shape (a CMS can return the same JSON from any URL; set data-content on #app):
 //   site:     { name, role, lead?, intro: [text], links?: [{label, href}], portrait: {src,width,height,alt,flat?},
 //               contact: {email, phone, org?}, note? }
-//   sections: [{ id, kind, title, year, role, summary, links?, color, ink?,
+//   sections: [{ id, kind, title, year, role, summary, links?, color, ink?, hidden? (only with ?utkast),
 //                items: [ {type:"text", heading?, body?, links?, y}, {type:"image", src, width, height, alt,
 //                         size:"s"|"m"|"l", y, caption?, glow?, flat?},
 //                         {type:"video", src, poster, width, height, alt, size, y, caption?, tint?} ] }]
 //   a video stands still on its first frame with a round play button; it plays with sound, without controls or progress.
 //   flat = an image with a transparent background (logo, icon, drawing): no frame shadow, no colour glow.
 //   y = "top" | "middle" | "bottom": where the item sits in the room's height.
+//   ask = a text that is the interviewer's question: set in italics.
+//   lead = an upright picture that on a phone stands first in the room, before the title, as tall as the room allows.
 //
 // The motion itself (speed curve, section length, jump thresholds) lives in scroll-model.js.
 
@@ -295,7 +297,11 @@ function svgWake() {
   return t.content.firstChild;
 }
 function render(data) {
-  const { site, sections } = data;
+  // a room marked "hidden" is not ready yet: it shows only with ?utkast in the address
+  // a picture without src is waiting for its file: its place and caption are kept in the JSON, but it is left out
+  const draft = new URLSearchParams(location.search).has("utkast");
+  const site = data.site, sections = data.sections.filter(s => draft || !s.hidden)
+    .map(s => ({ ...s, items: s.items.filter(it => !((it.type === "image" || it.type === "video") && !it.src)) }));
   DATA_SITE = site;
   // SVG filters: the water around the diving bell and the glass of the buttons bend what lies under them
   // (browsers that can filter what is behind an element with an SVG filter; others show the rings and a blur only)
@@ -390,13 +396,13 @@ function render(data) {
     const pics = s.items.filter(x => x.type === "image" || x.type === "video");
     const tag = (fig, it) => { fig.dataset.sec = i; fig.dataset.img = pics.indexOf(it); return fig; };   // which picture the viewer opens
     const items = s.items.map(it => it.type === "image"
-      ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}`), it)
+      ? tag(picture(it, `size-${it.size || "m"} y-${it.y || "middle"}${it === headIm ? " is-head" : ""}${it.lead ? " lead" : ""}`), it)
       : it.type === "video" ? tag(clip(it, `size-${it.size || "m"} y-${it.y || "middle"}`), it)
       : it.type === "specs" ? specs(it)
       : it.type === "article" ? h("div", { class: `txt art y-${it.y || "middle"}` }, artLink(it))
       // a sentence from the text, lifted out and set large: on a wide screen it puts weight on a point in the text
       : it.type === "quote" ? h("blockquote", { class: `txt quote y-${it.y || "middle"}`, "aria-hidden": "true" }, h("p", {}, it.text))
-      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", {}, t)), linkList(it.links), artList(it.articles)));
+      : h("div", { class: `txt y-${it.y || "middle"}` }, it.heading && h("h3", {}, it.heading), ...[].concat(it.body || []).map(t => h("p", { class: it.ask ? "ask" : null }, t)), linkList(it.links), artList(it.articles)));
     // texts that follow each other run together as one text, broken into as many columns as the height of the
     // screen asks for (see flowCols): one long column on a low screen is too tall, many short ones on a tall screen too low
     const plain = it => it?.type === "text" && !it.articles;
@@ -419,7 +425,7 @@ function render(data) {
               ? h("h2", { id: `${s.id}-t`, class: "logo-title" }, h("img", { src: s.logo.src, alt: s.title, width: s.logo.width, height: s.logo.height, draggable: "false" }))
               : h("h2", { id: `${s.id}-t`, class: s.titleStyle ? `title-${s.titleStyle}` : null }, s.title),
             h("p", { class: "meta" }, [period(s.year), s.role].filter(Boolean).join(" · ")),
-            h("p", { class: "sum" }, s.summary),
+            s.summary && h("p", { class: "sum" }, s.summary),
             s.byline && h("p", { class: "byline" }, s.byline),
             linkList(s.links)),
           // on a phone the line of year and role stands in its own narrow column beside the header
@@ -665,8 +671,21 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       }
     }
   }
+  // a picture is never cut further than to a square from its own shape: a lying one may lose at most its sides down
+  // to a square, an upright one at most its top and bottom. The picture above the title on a phone can only shrink
+  // by being cut into a thinner strip; when it would have to, it stands beside the title in the room instead.
+  function fitHeads() {
+    for (const s of secs) {
+      s.el.classList.remove("no-head");
+      const hp = s.el.querySelector(".head-pic");
+      if (!hp || !phone()) continue;
+      const ar = parseFloat(getComputedStyle(hp).getPropertyValue("--ar")) || 1.5, w = hp.offsetWidth;
+      if (hp.offsetHeight < Math.min(w / ar, w) - 1) s.el.classList.add("no-head");
+    }
+  }
   function measure() {
     fitBottom();
+    fitHeads();
     flowCols();
     // on a wide screen the list stands at the left, the middle of the height: it is made smaller if the screen is
     // too low for it (a phone on its side)
@@ -723,6 +742,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
         f.classList.remove("cap-below"); f.style.height = "";
         const r = pic.getBoundingClientRect(), top = r.top - sr.top, bottom = sr.bottom - r.bottom, ch = c.offsetHeight;
         f.classList.remove("cap-side");
+        f.classList.remove("cap-lead"); if (f.classList.contains("lead") && phone()) { f.classList.add("cap-lead"); continue; }   // the picture first in the room: its caption to the right of its top, above the title
         if (top >= ch + 10 + 60) continue;                       // room enough above
         // a phone on its side: no room above or below, the caption stands beside the picture, at its foot
         if (lowWide.matches && bottom < ch + 18 + 60) { f.classList.add("cap-side"); continue; }

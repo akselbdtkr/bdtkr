@@ -31,6 +31,58 @@
     "jy": "4%"
    },
    {
+    "type": "title",
+    "sec": "dykking",
+    "jx": "4%",
+    "jy": "6%"
+   },
+   {
+    "type": "image",
+    "src": "media/art-arne-stafeli.webp",
+    "width": 1200,
+    "height": 1800,
+    "alt": "Arne Borring sitter foran stafeliene med et landskap og et påbegynt selvportrett",
+    "size": "m",
+    "y": "middle",
+    "tint": "#b6652d",
+    "tilt": 2.4,
+    "goto": {
+     "sec": "arne",
+     "img": 2
+    },
+    "jx": "3%",
+    "jy": "-4%"
+   },
+   {
+    "type": "title",
+    "sec": "arne",
+    "jx": "-3%",
+    "jy": "-5%"
+   },
+   {
+    "type": "title",
+    "sec": "fedje",
+    "jx": "2%",
+    "jy": "4%"
+   },
+   {
+    "type": "image",
+    "src": "media/art-wenche-kjokken.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Wenche Øyen ved kjøkkenbordet",
+    "size": "m",
+    "y": "middle",
+    "tint": "#b66e2d",
+    "tilt": -2,
+    "goto": {
+     "sec": "wenche",
+     "img": 0
+    },
+    "jx": "-4%",
+    "jy": "3%"
+   },
+   {
     "type": "image",
     "src": "media/art-dyk-ovenfra.webp",
     "width": 1688,
@@ -48,72 +100,44 @@
     "jy": "-7%"
    },
    {
-    "type": "image",
-    "src": "media/art-dyk-skjerm.webp",
-    "width": 1800,
-    "height": 1440,
-    "alt": "Overflaten følger dykket på en skjerm",
-    "size": "l",
-    "y": "middle",
-    "tint": "#3f6f7a",
-    "tilt": -1,
-    "goto": {
-     "sec": "dykking",
-     "img": 0
-    },
-    "jx": "-3%",
-    "jy": "-2%"
+    "type": "title",
+    "sec": "wenche",
+    "jx": "5%",
+    "jy": "-3%"
    },
    {
     "type": "image",
-    "src": "media/art-dyk-sjekk.webp",
-    "width": 1800,
+    "src": "media/art-arne-pensler.webp",
+    "width": 1179,
     "height": 1800,
-    "alt": "Jeg viser Emre at jeg vet hvilken ventil som gjør hva",
-    "size": "s",
-    "y": "top",
-    "tint": "#c8662d",
-    "tilt": 3,
-    "goto": {
-     "sec": "dykking",
-     "img": 3
-    },
-    "jx": "7%",
-    "jy": "6%"
-   },
-   {
-    "type": "image",
-    "src": "media/art-dyk-under.webp",
-    "width": 1350,
-    "height": 1800,
-    "alt": "Under vann holder jeg meg fast med føttene",
+    "alt": "Arne Borring foran hyllene i atelieret, med pensler i forgrunnen",
     "size": "m",
     "y": "bottom",
-    "tint": "#3f8f6a",
-    "tilt": -3.2,
+    "tint": "#b66b2d",
+    "tilt": -1.6,
     "goto": {
-     "sec": "dykking",
-     "img": 5
+     "sec": "arne",
+     "img": 0
     },
-    "jx": "-5%",
-    "jy": "-5%"
+    "jx": "-6%",
+    "jy": "-4%"
    },
    {
     "type": "image",
-    "src": "media/art-dyk-kontrollbord.webp",
-    "width": 1800,
-    "height": 1800,
-    "alt": "Emre Buyukaydin og tre studenter kontrollerer dykket fra overflaten",
+    "src": "media/art-wenche-stafeli.webp",
+    "width": 900,
+    "height": 1600,
+    "alt": "Wenche Øyen ved stafeliet i atelieret",
     "size": "m",
-    "y": "middle",
-    "tint": "#6b7b8a",
-    "tilt": 2.2,
+    "y": "top",
+    "tint": "#2db6b6",
+    "tilt": 2.8,
     "goto": {
-     "sec": "dykking",
-     "img": 2
+     "sec": "wenche",
+     "img": 3
     },
     "jx": "4%",
-    "jy": "3%"
+    "jy": "5%"
    }
   ]
  },
@@ -332,6 +356,458 @@
      "type": "quote",
      "text": "“Var jeg der nede i ti minutter?”",
      "y": "middle"
+    }
+   ]
+  },
+  {
+   "id": "fedje",
+   "kind": "Artikkel",
+   "title": "Katastrofen på Fedje",
+   "role": "Reportasje",
+   "color": "#3e5566",
+   "byline": "Tekst og foto: Aksel Gøytil Bødtker",
+   "items": [
+    {
+     "type": "image",
+     "src": "media/art-fedje-fyret.webp",
+     "width": 1440,
+     "height": 1800,
+     "alt": "Det rødhvite fyret på Fedje på en knaus i havet, under grå himmel",
+     "size": "l",
+     "y": "top",
+     "tint": "#8a5a52",
+     "caption": "Bilde jeg tok av fyret på Fedje i 2022.",
+     "lead": true
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Jeg kom til Fedje med ferga om ettermiddagen. Den golde knausen ytterst i vest er et færøysk landskap, med noe flere grantrær, der hi-sio er den første sida du kommer til, og rundt kaia og vika du kan krysse med den selvbetjente kabelferga, ligger industrien, sesongstengte hoteller og oppussingsprosjekter. Så tidlig på våren er det bare hos Feddie bryggeri at duren går. På to timer trasker jeg fra kaia, over mot vest så jeg ser fyret, og så sørover til den andre siden, forbi et entreprenørselskap under en utsprengt klippe og bortsett fra en sauebonde som ugleser meg, er det ingen folk her. Sola kryper ned etterfulgt av gradestokken. Uten returmuligheter vurderer jeg bryggehuset eller biblioteket som overnatting. Langs den smale veien kommer en bil, og jeg strekker ut tommelen. Hun plukker meg opp, med en ilter hund i bagasjen stiller hun seg undrende til hvorfor noen vil haike en halv kilometer på Fedje i april. Jeg sitter fast her, og vet ikke hvor jeg skal sove, forteller jeg. Vi kommer frem til bryggehuset, og rett før jeg går ut stanser hun meg. Du kan sove hos meg, sier hun, om du hjelper meg med noen kvist i hagen så skal du få middag også. Jeg nøler ikke med å inngå avtalen, og rydder kvisthaugen. Hjemme i stua hennes serverer hun kjøttkaker. Jeg forteller om da familien min bodde på Fedje og flytta tinnverkstedet ut hit, Havstad tinn. Da kusina og onkelen til pappa seilte med hull i skroget utover Sognefjorden, og dumdristig valgte å seile helt ut til Fedje, mens masta stod gjennom kjølbordet. Den hvite kaibygningen de hadde ligger på Kremmarholmen. Lenger inn i måltidet tar hun engasjert over fortellerrollen: Utenfor Fedje ligger en tikkende bombe! Like utenfor øya ligger en forlist tysk ubåt med 67 tonn kvikksølv ombord. I en kilometers omkrets er det forbudt å fiske, det siver sakte ut, og det rustne skroget kan ikke garantere at det for alltid skal skje så sakte, et større utslipp kan sende kvikksølvet opp etter norskekysten, med hjelp av Golfstrømmen, og forgifte fiske herfra til Nordkalotten! Utredninger og komiteer har foreslått både å ta den opp og la den ligge. Noen vil støpe den inn, andre vil kirurgisk fjerne den fra havbunnen — uansett har ingenting blitt gjort og problemet overlates til kommende generasjoner."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "I høst kom en ny rapport som førte til at Stortinget 3. februar i år gikk inn for å på nytt – vurdere – heving av ubåten. Farene ved å la den ligge er for stor."
+    }
+   ]
+  },
+  {
+   "id": "arne",
+   "kind": "Artikkel",
+   "title": "Arne Borring: – Viss du ser grundig nok blir alt vakkert!",
+   "role": "Portrett",
+   "color": "#5f6f4e",
+   "summary": "Når jeg ringer Arne Borring sier han at han er i utkanten av et jorde i Maridalen. Vi avtaler å møtes i atelieret hans på Bislett.",
+   "byline": "Tekst: Aksel Gøytil Bødtker",
+   "items": [
+    {
+     "type": "image",
+     "src": "media/art-arne-pensler.webp",
+     "width": 1179,
+     "height": 1800,
+     "alt": "Arne Borring foran hyllene i atelieret, med pensler i forgrunnen",
+     "size": "l",
+     "y": "top",
+     "tint": "#6b6f73",
+     "caption": "Arne Borring mellom pensler, utstyr og selvportretter på Atelier sitt ved Bislett."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Når folk lurer på hvor jeg er, svarer jeg ofte: “Jeg står i utkanten av et jorde”, forklarer han og heller vann over kaffepulveret."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Det er lite dramatikk i bildene mine. Jeg er ikke nasjonalromantiker, jeg liker meg best i kulturlandskap, legger han til."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Arne sitt atelier er en ombygd frisørsalong, det er høyt under taket og fylt med malerier og leirefigurer hele veien opp. Arne bodde på Nesodden fra 1980–2006, i perioden bygde han hus og atelier på Ursvik, og han har malt mange motiver fra Nesoddenlandet."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Et favorittsted er innerst i Bunnefjorden der det heter Bonn. For de fleste er det bare en transportetappe mot Bonnebakkene, men det er ganske vilt, sier han og smiler."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg husker jeg stod der og malte, og på en stein lå det to huggorm som slikket i seg den siste sola."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Med bildene opplever han å gi folk nye perspektiv på vante steder:"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Det er gøy når folk kjenner seg igjen, og ser noe nytt i steder de er vant med: “Her har jeg kjørt i 20 år og ikke lagt merke til at det er så fint,” har jeg hørt noen si, forteller han."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Du maler steder og ting som ikke alle tenker på som vakkert, som skjeve gateskilt eller industrien på Sjursøya.",
+     "ask": true
+    },
+    {
+     "type": "image",
+     "src": "media/art-arne-sjursoya.webp",
+     "width": 1800,
+     "height": 1221,
+     "alt": "Maleri av havna ved Sjursøya i morgenlys, med kran og siloer",
+     "size": "l",
+     "y": "middle",
+     "tint": "#7f9db5",
+     "caption": "Tidlig morgen ved Sjursøya utenfor Oslo."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Barn tar ting helt inn, når de ser soloppgangen over Sjursøya, så ser de bare soloppgangen. De har ikke rukket å lage fordommer mot betong og industri, sier Arne."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Nesten alt – viss du ser grundig nok på det – blir vakkert. Det er ikke en romantisering, det er sånn det er, konstaterer han."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Arne kan bruke lang tid ved samme motiv. Han kan jobbe med flere malerier på en gang, som han veksler i løpet av dagen, for å fange lyset på forskjellige tider. Naturen er alltid i endring, og noen ganger overrasker det ham hvor mye:"
+    },
+    {
+     "type": "image",
+     "src": "media/art-arne-stafeli.webp",
+     "width": 1200,
+     "height": 1800,
+     "alt": "Arne Borring sitter foran stafeliene med et landskap og et påbegynt selvportrett",
+     "size": "m",
+     "y": "bottom",
+     "tint": "#8a6a45"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Det var en gang jeg malte og malte i flere uker i Nord-Trøndelag, og hver gang jeg kom tilbake syntes jeg ikke landskapet lignet det jeg hadde malt tidligere. Så skjønte jeg at det var 7-8 meter i tidevannsforskjell, forteller han."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Folk utsettes for en enorm mengde bilder i dag, så det er annerledes når jeg står i en måned med et maleri. Han forklarer at han ikke gjør det for å være i opposisjon. Arne kjenner seg forpliktet overfor virkeligheten og derfor jobber han ofte imot det han tenker er hjernens natur:"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Hjernen vil gjøre minst mulig arbeid, så jeg må holde det i sjakk og terpe meg for å observere, sier han."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Det er veldig forvirrende å male etter et fotografi, for selv om vi er vant med foto så sier det lite om form, avstand og atmosfære. Når jeg maler rydder, organiserer og velger jeg med omhu for å få frem formene og luften imellom ting. Valgene jeg tar er som forskjellen mellom et ustemt og et stemt piano, sier han."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "heading": "Torpedo-Hans",
+     "body": "– Jeg begynte å male i 13-årsalderen, da var jeg sterkt inspirert av et møte med en fyr som het Hans Breien. Han var et eventyr av en mann. Min onkel eide en øy på Hvaler, en kusine hadde med seg kjæresten sin, som hadde med seg sin mor igjen og hennes kjæreste, det var Hans, forteller Arne. Ikke bare var han maler og forfatter, under krigen var Hans Broch Breien lærer i sveising ved yrkesskolen:"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Han var nok mindre interessert i studentene og mer i oppfinnelsene sine. Mye av tida brukte han på å finne opp en enmannstorpedo (liten ubåt). Derfor kalte de ham Torpedo-Hans. Han var en Petter Smart, sier Arne."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Jeg har et bilde han har malt. Hans startet å male da han var 60 år og fant opp en “malesandal” for å male med foten. Du kan nok se på dette bilde at det er malt med foten, sier Arne."
+    },
+    {
+     "type": "image",
+     "src": "media/art-arne-torpedo-hans.webp",
+     "width": 1800,
+     "height": 1081,
+     "alt": "Maleri av et landskap med blått vann, grønne åser og gul himmel, i treramme",
+     "size": "m",
+     "y": "top",
+     "tint": "#4f6a3a",
+     "caption": "Torpedo-Hans malte abstrakte landskap med en “malesandal”, den eventyrlige karakteren inspirerte Arne til å være annerledes."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Hva var det med han som inspirerte?",
+     "ask": true
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Han var klok, litt opprørsk og annerledes, jeg opplevde ham som fri. Det var ofte en følelse av annerledeshet som førte folk inn i kunstnerlivet før. Møtet med ham gjorde nok at jeg turte å velge annerledes enn det som var forventet av meg. Jeg skulle konfirmere meg, gå i forsvaret og bli ingeniør eller arkitekt så jeg kunne overta pappas firma, forteller Arne, og sier familien hans prøvde hardt å være A4:"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Jeg heter Arne, som var det nest vanligste navnet i Norge da jeg ble født. Det vanligste navnet hadde de allerede gitt til storebroren min, Jan, forklarer han. Om han ble en jente skulle han hete Anne, for det var det vanligste jentenavnet."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Det var sikkert ganske mye skuffelse da jeg begynte å studere maleri, og kanskje jeg hadde gjort annerledes om pappa var mindre autoritær."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– De tingene som flertallet synes er fornuftig skal ikke alltid følges, sier Arne."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "I kunstverden i dag tror han mange følger en oppskrift som har vært gjeldende siden 50-60-tallet i USA. Da han gikk på kunstakademiet opplevde han at malergleden forsvant:"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– På akademiet ble jeg en «flink» modernist. Etter et år var jeg ferdig tilpasset, og da var det ikke så mye igjen av det som fikk meg til å male, sier han."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Da han var ferdig på akademiet flyttet han til Nesodden, og jobbet som ballettrepetitør og spilte piano på operaen. I denne perioden reiste han fast med Nesoddbåten."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Da jeg var 36, kom begjæret etter å gjengi virkeligheten tilbake. Lyset når jeg tok Nesoddbåten var et sånt motiv som gjorde at jeg ville male igjen, forteller han."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Som kunstner må man gå med lua i hånda og be galleriene om å stille ut. Det hender at jeg mister troa. Og så, av og til, henger jeg opp en utstilling der jeg tenker: “Jøss, dette er bra!” Sier Arne."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Han tror mange i Norge er redde for å ikke forstå kunst:"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Norge er liksom det landet som ikke forstod Munch, og vi vil ikke gjenta den feilen. Å like forståelige ting blir sett ned på. Jeg opplever at folk kommer til meg og synes de må unnskylde seg: «Jeg forstår meg ikke på kunst, men jeg liker dine bilder!»"
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Den siste tiden har Arne reist oftere til Nesodden, for å øve på et teaterprosjekt sammen med datteren sin, Thea Borring Lande:"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Vi øver på et teaterstykke hun skal ha for den kulturelle spaserstokken og jeg spiller piano. Det er kjempegøy å være med på!"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Arne Borring har malt en imponerende mengde motiver, og flere på Nesodden. På nettsiden sin, borring.no, har han sortert alle bildene geografisk. Der finner du både sommer og vinter på Nesodden, nord i Norge og sør i Frankriket!"
+    }
+   ]
+  },
+  {
+   "id": "wenche",
+   "kind": "Artikkel",
+   "title": "Wenche Øyen og hennes stormfulle ro",
+   "role": "Portrett",
+   "color": "#4f6170",
+   "summary": "– Du må komme hit for å forstå, sier Wenche Øyen over telefonen.",
+   "byline": "Tekst: Aksel Gøytil Bødtker",
+   "items": [
+    {
+     "type": "image",
+     "src": "media/art-wenche-kjokken.webp",
+     "width": 1600,
+     "height": 900,
+     "alt": "Wenche Øyen ved kjøkkenbordet",
+     "size": "l",
+     "y": "top",
+     "tint": "#b07a3e",
+     "caption": "Wenche sitter på plassen sin på kjøkkenet ved Fjordvangen."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Hjemme hos Wenche spiller sola mellom lysegrønne eikeblader. På høstutgavenes forside møter vi høststormene, skodde og mørket. Fredfullt eller dramatisk – så ønsker Wenche helst at vi skal se det."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Ovenfor en åker på Fjordvangen ligger plassen Wenche og Eivind Øyen kom for 53 år siden. De var studenter, måtte låne penger og hadde en to år gammel gutt. Like etter dro Eivind i militæret og da Wenche ble igjen opplevde hun Nesodden som utilgjengelig og ugjestmildt."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg følte meg helt forlatt, og tenkte at her vil jeg ikke bo, husker hun. Hun syntes folk møtte nyinnflytterne med skepsis, frem til et uventet nabobesøk:"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– En dag sto en nabo i hagen vår og sang, det var et eventyr som åpna seg, forteller hun. Denne naboen var kveder og folkesanger Talleiv Røysland."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "– Hele situasjonen snudde seg til å bli spennende, vi ble bestevenner med en gang, sier Wenche, og forteller hvor godt det var å finne noen å spille og synge med."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Talleiv ble født i Lårdal i Telemark i 1897 og jobbet som vaktmester på Bygdelagssamskipnaden i Oslo. Da folkemusikkmiljøet oppdaget at han kunne tralle og at han kjente mange stev ble han en viktig kilde for yngre musikere."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Han var en skikkelig kunstnersjel, han så alltid opp i lufta, og så på fuglene, sier Wenche."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Like etter forlot Eivind militæret og kom hjem igjen. Stedet på Nesodden ble et hjem som Wenche aldri kan tenke seg å forlate. Den lille hytta vokste med påbygg og bislag, kriker og kroker. Eivind bygget atelier til Wenche og lokaler til sitt eget arkitektkontor. Mørkebrunt eldet furu og tjære, og størrelser som ligner et setertun, med et lite kjøkken i sentrum, hvor Wenche oppholder seg mest."
+    },
+    {
+     "type": "image",
+     "src": "",
+     "width": 1800,
+     "height": 1200,
+     "alt": "",
+     "size": "m",
+     "y": "middle",
+     "caption": "Wenche tar oss med til atelieret sitt for å vise oss de siste bildene hennes."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Wenche Øyen sine landskapsmalerier tar deg inn i en indre verden der detaljer forsvinner og følelse og atmosfære kommer helt i forgrunnen. I bildene utforsker hun hvordan lys og luft spiller sammen i naturen, og viser oss helst hvordan det kjennes å stå i landskapet. Siden hun var ferdig på Statens Kunstakademi i 1971 har Wenche gjort mye. Blant annet har hun illustrert bøker og utmerket seg som portrettmaler."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Nå holder jeg på med essensen av det jeg vil holde på med i oljemaleri og akvarell. Da er ikke alt det andre jeg har gjort fordi det er spennende og morsomt like viktig. Det viktigste er de bildene jeg har her."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Hun ser på meg med et spørrende blikk og vil nok heller vise meg bildene, enn å prate om dem. Wenche tar meg med fra kjøkkenet, opp i stua, forbi flygelet og fiolinen, og ut i det lyse atelieret."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg tror hele tiden det er siste bilde jeg maler, for det er alltid en kamp å komme i gang, forteller hun. Likevel vet hun at hun skal male og tvinger seg til å starte:"
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Det kan ta en stund før det løsner, og når det løsner er det så moro å stå opp og gå ut i atelieret."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "De nyeste maleriene hennes står oppstilt langs veggen. På stafeliet har hun påbegynt et oljemaleri der vi kanskje befinner oss høyt over trekronene. Et annet bilde får meg til å tenke på dammene ved Blylaget, og det føles rolig og evig på en sånn trygg måte."
+    },
+    {
+     "type": "image",
+     "src": "media/art-wenche-maleri-dam.webp",
+     "width": 828,
+     "height": 940,
+     "alt": "Maleri av et tjern med mørke trær og grå himmel",
+     "size": "m",
+     "y": "bottom",
+     "tint": "#5d7280"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg lager rolige bilder, men du kan si det er noe som ulmer, de ser behagelige ut ved første øyekast, forteller Wenche, men jeg er ikke en rolig type, fortsetter hun."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Det er i bildene at Wenche finner roen og det er noe av det første hun husker fra livet. Som seksåring mistet hun faren sin. Moren måtte ta vare på søskenflokken alene. Wenche var den eneste som ikke var i skolealder og kunne heller ikke være med mor på jobb."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Vi sitter inne i det rolige varme lyset på kjøkkenet med hver vår tekopp, og Wenche forteller at hun som 6-åring ble gitt bort:"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg var borte i et halvt år hos tante og onkel, sier hun og forklarer at de var bekjente av moren og ikke egentlig slektninger."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Jeg ville bare ligge under dyna og sove."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "Den eldre dattera til de nye vergene hadde et sett med malesaker, som hun en dag lånte til Wenche. I malingen fikk hun noe som ingen kunne ta fra henne. Hennes indre verden kunne bli til noe håndfast. Hun så for seg scener og lærte å gjengi dem med maling. Wenche ville ikke gjemme seg under dyna lenger."
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "Wenche tar meg med over i det gamle kontoret til Lie Øyen Arkitekter, der Eivind Øyen jobbet frem til han døde i 2012."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "– Jeg har tenkt litt på forsiden, og jeg tror dette kan passe, sier Wenche."
+    },
+    {
+     "type": "text",
+     "y": "top",
+     "body": "På veggen ser jeg en høstkveld hvor det stormer fra havet. Det er skummelt å se for seg kreftene i havet, og samtidig er det en slags ro av å stå midt i stormens konstant. I de andre bildene er fraværet av uro nesten mer dramatisk, enn uroen i dette bildet. For Wenche er dette bildet kulden og mørke i høyfjellet, jeg syns det virker som havet:"
+    },
+    {
+     "type": "image",
+     "src": "media/art-wenche-maleri-hoyfjell.webp",
+     "width": 1004,
+     "height": 791,
+     "alt": "Maleri av en mørk ås under tung himmel",
+     "size": "m",
+     "y": "middle",
+     "tint": "#4a5a52"
+    },
+    {
+     "type": "text",
+     "y": "middle",
+     "body": "– Jeg har litt vannskrekk, sier Wenche."
+    },
+    {
+     "type": "text",
+     "y": "bottom",
+     "body": "Da hun kom til Nesodden for 53 år siden opplevde hun det som ugjestmildt. Likevel tror jeg flere her oppdaget henne som litt uvanlig stilsikker da hun kom. Hun var leken, gikk i stilige støvler, eller kunne springe rundt barbeint. Talleiv Røysland overbeviste henne om å bli på Nesodden og nå føler hun seg hjemme når hun kommer på Nesoddbåten. Hun beskriver en forkjærlighet for landskapet, og at det er mange forskjellige uttrykk og idyller på odden. Neste år er hun 80, til våren stiller hun ut på Soli brug og på høsten i Galleri Vanntårnet."
+    },
+    {
+     "type": "image",
+     "src": "media/art-wenche-stafeli.webp",
+     "width": 900,
+     "height": 1600,
+     "alt": "Wenche Øyen ved stafeliet i atelieret",
+     "size": "m",
+     "y": "top",
+     "tint": "#5e8f62"
+    },
+    {
+     "type": "image",
+     "src": "media/art-wenche-maleri-gront.webp",
+     "width": 1383,
+     "height": 1095,
+     "alt": "Det ferdige maleriet: grønne trekroner i tåke",
+     "size": "l",
+     "y": "middle",
+     "tint": "#6f9a72",
+     "caption": "– Det kjennes ikke helt riktig her, sier Wenche og viser på maleriet som står i stafeliet. Etter å ha fikset de siste detaljene kan hun vise oss det ferdige bildet."
     }
    ]
   }
