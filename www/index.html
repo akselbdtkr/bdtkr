@@ -584,6 +584,8 @@ body.viewing main .bleed,body.viewing main .head-pic{opacity:.18}
 /* a phone on its side (wide, but low): small margins above and below, so the pictures fill nearly the whole height */
 @media (min-width:761px) and (max-height:500px){
   :root{--vm:calc(var(--u) * 2)}
+  /* as on a phone held upright: up and down belongs to Safari, sideways to the page (both at once made the page jump) */
+  .stage{touch-action:pan-y}
   /* room for a caption above, and for the buttons below */
   /* the room fills the whole screen also when the browser bars fold away, so no edge cuts the light around the pictures */
   .stage{height:100lvh}
