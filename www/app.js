@@ -690,7 +690,6 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       else s.el.classList.add("no-head");
     });
   }
-  let lastSig = null, measureWhy = "start";
   function measure() {
     fitBottom();
     fitHeads();
@@ -772,15 +771,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       s.track.style.setProperty("--endStart", `${s.endStart}px`);
     }
     document.documentElement.style.setProperty("--list-w", `${Math.round((index.offsetWidth || 180) * (parseFloat(index.style.getPropertyValue("--ls")) || 1) + listShift)}px`);   // content starts clear of the list
-    if (DEBUG) {
-      // what the measuring came to: logged only when it differs from the last time (a page that keeps changing its mind jumps)
-      const sig = { liste: document.documentElement.style.getPropertyValue("--list-w"), ls: index.style.getPropertyValue("--ls") || "1",
-        rom: secs.map(s => Math.round(s.L)).join(","), tekst: [...document.querySelectorAll(".sec figure")].map(f => /cap-side/.test(f.className) ? "s" : /cap-below/.test(f.className) ? "u" : "-").join(""),
-        spalter: [...document.querySelectorAll(".txt.flow")].map(f => f.style.columnCount || 1).join("") };
-      const diff = Object.keys(sig).filter(k => lastSig && sig[k] !== lastSig[k]).map(k => k === "tekst" || k === "spalter" ? k : `${k} ${lastSig[k]}→${sig[k]}`);
-      dbg(`måler (${measureWhy}, vindu ${innerHeight}): ${lastSig ? (diff.length ? diff.join("; ") : "likt") : `vh ${vh}, liste ${sig.liste}`}`);
-      lastSig = sig; measureWhy = "?";
-    }
+    dbg(`måler: vh ${vh}, sidehøyde ${document.documentElement.scrollHeight}`);
     listK = -1;
     frame(performance.now());
   }
@@ -990,12 +981,12 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       // height changes (turning the phone, a new window), not when Safari's toolbar comes or goes
       const i = active, s = secs[i], u = s && s.L ? clamp((scrollY - s.top) / s.L, 0, 1) : null, y0 = scrollY;
       const w0 = vw, h0 = vh;
-      measureWhy = "resize"; measure();
+      measure();
       dbg(`resize ${innerWidth}x${innerHeight} vh ${h0}→${vh}`);
       if (s && (vw !== w0 || vh !== h0) && !touching) { syncing = true; setY(s.top + (u != null ? u * s.L : Math.max(0, y0 - s.top)), "behold plass"); }
     }, 100);
   });
-  const trackObserver = new ResizeObserver(es => { clearTimeout(rt); rt = setTimeout(() => { measureWhy = `størrelse ${es.map(e => e.target === hero ? "forside" : e.target === main ? "main" : "rom " + secs.findIndex(s => s.track === e.target)).join(",")}`; measure(); }, 50); });
+  const trackObserver = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 50); });
   secs.forEach(s => trackObserver.observe(s.track));
   trackObserver.observe(hero); trackObserver.observe(main);   // anything above a room changing size moves the rooms
   const glowIO = new IntersectionObserver(es => es.forEach(e => e.target.style.setProperty("--vis", (e.intersectionRatio).toFixed(2))),
