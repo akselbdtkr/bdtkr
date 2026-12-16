@@ -675,14 +675,16 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     // smaller if it still does not fit
     index.style.setProperty("--ls", "1"); index.style.top = ""; index.style.left = ""; listShift = 0;
     if (innerWidth > 760) {
-      const ih = index.offsetHeight, lowScreen = innerHeight <= 500;
+      // measured on the small screen height (svh), not the window: Safari's toolbar coming and going changes the window,
+      // and a list that changed size with it moved every room and the length of the page
+      const ih = index.offsetHeight, sh = screenH(), lowScreen = sh <= 500;
       if (lowScreen) {
         const ub = upBtn.getBoundingClientRect(), lb = listBtn.getBoundingClientRect(), x0 = index.getBoundingClientRect().left;
         const left = Math.round(Math.max(ub.right, lb.width ? lb.right : 0) + 14);
         index.style.left = `${left}px`; listShift = left - x0;
       }
-      const room = innerHeight - (lowScreen ? 24 : 120);
-      if (ih > room) { index.style.setProperty("--ls", (room / ih).toFixed(3)); if (lowScreen) index.style.top = `${Math.round(innerHeight / 2)}px`; }
+      const room = sh - (lowScreen ? 24 : 120);
+      if (ih > room) { index.style.setProperty("--ls", (room / ih).toFixed(3)); if (lowScreen) index.style.top = `${Math.round(sh / 2)}px`; }
     } else index.style.removeProperty("--ls");
     vw = document.documentElement.clientWidth;
     vh = screenH();
