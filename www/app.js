@@ -987,7 +987,7 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       const w0 = vw, h0 = vh;
       // a phone or a tablet: only turning it measures the page afresh. Safari's toolbar coming or going changes the
       // window's height, but the pictures, the text and the place on the page stay as they are (made for the toolbar away)
-      if (coarse && innerWidth === measuredW) { kick(); return; }
+      if (coarse && innerWidth === measuredW) { dbg(`verktøylinje ${innerWidth}x${innerHeight}, sidehøyde ${document.documentElement.scrollHeight}`); kick(); return; }
       measure();
       dbg(`resize ${innerWidth}x${innerHeight} vh ${h0}→${vh}`);
       if (s && (vw !== w0 || vh !== h0) && !touching) { syncing = true; setY(s.top + (u != null ? u * s.L : Math.max(0, y0 - s.top)), "behold plass"); }
