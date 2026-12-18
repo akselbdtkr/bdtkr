@@ -629,10 +629,11 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const b = listBtn.getBoundingClientRect();
     if (!tr || !b.height) return;
     // the top of the buttons, from the bottom of the window. Safari gives the phone's bottom safe area (the strip of the
-    // home bar, about 34 px) only while its toolbar is hidden, and the buttons then rise by as much: measured as if
-    // that strip were always there, so the pictures and text keep one size when the toolbar comes and goes
+    // home bar, about 34 px) only while its toolbar is hidden: the buttons stand as if that strip were always there
+    // (--safe-b, set once for each way the phone is held), so they keep their place and the rooms their size
     const safe = safeProbe.getBoundingClientRect(), safeB = safe.height, notch = safe.width > 0;
-    const fromBottom = window.innerHeight - b.top - safeB + (notch ? Math.max(safeB, 34) : safeB);
+    R.setProperty("--safe-b", `${notch ? Math.max(safeB, 34) : safeB}px`);
+    const fromBottom = window.innerHeight - listBtn.getBoundingClientRect().top;
     const pb = Math.max(0, Math.round(fromBottom + CLEAR)), limit = st.offsetHeight - pb;
     const pt = parseFloat(getComputedStyle(tr).paddingTop) || 0;
     R.setProperty("--pb", `${pb}px`);
@@ -690,7 +691,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       else s.el.classList.add("no-head");
     });
   }
+  let measuredW = 0, measuredH = 0;   // the window the page was last measured in
   function measure() {
+    measuredW = innerWidth; measuredH = innerHeight;
     fitBottom();
     fitHeads();
     flowCols();
@@ -982,12 +985,16 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       // height changes (turning the phone, a new window), not when Safari's toolbar comes or goes
       const i = active, s = secs[i], u = s && s.L ? clamp((scrollY - s.top) / s.L, 0, 1) : null, y0 = scrollY;
       const w0 = vw, h0 = vh;
+      // a phone or a tablet: only turning it measures the page afresh. Safari's toolbar coming or going changes the
+      // window's height, but the pictures, the text and the place on the page stay as they are (made for the toolbar away)
+      if (coarse && innerWidth === measuredW) { kick(); return; }
       measure();
       dbg(`resize ${innerWidth}x${innerHeight} vh ${h0}→${vh}`);
       if (s && (vw !== w0 || vh !== h0) && !touching) { syncing = true; setY(s.top + (u != null ? u * s.L : Math.max(0, y0 - s.top)), "behold plass"); }
     }, 100);
   });
-  const trackObserver = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 50); });
+  // (on a phone not when only the window's height has changed: that is Safari's toolbar, see the resize above)
+  const trackObserver = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (!(coarse && innerWidth === measuredW && innerHeight !== measuredH)) measure(); }, 50); });
   secs.forEach(s => trackObserver.observe(s.track));
   trackObserver.observe(hero); trackObserver.observe(main);   // anything above a room changing size moves the rooms
   const glowIO = new IntersectionObserver(es => es.forEach(e => e.target.style.setProperty("--vis", (e.intersectionRatio).toFixed(2))),

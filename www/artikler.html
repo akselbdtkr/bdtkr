@@ -408,7 +408,7 @@ html.mdrag,html.mdrag *{user-select:none;-webkit-user-select:none}
 @media (max-width:760px){.hero.loop{display:none}}
 /* phone: the buttons at the bottom stand clear of the strip where a tap makes Safari open its toolbar */
 @media (max-width:760px){
-  :root{--lift:calc(env(safe-area-inset-bottom,0px) + 48px)}
+  :root{--lift:calc(var(--safe-b,env(safe-area-inset-bottom,0px)) + 48px)}
   .list-btn,.foot{bottom:var(--lift)}
   .v-nav{bottom:var(--lift)}
   /* the arrows out at the sides, like the other buttons of the navigation; the count between them */
