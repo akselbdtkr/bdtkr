@@ -625,14 +625,15 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
     const R = document.documentElement.style;
     vw = document.documentElement.clientWidth;   // know the width before deciding whether this is a phone
     if (!phone()) { R.removeProperty("--pb"); R.removeProperty("--avail"); document.querySelectorAll(".stage .track > .txt:not(.flow)").forEach(t => { t.style.width = ""; }); return; }
+    // Safari gives the phone's bottom safe area (the strip of the home bar, about 34 px) only while its toolbar is
+    // hidden: the buttons stand as if that strip were always there (--safe-b, set once for each way the phone is
+    // held), so they keep their place and the rooms their size
+    const safe = safeProbe.getBoundingClientRect(), safeB = safe.height, notch = safe.width > 0;
+    R.setProperty("--safe-b", `${notch ? Math.max(safeB, 34) : safeB}px`);
     const st = document.querySelector(".stage"), tr = st && st.querySelector(".track");
     const b = listBtn.getBoundingClientRect();
     if (!tr || !b.height) return;
-    // the top of the buttons, from the bottom of the window. Safari gives the phone's bottom safe area (the strip of the
-    // home bar, about 34 px) only while its toolbar is hidden: the buttons stand as if that strip were always there
-    // (--safe-b, set once for each way the phone is held), so they keep their place and the rooms their size
-    const safe = safeProbe.getBoundingClientRect(), safeB = safe.height, notch = safe.width > 0;
-    R.setProperty("--safe-b", `${notch ? Math.max(safeB, 34) : safeB}px`);
+    // the top of the buttons, from the bottom of the window
     const fromBottom = window.innerHeight - listBtn.getBoundingClientRect().top;
     const pb = Math.max(0, Math.round(fromBottom + CLEAR)), limit = st.offsetHeight - pb;
     const pt = parseFloat(getComputedStyle(tr).paddingTop) || 0;
@@ -656,6 +657,9 @@ function start({ index, indexBg, arrows, listBtn, hero, rooms, loop, sections })
       // never more than the screen's small height (Safari's toolbar out) allows, so it stays on the screen either way
       const pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
       let avail = Math.floor(Math.min(tr.clientHeight, screenH()) - pt - pb);
+      // a phone held upright: made for the screen with Safari's toolbar away (the room is then the whole screen) and
+      // ending above the buttons; with the toolbar out it still ends above the toolbar, over the buttons
+      if (phone()) avail = Math.floor(Math.min(tr.clientHeight - pb, screenH() - 8) - pt);
       // a phone on its side: the text ends above the buttons at the foot of the screen
       const lb = listBtn.getBoundingClientRect();
       // (measured on the whole screen, with Safari's toolbar away, as it is while one reads: the room is that high on its side)
